@@ -1,0 +1,9 @@
+# Fora do pacote de distribuição (git archive).
+.gitattributes export-ignore
+.gitignore export-ignore
+README.md export-ignore
+CHANGELOG.md export-ignore
+
+# Ferramentas de desenvolvimento (fora do pacote do plugin)
+tools export-ignore
+docs export-ignore
