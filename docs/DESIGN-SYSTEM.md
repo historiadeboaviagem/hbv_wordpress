@@ -64,7 +64,7 @@ Contêiner de 72 rem com margem lateral fluida de 16 a 32 px. Duas colunas (cont
 | Componente | Classe | Uso | Observações |
 |---|---|---|---|
 | Cabeçalho | `.hbv-header` | Marca, lema e busca | Logotipo opcional pelo Personalizador |
-| Menu principal | `.hbv-navbar`, `.hbv-menu` | Oito seções, até quatro níveis | Abre por hover, foco e toque; Esc fecha. No celular (abaixo de 64 rem) a barra some e as seções passam para o painel "Menu" da barra inferior |
+| Menu principal | `.hbv-navbar`, `.hbv-menu` | Oito seções, até quatro níveis | Abre por hover, foco e toque; Esc fecha. No celular (abaixo de 64 rem), com JavaScript, a barra some e as seções passam para o painel "Menu" da barra inferior |
 | Hero da home | `.hbv-hero` | Título e busca | Imagem do cabeçalho com véu escuro |
 | Ícone | `.hbv-icon`, `.hbv-card__icon` | Ícones SVG próprios (seções, números, barra inferior, tema) | Traço em `currentColor`, decorativos (`aria-hidden`); lista fixa em `inc/icons.php` |
 | Alternar tema | `.hbv-theme` | Automático, claro e escuro | Nasce oculto e o JavaScript o mostra; `aria-pressed` no botão ativo; guarda a escolha no navegador |

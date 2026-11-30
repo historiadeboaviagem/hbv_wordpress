@@ -16,10 +16,15 @@ Aprovado no canvas de design de 11/11/2026.
 - Demonstrações dos novos componentes em `docs/design-system.html`.
 
 ### Mudado
-- Abaixo de 64 rem a barra de menu escura do topo deixa de aparecer; as seções ficam no painel "Menu" da barra inferior.
+- Abaixo de 64 rem, com JavaScript, a barra de menu escura do topo deixa de aparecer; as seções ficam no painel "Menu" da barra inferior.
 - A faixa de números do hero (`.hbv-stats`) foi substituída pela seção "O acervo em números".
 - O botão "voltar ao topo" sobe acima da barra inferior no celular.
 - Impressão oculta a barra inferior, o painel e o seletor de tema.
+
+### Corrigido
+- Celular sem JavaScript: os itens do menu ficam visíveis no topo, sem botões "Menu" que não funcionam.
+- A barra flutuante do plugin AddToAny não cobre mais a barra inferior.
+- Com o painel "Menu" aberto, a tecla Tab entra no painel.
 
 ### Removido
 - Estilo `.hbv-stats`, sem uso após a troca pelos cards de números.

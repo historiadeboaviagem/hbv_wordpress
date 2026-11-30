@@ -75,6 +75,26 @@ if ( get_privacy_policy_url() ) {
 }
 ?>
 
+<nav class="hbv-tabbar" aria-label="<?php esc_attr_e( 'Navegação no celular', 'hbv' ); ?>">
+	<ul>
+		<?php foreach ( $items as $item ) : ?>
+			<li>
+				<a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo ! empty( $item['current'] ) ? ' aria-current="page"' : ''; ?><?php echo ! empty( $item['search'] ) ? ' data-hbv-focus-search' : ''; ?>>
+					<?php echo hbv_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG de lista fixa, escapado em hbv_icon(). ?>
+					<span><?php echo esc_html( $item['label'] ); ?></span>
+				</a>
+			</li>
+		<?php endforeach; ?>
+		<li class="hbv-tabbar__menu">
+			<button type="button" aria-expanded="false" aria-controls="hbv-sheet">
+				<?php echo hbv_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG de lista fixa, escapado em hbv_icon(). ?>
+				<span><?php esc_html_e( 'Menu', 'hbv' ); ?></span>
+			</button>
+		</li>
+	</ul>
+</nav>
+
+<?php /* O painel vem depois da barra para o Tab a partir de "Menu" entrar nele. */ ?>
 <div class="hbv-sheet" id="hbv-sheet" role="region" aria-label="<?php esc_attr_e( 'Menu de seções', 'hbv' ); ?>" hidden>
 	<?php if ( $sections ) : ?>
 		<h2><?php esc_html_e( 'Seções', 'hbv' ); ?></h2>
@@ -104,22 +124,3 @@ if ( get_privacy_policy_url() ) {
 		</ul>
 	<?php endif; ?>
 </div>
-
-<nav class="hbv-tabbar" aria-label="<?php esc_attr_e( 'Navegação no celular', 'hbv' ); ?>">
-	<ul>
-		<?php foreach ( $items as $item ) : ?>
-			<li>
-				<a href="<?php echo esc_url( $item['url'] ); ?>"<?php echo ! empty( $item['current'] ) ? ' aria-current="page"' : ''; ?><?php echo ! empty( $item['search'] ) ? ' data-hbv-focus-search' : ''; ?>>
-					<?php echo hbv_icon( $item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG de lista fixa, escapado em hbv_icon(). ?>
-					<span><?php echo esc_html( $item['label'] ); ?></span>
-				</a>
-			</li>
-		<?php endforeach; ?>
-		<li>
-			<button type="button" aria-expanded="false" aria-controls="hbv-sheet">
-				<?php echo hbv_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG de lista fixa, escapado em hbv_icon(). ?>
-				<span><?php esc_html_e( 'Menu', 'hbv' ); ?></span>
-			</button>
-		</li>
-	</ul>
-</nav>

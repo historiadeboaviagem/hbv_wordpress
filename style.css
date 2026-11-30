@@ -813,7 +813,13 @@ a.page-numbers:hover { background: var(--hbv-surface-alt); }
 @media (max-width: 63.999rem) {
 	.hbv-tabbar { display: block; }
 	.hbv-sheet:not([hidden]) { display: block; }
-	.hbv-navbar { display: none; }
+	.hbv-js .hbv-navbar { display: none; }
+	/* Sem JavaScript o painel não abre: o menu do topo fica visível e os botões "Menu" somem. */
+	html:not(.hbv-js) .hbv-nav { display: block; }
+	html:not(.hbv-js) .hbv-nav-toggle,
+	html:not(.hbv-js) .hbv-tabbar__menu { display: none; }
+	/* A barra flutuante do plugin AddToAny fica acima da barra do tema (o plugin usa estilo na própria tag). */
+	body.hbv-has-tabbar .a2a_floating_style.a2a_default_style { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important; }
 	.hbv-header .hbv-theme { display: none; }
 	body.hbv-has-tabbar { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
 	.hbv-totop { bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px) + var(--hbv-space-4)); }
