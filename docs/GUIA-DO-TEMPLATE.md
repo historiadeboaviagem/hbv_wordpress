@@ -1,16 +1,17 @@
 # Guia do template WordPress: História de Boa Viagem — Memória
 
-Tema clássico (PHP), sem dependências de plugins, com tipos de conteúdo próprios. Requer WordPress 6.4 ou superior e PHP 7.4 ou superior.
+Tema clássico (PHP). Desde a versão 1.1.0, os tipos de conteúdo, as taxonomias e os campos da ficha ficam no plugin **HBV Core** (repositório `renpv/hbv-core`), e o tema cuida só da apresentação. Requer WordPress 6.4 ou superior e PHP 7.4 ou superior.
 
-## 1. Instalação em cinco passos
+## 1. Instalação em seis passos
 
-1. Em Aparência > Temas > Adicionar > Enviar tema, envie `hbv-memoria.zip` e ative. Ao ativar, o tema cria os termos padrão (temas, períodos, tipos de lugar, papéis, tipos de obra e de instituição) e atualiza os links permanentes.
-2. Em Ferramentas > Estrutura inicial HBV, clique em "Criar estrutura inicial". Isso cria as páginas de seção e o menu principal de três níveis, igual ao mapa do site. Pode ser repetido sem duplicar nada.
-3. Em Configurações > Leitura, escolha "Uma página estática" para a página inicial (por exemplo a página Editorial) e uma página de postagens. O tema usa `front-page.php` nos dois casos.
-4. Em Aparência > Personalizar, defina o logotipo, o lema do site e a imagem do cabeçalho (1600 x 560 px, ideal: foto do Açude Vieirão). A imagem aparece no hero da home.
-5. Em Configurações > Links permanentes, escolha "Nome do post". Salve para regenerar as regras.
+1. Em Aparência > Temas > Adicionar > Enviar tema, envie `hbv-memoria.zip` e ative.
+2. Em Plugins, envie e ative o **HBV Core**. Ao ativar, ele registra os tipos de conteúdo, cria os termos padrão (temas, períodos, tipos de lugar, papéis, tipos de obra e de instituição) e atualiza os links permanentes. Sem o plugin, o tema funciona como tema de blog e mostra um aviso no painel.
+3. Em Ferramentas > Estrutura inicial HBV, clique em "Criar estrutura inicial". Isso cria as páginas de seção e o menu principal de três níveis, igual ao mapa do site. Pode ser repetido sem duplicar nada.
+4. Em Configurações > Leitura, escolha "Uma página estática" para a página inicial (por exemplo a página Editorial) e uma página de postagens. O tema usa `front-page.php` nos dois casos.
+5. Em Aparência > Personalizar, defina o logotipo, o lema do site e a imagem do cabeçalho (1600 x 560 px, ideal: foto do Açude Vieirão). A imagem aparece no hero da home.
+6. Em Configurações > Links permanentes, escolha "Nome do post". Salve para regenerar as regras.
 
-Com WP-CLI, o mesmo sem usar o painel: `wp theme install hbv-memoria.zip --activate`, `wp rewrite structure '/%postname%/' --hard` e `wp rewrite flush --hard`. A criação da estrutura inicial é feita pela tela de Ferramentas (uma ação de um clique).
+Com WP-CLI, o mesmo sem usar o painel: `wp theme install hbv-memoria.zip --activate`, `wp plugin install hbv-core.zip --activate`, `wp rewrite structure '/%postname%/' --hard` e `wp rewrite flush --hard`. A criação da estrutura inicial é feita pela tela de Ferramentas (uma ação de um clique).
 
 ## 2. Modelo de conteúdo
 
@@ -26,13 +27,13 @@ Com WP-CLI, o mesmo sem usar o painel: `wp theme install hbv-memoria.zip --activ
 
 Em todos os tipos, incluindo posts e páginas: taxonomia **Tema** (Cultura, Economia, Educação, Saúde, Turismo...) e **Período histórico** (os sete momentos, com ano inicial e final editáveis), além do campo **Fontes e bibliografia** (uma fonte por linha).
 
-Os campos estão registrados na API REST, então podem ser usados em importações e em integrações.
+Tipos, taxonomias e campos são registrados pelo plugin HBV Core (`includes/post-types.php`, `includes/taxonomies.php` e `includes/meta.php`). Os campos estão na API REST, então podem ser usados em importações e em integrações.
 
 ## 3. Templates
 
 | Arquivo | Função |
 |---|---|
-| `front-page.php` | Home: hero com busca, cards de números do acervo, seções com ícone, sete momentos, fatos do mês, biografias sorteadas, recentes e convite à colaboração |
+| `front-page.php` | Home: hero com busca, cards de números do acervo, seções com ícone, sete momentos, fatos do mês, quem nasceu neste dia, biografias sorteadas, recentes e convite à colaboração |
 | `page-templates/page-secao.php` | Portal de seção: texto, subpáginas em cartões e conteúdos do mesmo tema |
 | `page-templates/page-linha-do-tempo.php` | Os sete períodos com os conteúdos mais recentes de cada um |
 | `single.php` | Artigo longo, com selos, ficha, fontes, compartilhar, anterior e próximo, comentários |
@@ -40,13 +41,27 @@ Os campos estão registrados na API REST, então podem ser usados em importaçõ
 | `page.php` | Páginas comuns |
 | `archive-hbv_pessoa.php` | Índice A–Z com filtro por nome e ocupação |
 | `archive-hbv_logradouro.php` | Listas numeradas por tipo (avenidas, ruas, travessas) com filtro |
-| `archive-hbv_fato.php` | Calendário com abas de mês (`?hbv_mes=1` a `12`) |
+| `archive-hbv_fato.php` | Calendário com abas de mês (`?hbv_mes=1` a `12`); na visão de um mês mostra a abertura, os fatos, quem nasceu e morreu no mês e a bibliografia |
 | `archive-hbv.php` | Lugares, obras e instituições, com atalhos por tipo |
 | `archive.php` | Arquivos de tema, período, papel e demais taxonomias |
 | `search.php`, `404.php`, `index.php` | Busca em todo o acervo, página não encontrada e publicações |
-| `template-parts/card.php`, `fato.php` | Cartão (padrão, pessoa, seção, com ícone) e item de data e fato |
+| `template-parts/card.php`, `fato.php`, `aniversarios.php` | Cartão (padrão, pessoa, seção, com ícone), item de data e fato e lista de aniversários por dia |
 | `template-parts/tabbar.php` | Barra inferior do celular e painel "Menu" (chamado em `footer.php`) |
 | `inc/icons.php` | Ícones SVG próprios e mapa de ícone por seção |
+
+### Arquivo de um mês e aniversários (tema 1.2.0, plugin HBV Core 0.4.0 ou superior)
+
+O endereço `/datas-e-fatos/?hbv_mes=N` (N de 1 a 12; o antigo `/janeiro/` redireciona para ele) mostra, nesta ordem: abertura do mês, datas e fatos, "Nasceram em <mês>", "Morreram em <mês>" e bibliografia. Na visão "Ano todo" só aparecem os fatos.
+
+**Fatos sem dia.** A consulta inclui os fatos que têm só o mês (por exemplo "Campanhas governamentais de janeiro"): a meta `hbv_dia` pode não existir. Eles vêm primeiro no mês, com o selo "mês" e a linha "Ao longo de janeiro".
+
+**Option `hbv_meses`.** Gravada pelo plugin. Array indexado de 1 a 12; cada item tem `abertura_html` (HTML do texto de abertura, filtrado com `wp_kses_post`) e `bibliografia` (lista de textos, uma referência por item, escapados na saída). O tema lê tudo com `hbv_get_mes_info( $mes )` (`inc/template-tags.php`), que devolve as duas chaves vazias se faltar algo. Outras chaves do item são ignoradas.
+
+**Metas de biografia.** Numéricas: `hbv_nascimento_dia`, `hbv_nascimento_mes`, `hbv_nascimento_ano`, `hbv_falecimento_dia`, `hbv_falecimento_mes`, `hbv_falecimento_ano`. O ano é opcional (só aparece entre parênteses quando existe) e quem tem mês sem dia vai para o grupo "Dia não informado", no fim. `hbv_get_pessoas_por_data( $tipo, $mes, $dia, $limite )` faz a consulta (até 400 biografias, sem contagem total e sem cache de termos) e ordena em PHP por dia e nome.
+
+**Sem o plugin.** Se `hbv_core_active()` for falso, as funções devolvem listas vazias e nenhuma seção nova é impressa; nada gera erro.
+
+**Home.** "Nasceram neste dia" mostra até seis biografias cujo `hbv_nascimento_dia` e `hbv_nascimento_mes` são os de hoje no fuso do site (`wp_date`), com o link "Ver o mês completo". Sem resultados, a seção não aparece.
 
 ## 4. Editor de blocos
 
@@ -84,7 +99,7 @@ As entradas "Rede Pública" e "Rede Privada", que hoje apontam para a home, pass
 
 ## 7. Extensão e manutenção
 
-Cores, fontes e espaços: edite os tokens (`assets/css/tokens.css`) em um tema filho. Novo tipo de conteúdo: acrescente uma entrada em `hbv_post_type_defs()` (`inc/post-types.php`) e seus campos em `hbv_fields_for()` (`inc/meta.php`); `single-hbv.php` e `archive-hbv.php` passam a atendê-lo. Nova taxonomia: `hbv_taxonomy_defs()` em `inc/taxonomies.php`. Novo padrão de bloco: `inc/patterns.php`. Os tipos de conteúdo e campos pertencem ao tema. Ao trocar de tema, o conteúdo continua no banco de dados, mas os tipos deixam de aparecer no painel. Para evitar isso no longo prazo, mova `inc/post-types.php`, `inc/taxonomies.php` e `inc/meta.php` para um plugin de funcionalidades.
+Cores, fontes e espaços: edite os tokens (`assets/css/tokens.css`) em um tema filho. Novo tipo de conteúdo: no plugin HBV Core, acrescente uma entrada em `hbv_post_type_defs()` (`includes/post-types.php`) e seus campos em `hbv_fields_for()` (`includes/meta.php`); no tema, `single-hbv.php` e `archive-hbv.php` passam a atendê-lo. Nova taxonomia: `hbv_taxonomy_defs()` em `includes/taxonomies.php` do plugin. Novo padrão de bloco: `inc/patterns.php` do tema. Como o modelo fica no plugin, trocar de tema não esconde o conteúdo do painel. Sem o plugin, `inc/compat.php` define substitutos neutros para `hbv_post_type_defs()`, `hbv_cpts()`, `hbv_fields_for()` e `hbv_month_names()`.
 
 ### Tema, ícones e barra inferior
 
