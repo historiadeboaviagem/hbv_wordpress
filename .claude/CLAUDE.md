@@ -1,0 +1,24 @@
+# hbv_wordpress
+
+Código próprio do site historiadeboaviagem.com.br: o plugin `hbv-core` e o tema `hbv-memoria`, na estrutura de pastas do WordPress. Repositório **público**.
+
+## Verificação
+Não há suíte de testes automatizados.
+- `pre-commit run --all-files` e `pre-commit run --all-files --hook-stage pre-push` (sintaxe do PHP e do JavaScript).
+- Segredos: o hook do `gitleaks` só olha o que está no *stage*. Para o histórico inteiro, `gitleaks git .`.
+- Num clone novo, os hooks só rodam depois de `git config regras.preCommit true`.
+- Mudança no tema ou no plugin: conferir no WordPress local (ver o README), com `wp-content/debug.log`.
+
+## Versões
+- Mínimas: cabeçalhos de `wp-content/themes/hbv-memoria/style.css` e `wp-content/plugins/hbv-core/hbv-core.php` (WordPress 6.4, PHP 7.4).
+- Ambiente local: `docker-compose.yml` e `README.md` do `hbv-local` (WordPress 7.1.4, PHP 8.3, MySQL 8.0).
+- Versão de cada componente: o cabeçalho acima, mais `HBV_VERSION` (`functions.php`) e `HBV_CORE_VERSION` (`hbv-core.php`).
+
+## Armadilhas
+- A raiz do repositório vai para a pasta do site (`public_html`). **Não criar na raiz arquivo que exista numa instalação do WordPress**, em especial `.htaccess`.
+- Pasta nova fora de `wp-content/` precisa de um `.htaccess` com `Require all denied`.
+- O tema chama funções do plugin: mudar a assinatura quebra o tema. Sem o plugin, `inc/compat-fallbacks.php` só substitui `hbv_post_type_defs()`, `hbv_cpts()`, `hbv_fields_for()` e `hbv_month_names()`. Qualquer outra, como `hbv_seed_terms()`, só pode ser chamada com guarda (`function_exists` ou `hbv_core_active()`).
+- A pasta do tema é `hbv-memoria`: renomear desativa o tema nos sites e perde os ajustes do Personalizador.
+
+## Fluxo
+Branch curta a partir da `main`, com volta por PR. Ainda não há branch de ambiente: o deploy não foi configurado.

@@ -1,0 +1,35 @@
+# Hooks do projeto (framework pre-commit), a partir da base global.
+# Sem hooks que reformatam arquivos: o código importado dos repositórios de origem fica como está.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: check-yaml
+      - id: check-json
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: php-sintaxe
+        name: sintaxe do PHP (php -l)
+        language: system
+        files: \.php$
+        entry: bash -c 'for f in "$@"; do php -l "$f" >/dev/null || exit 1; done' --
+      - id: sintaxe-completa
+        name: sintaxe de todo o PHP e do JavaScript do tema
+        stages: [pre-push]
+        language: system
+        pass_filenames: false
+        always_run: true
+        entry: bash -c 'git ls-files -z "*.php" | xargs -0 -n1 php -l >/dev/null && node --check wp-content/themes/hbv-memoria/assets/js/main.js'
