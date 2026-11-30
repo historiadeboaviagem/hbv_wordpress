@@ -1,10 +1,10 @@
-wp-content/*
-!wp-content/plugins/
-wp-content/plugins/*
-!wp-content/plugins/hbv-core/
-!wp-content/themes/
-wp-content/themes/*
-!wp-content/themes/hbv-memoria/
+plugins/*
+!plugins/hbv-core/
+themes/*
+!themes/hbv-memoria/
+uploads/
+upgrade/
+debug.log
 wp-config.php
 .env
 *:Zone.Identifier

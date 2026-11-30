@@ -1,5 +1,7 @@
 # Repositório único do WordPress (hbv_wordpress)
 
+> **Nota de 30/11/2026:** este documento descreve a estrutura anterior (`wp-content/plugins/` e `wp-content/themes/` dentro do repositório, com destino em `public_html`). Desde a reorganização, `plugins/` e `themes/` ficam na raiz e o destino do deploy é `public_html/wp-content/`. Os caminhos abaixo são mantidos como registro histórico.
+
 Data: 2026-11-30. Situação: aprovado em 2026-11-30, com a integração do PR #1 do tema antes da migração (decisão posterior à aprovação).
 
 ## Intenção
