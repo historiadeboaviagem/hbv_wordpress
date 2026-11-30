@@ -6,7 +6,7 @@
  *
  * Os subcomandos públicos (links, limpar) ficam em HBV_Migracao_Command, com as
  * constantes (traits não têm constantes no PHP 7.4); este arquivo guarda só os
- * auxiliares privados. Ver docs/MIGRADOR.md, seção "Links internos (0.7.0)".
+ * auxiliares privados. Ver docs/hbv-core/MIGRADOR.md, seção "Links internos (0.7.0)".
  *
  * @package hbv-core
  */

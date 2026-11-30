@@ -63,13 +63,13 @@ add_action( 'after_setup_theme', 'hbv_core_load', 1 );
 
 /**
  * Comandos WP-CLI do migrador e da revisão editorial (só carregados no WP-CLI).
- * Ver docs/MIGRADOR.md e docs/REVISAO.md.
+ * Ver docs/hbv-core/MIGRADOR.md e docs/hbv-core/REVISAO.md.
  */
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once HBV_CORE_DIR . 'includes/cli/class-hbv-migracao-command.php';
 	WP_CLI::add_command( 'hbv migracao', 'HBV_Migracao_Command' );
 
-	// Revisão editorial (ver docs/REVISAO.md). A camada de dados também vale no CLI.
+	// Revisão editorial (ver docs/hbv-core/REVISAO.md). A camada de dados também vale no CLI.
 	require_once HBV_CORE_DIR . 'includes/revisao/class-hbv-revisao.php';
 	require_once HBV_CORE_DIR . 'includes/cli/class-hbv-revisao-command.php';
 	WP_CLI::add_command( 'hbv revisao', 'HBV_Revisao_Command' );

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 Monta o TSV de casos da Revisão editorial (importado pela tela "Revisão editorial > Importar e exportar"
-ou por `wp hbv revisao importar`) a partir dos relatórios da migração. Ver docs/REVISAO.md.
+ou por `wp hbv revisao importar`) a partir dos relatórios da migração. Ver docs/hbv-core/REVISAO.md.
 
 1. Exportar do banco o que o script precisa (só leitura):
      IDS=$(tail -n +2 links-2-nao-resolvidos.tsv | cut -f1 | sort -u | paste -sd,)
-     wp eval-file wp-content/plugins/hbv-core/tools/migracao/exportar_revisao.php "$IDS" > dados-revisao.json
+     ~/dev/hbv-local/scripts/wp.sh eval-file - "$IDS" < <raiz do repositório>/tools/migracao/exportar_revisao.php > dados-revisao.json
 2. Gerar os casos:
      python3 gerar_casos.py --dados dados-revisao.json --host https://www.historiadeboaviagem.com.br \
          --papel papel-incertos.tsv --papel-res papel-res.jsonl \

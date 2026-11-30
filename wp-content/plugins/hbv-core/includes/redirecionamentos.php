@@ -2,7 +2,7 @@
 /**
  * Redirecionamentos 301 dos endereços antigos (posts convertidos, termos de autoria, páginas de mês e categorias).
  *
- * Ver docs/MIGRADOR.md, seção "Módulo de redirecionamentos".
+ * Ver docs/hbv-core/MIGRADOR.md, seção "Módulo de redirecionamentos".
  *
  * @package hbv-core
  */

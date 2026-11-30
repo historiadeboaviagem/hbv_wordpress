@@ -2,7 +2,7 @@
 /**
  * Comandos WP-CLI do migrador: wp hbv migracao <converter|desfazer|status|verificar|obras|titulos|meses|campos|links|limpar>.
  *
- * Ver docs/MIGRADOR.md. Este arquivo só é carregado quando WP_CLI está ativo.
+ * Ver docs/hbv-core/MIGRADOR.md. Este arquivo só é carregado quando WP_CLI está ativo.
  *
  * @package hbv-core
  */

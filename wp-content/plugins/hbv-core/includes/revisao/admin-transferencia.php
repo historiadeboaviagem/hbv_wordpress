@@ -90,7 +90,7 @@ function hbv_revisao_pagina_transferencia() {
 	// Importar.
 	echo '<div class="hbv-revisao-caso hbv-revisao-bloco">';
 	echo '<h2>Importar casos</h2>';
-	echo '<p>Envie o arquivo .tsv gerado pelo script de revisão (cabeçalho: <code>chave, tipo, post_id, resumo, evidencia, acao, parametros</code>, separado por tabulação). Casos cuja chave já existe são pulados e a decisão deles não muda. O formato completo está em <code>docs/REVISAO.md</code>.</p>';
+	echo '<p>Envie o arquivo .tsv gerado pelo script de revisão (cabeçalho: <code>chave, tipo, post_id, resumo, evidencia, acao, parametros</code>, separado por tabulação). Casos cuja chave já existe são pulados e a decisão deles não muda. O formato completo está em <code>docs/hbv-core/REVISAO.md</code>.</p>';
 	printf( '<form method="post" action="%s" enctype="multipart/form-data">', esc_url( admin_url( 'admin-post.php' ) ) );
 	echo '<input type="hidden" name="action" value="hbv_revisao_importar" />';
 	wp_nonce_field( 'hbv_revisao_importar' );

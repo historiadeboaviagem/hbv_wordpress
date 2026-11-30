@@ -1,6 +1,6 @@
 # Design system: História de Boa Viagem — Memória
 
-Versão 1.1. Fonte de verdade técnica: `assets/css/tokens.css` (variáveis) e `style.css` (componentes). Referência visual: `docs/design-system.html`.
+Versão 1.1. Fonte de verdade técnica: `assets/css/tokens.css` (variáveis) e `style.css` (componentes). Referência visual: `docs/hbv-memoria/design-system.html`.
 
 ## 1. Princípios
 
@@ -117,4 +117,4 @@ Meta WCAG 2.1 AA. Estrutura de títulos: um h1 por página, h2 para seções, h3
 
 ## 10. Como estender
 
-Crie um tema filho e altere só os tokens em `:root` para mudar cor e fonte. Para um novo componente, use o prefixo `hbv-`, só tokens semânticos (nunca valores soltos) e adicione o item a esta tabela e a `docs/design-system.html`. Para um novo tipo de conteúdo, adicione-o em `inc/post-types.php` e seus campos em `inc/meta.php`; o template genérico `single-hbv.php` já mostra ficha, texto, fontes e relacionados.
+Crie um tema filho e altere só os tokens em `:root` para mudar cor e fonte. Para um novo componente, use o prefixo `hbv-`, só tokens semânticos (nunca valores soltos) e adicione o item a esta tabela e a `docs/hbv-memoria/design-system.html`. Para um novo tipo de conteúdo, adicione-o em `inc/post-types.php` e seus campos em `inc/meta.php`; o template genérico `single-hbv.php` já mostra ficha, texto, fontes e relacionados.

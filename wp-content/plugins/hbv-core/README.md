@@ -42,7 +42,7 @@ e voltam a aparecer ao reativar.
 
 ## Desenvolvimento local
 
-O ambiente `hbv-local` (Docker no WSL) monta este repositório em `wp-content/plugins/hbv-core`.
+O ambiente `hbv-local` (Docker no WSL) monta esta pasta em `wp-content/plugins/hbv-core`.
 
 ```bash
 ./scripts/wp.sh plugin activate hbv-core
@@ -55,7 +55,7 @@ Comandos WP-CLI (`wp hbv migracao converter|desfazer|status|verificar`) converte
 para os tipos do plugin, com registro por lote, desfazer e redirecionamento 301 dos endereços
 antigos (módulo `includes/redirecionamentos.php`, sempre ativo; desligável com o filtro
 `hbv_core_redirecionar`). Rodam só no ambiente local. Fluxo, formato do plano e regras em
-[`docs/MIGRADOR.md`](docs/MIGRADOR.md); ajuda com `wp help hbv migracao converter`.
+[`docs/hbv-core/MIGRADOR.md`](../../../docs/hbv-core/MIGRADOR.md); ajuda com `wp help hbv migracao converter`.
 
 Desde a 0.3.0, `wp hbv migracao obras` divide as páginas de bibliografia e discografia em uma
 obra por livro ou disco (taxonomia Autoria) e `wp hbv migracao titulos` aplica títulos revisados.
@@ -76,7 +76,7 @@ Desde a 0.7.0, `wp hbv migracao links` reescreve os links internos dos textos pa
 Desde a 0.8.0, o menu **Revisão editorial** reúne os casos duvidosos que a migração deixou, para uma
 revisora (papel "Revisor(a) de conteúdo", capability `hbv_revisar`) aplicar a sugestão, resolver à mão
 ou rejeitar. Os casos são importados por `wp hbv revisao importar` (TSV gerado fora). Guia para quem
-revisa e para quem administra em [`docs/REVISAO.md`](docs/REVISAO.md).
+revisa e para quem administra em [`docs/hbv-core/REVISAO.md`](../../../docs/hbv-core/REVISAO.md).
 
 ## Próximos módulos (plano de modernização)
 

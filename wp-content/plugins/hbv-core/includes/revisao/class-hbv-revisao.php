@@ -216,7 +216,7 @@ class HBV_Revisao {
 	 * Cria a capability do administrador e o papel "Revisor(a) de conteúdo".
 	 *
 	 * O papel tem as mesmas capabilities do editor mais a da revisão. Nada é removido
-	 * automaticamente (não há uninstall.php): ver docs/REVISAO.md.
+	 * automaticamente (não há uninstall.php): ver docs/hbv-core/REVISAO.md.
 	 */
 	private static function instalar_papeis() {
 		$admin = get_role( 'administrator' );

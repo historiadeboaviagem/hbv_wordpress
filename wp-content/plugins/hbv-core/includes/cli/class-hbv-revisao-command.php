@@ -2,7 +2,7 @@
 /**
  * Comandos WP-CLI da revisão editorial: wp hbv revisao <importar|status|exportar|remover>.
  *
- * Ver docs/REVISAO.md. Este arquivo só é carregado quando WP_CLI está ativo.
+ * Ver docs/hbv-core/REVISAO.md. Este arquivo só é carregado quando WP_CLI está ativo.
  *
  * @package hbv-core
  */

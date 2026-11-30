@@ -2,7 +2,9 @@
 /**
  * Exporta, em JSON na saída padrão, o que gerar_casos.py precisa do banco. Só leitura.
  *
- * Uso: wp eval-file wp-content/plugins/hbv-core/tools/migracao/exportar_revisao.php "<ids dos links, separados por vírgula>" > dados-revisao.json
+ * Este arquivo fica fora do plugin, então o contêiner do hbv-local não o enxerga: ele vai pela entrada padrão.
+ * Uso, na raiz do repositório:
+ *   ~/dev/hbv-local/scripts/wp.sh eval-file - "<ids dos links, separados por vírgula>" < tools/migracao/exportar_revisao.php > dados-revisao.json
  *
  * @package hbv-core
  */
