@@ -1,0 +1,13 @@
+wp-content/*
+!wp-content/plugins/
+wp-content/plugins/*
+!wp-content/plugins/hbv-core/
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/hbv-memoria/
+wp-config.php
+.env
+*:Zone.Identifier
+.DS_Store
+node_modules/
+vendor/
