@@ -33,7 +33,7 @@ Tipos, taxonomias e campos são registrados pelo plugin HBV Core (`includes/post
 
 | Arquivo | Função |
 |---|---|
-| `front-page.php` | Home: hero com busca e números, seções, sete momentos, fatos do mês, quem nasceu neste dia, biografias sorteadas, recentes e convite à colaboração |
+| `front-page.php` | Home: hero com busca, cards de números do acervo, seções com ícone, sete momentos, fatos do mês, quem nasceu neste dia, biografias sorteadas, recentes e convite à colaboração |
 | `page-templates/page-secao.php` | Portal de seção: texto, subpáginas em cartões e conteúdos do mesmo tema |
 | `page-templates/page-linha-do-tempo.php` | Os sete períodos com os conteúdos mais recentes de cada um |
 | `single.php` | Artigo longo, com selos, ficha, fontes, compartilhar, anterior e próximo, comentários |
@@ -45,7 +45,9 @@ Tipos, taxonomias e campos são registrados pelo plugin HBV Core (`includes/post
 | `archive-hbv.php` | Lugares, obras e instituições, com atalhos por tipo |
 | `archive.php` | Arquivos de tema, período, papel e demais taxonomias |
 | `search.php`, `404.php`, `index.php` | Busca em todo o acervo, página não encontrada e publicações |
-| `template-parts/card.php`, `fato.php`, `aniversarios.php` | Cartão (padrão, pessoa, seção), item de data e fato e lista de aniversários por dia |
+| `template-parts/card.php`, `fato.php`, `aniversarios.php` | Cartão (padrão, pessoa, seção, com ícone), item de data e fato e lista de aniversários por dia |
+| `template-parts/tabbar.php` | Barra inferior do celular e painel "Menu" (chamado em `footer.php`) |
+| `inc/icons.php` | Ícones SVG próprios e mapa de ícone por seção |
 
 ### Arquivo de um mês e aniversários (tema 1.2.0, plugin HBV Core 0.4.0 ou superior)
 
@@ -99,6 +101,13 @@ As entradas "Rede Pública" e "Rede Privada", que hoje apontam para a home, pass
 
 Cores, fontes e espaços: edite os tokens (`assets/css/tokens.css`) em um tema filho. Novo tipo de conteúdo: no plugin HBV Core, acrescente uma entrada em `hbv_post_type_defs()` (`includes/post-types.php`) e seus campos em `hbv_fields_for()` (`includes/meta.php`); no tema, `single-hbv.php` e `archive-hbv.php` passam a atendê-lo. Nova taxonomia: `hbv_taxonomy_defs()` em `includes/taxonomies.php` do plugin. Novo padrão de bloco: `inc/patterns.php` do tema. Como o modelo fica no plugin, trocar de tema não esconde o conteúdo do painel. Sem o plugin, `inc/compat.php` define substitutos neutros para `hbv_post_type_defs()`, `hbv_cpts()`, `hbv_fields_for()` e `hbv_month_names()`.
 
+### Tema, ícones e barra inferior
+
+- **Tema claro e escuro:** o seletor aparece no cabeçalho (computador) e no painel "Menu" (celular). Um script curto em `functions.php` (`hbv_theme_init_script`) aplica a escolha guardada antes da pintura. Sem JavaScript o site segue o tema do aparelho.
+- **Ícones:** todos em `inc/icons.php` (`hbv_icon_paths()`). Para um ícone novo, acrescente o caminho SVG (grade de 24 px, traço) e use `hbv_icon( 'nome' )`. O ícone de cada seção vem do endereço (slug) da página; o filtro `hbv_section_icons` ajusta ou acrescenta seções.
+- **Barra inferior:** itens definidos em `template-parts/tabbar.php`, ajustáveis pelo filtro `hbv_tabbar_items`. "Linha do tempo" (página `linha-do-tempo`) e "Mapa" (página com o endereço `mapa`) só aparecem se a página existir. As seções do painel vêm do menu principal (primeiro nível).
+- **Compartilhar no X:** link simples em `hbv_share_links()` (`x.com/intent/post`), sem script de terceiros.
+
 ## 8. Lista de verificação antes de publicar
 
-Contraste e foco por teclado em todas as páginas; menu por toque no celular; busca retornando todos os tipos; índice A–Z com 550 itens rápido (carrega em uma página); legendas e texto alternativo nas fotos; campo Fontes preenchido nos textos novos; imagens em largura máxima de 1600 px; cabeçalhos de segurança e HTTPS no servidor; teste de impressão de um artigo longo; política de privacidade e página Direitos Autorais publicadas.
+Contraste e foco por teclado em todas as páginas; menu por toque no celular (barra inferior e painel "Menu", com o botão de tema); busca retornando todos os tipos; índice A–Z com 550 itens rápido (carrega em uma página); legendas e texto alternativo nas fotos; campo Fontes preenchido nos textos novos; imagens em largura máxima de 1600 px; cabeçalhos de segurança e HTTPS no servidor; teste de impressão de um artigo longo; política de privacidade e página Direitos Autorais publicadas.

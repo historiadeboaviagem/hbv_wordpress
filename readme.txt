@@ -20,4 +20,4 @@ Design system próprio (tokens e componentes), templates para os tipos de conte�
 docs/RESUMO-DO-SITE.md, docs/DESIGN-SYSTEM.md, docs/GUIA-DO-TEMPLATE.md e docs/design-system.html.
 
 == Privacidade ==
-O tema não carrega fontes, scripts nem contadores de terceiros. Os links de compartilhamento abrem os serviços apenas quando o visitante clica.
+O tema não carrega fontes, scripts nem contadores de terceiros. Os links de compartilhamento (WhatsApp, Facebook, X e e-mail) abrem os serviços apenas quando o visitante clica. A escolha de tema claro ou escuro fica só no navegador do visitante (localStorage), sem envio ao servidor.
