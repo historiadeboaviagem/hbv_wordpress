@@ -18,6 +18,7 @@ O ambiente `hbv-local` (Docker no WSL, fora deste repositório) monta as duas pa
 ```bash
 pre-commit run --all-files
 pre-commit run --all-files --hook-stage pre-push
+gitleaks git .    # segredos no histórico inteiro; o hook de commit só olha o que está no stage
 ```
 Não há testes automatizados: mudança de comportamento se confere no WordPress local, olhando o `wp-content/debug.log`.
 
