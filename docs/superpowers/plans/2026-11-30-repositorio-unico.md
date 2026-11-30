@@ -1,5 +1,7 @@
 # Repositório único do WordPress: plano de implementação
 
+> **Nota de 30/11/2026:** este documento descreve a estrutura anterior (`wp-content/plugins/` e `wp-content/themes/` dentro do repositório, com destino em `public_html`). Desde a reorganização, `plugins/` e `themes/` ficam na raiz e o destino do deploy é `public_html/wp-content/`. Os caminhos abaixo são mantidos como registro histórico.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Integrar o PR #1 do tema e reunir tema e plugin em `historiadeboaviagem/hbv_wordpress`, com a estrutura do WordPress.
