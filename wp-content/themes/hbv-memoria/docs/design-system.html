@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system: História de Boa Viagem — Memória</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+	.ds-wrap { max-width: 64rem; margin: 0 auto; padding: 2rem var(--hbv-gutter) 5rem; }
+	.ds-wrap > section { padding-block: var(--hbv-space-6); border-top: 1px solid var(--hbv-border); }
+	.ds-wrap > section:first-of-type { border-top: 0; }
+	.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: var(--hbv-space-4); list-style: none; margin: 0; padding: 0; }
+	.ds-swatch { border: 1px solid var(--hbv-border); border-radius: var(--hbv-radius-sm); overflow: hidden; background: var(--hbv-surface); font-size: var(--hbv-fs-xs); }
+	.ds-swatch i { display: block; height: 3.5rem; }
+	.ds-swatch b, .ds-swatch span { display: block; padding: 0 var(--hbv-space-3); }
+	.ds-swatch b { padding-top: var(--hbv-space-2); font-size: var(--hbv-fs-sm); }
+	.ds-swatch span { padding-bottom: var(--hbv-space-2); color: var(--hbv-text-muted); font-variant-numeric: tabular-nums; }
+	.ds-row { display: flex; flex-wrap: wrap; gap: var(--hbv-space-4); align-items: center; }
+	.ds-demo { padding: var(--hbv-space-5); background: var(--hbv-surface); border: 1px solid var(--hbv-border); border-radius: var(--hbv-radius-md); }
+	.ds-demo--dark { background: var(--hbv-chrome-bg); color: var(--hbv-chrome-text); border-color: var(--hbv-chrome-bg); }
+	.ds-type { display: grid; gap: var(--hbv-space-3); }
+	.ds-type > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--hbv-space-4); align-items: baseline; }
+	.ds-type small { color: var(--hbv-text-muted); font-size: var(--hbv-fs-xs); }
+	.ds-space { display: flex; align-items: flex-end; gap: var(--hbv-space-4); flex-wrap: wrap; }
+	.ds-space div { text-align: center; font-size: var(--hbv-fs-xs); color: var(--hbv-text-muted); }
+	.ds-space i { display: block; background: var(--hbv-accent); margin: 0 auto var(--hbv-space-1); }
+	.ds-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--hbv-fs-xs); background: var(--hbv-surface-alt); padding: 0.1rem 0.4rem; border-radius: var(--hbv-radius-sm); }
+	.ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--hbv-space-3); list-style: none; margin: 0; padding: 0; }
+	.ds-icons li { display: grid; justify-items: center; gap: var(--hbv-space-1); padding: var(--hbv-space-3); background: var(--hbv-surface); border: 1px solid var(--hbv-border); border-radius: var(--hbv-radius-sm); font-size: var(--hbv-fs-xs); color: var(--hbv-text-muted); }
+	.ds-icons .hbv-icon { color: var(--hbv-accent); width: 1.75rem; height: 1.75rem; }
+	/* Moldura de celular: o transform faz a barra fixa e o painel ficarem presos a esta caixa. */
+	.ds-phone { position: relative; width: 390px; max-width: 100%; height: 520px; overflow: hidden; transform: translateZ(0); background: var(--hbv-bg); border: 1px solid var(--hbv-border); border-radius: var(--hbv-radius-md); }
+	.ds-phone .hbv-tabbar { display: block; }
+	.ds-phone .hbv-sheet:not([hidden]) { display: block; max-height: 22rem; }
+	.ds-phone p { margin: var(--hbv-space-4); font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+	.ds-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--hbv-space-5); }
+</style>
+</head>
+<body>
+<div class="ds-wrap">
+
+	<header class="hbv-page-head hbv-page-head--wide">
+		<p class="hbv-eyebrow">Design system, versão 1.3</p>
+		<h1>História de Boa Viagem — Memória</h1>
+		<p class="hbv-page-head__desc">Tokens e componentes do tema WordPress do acervo histórico do Município. Esta página usa os mesmos arquivos de estilo do tema.</p>
+	</header>
+
+	<section aria-labelledby="cores">
+		<h2 id="cores">Cor</h2>
+		<p>Paleta base com nomes do território; os componentes só usam os tokens semânticos.</p>
+		<ul class="ds-swatches">
+			<li class="ds-swatch"><i style="background:var(--hbv-terra-600)"></i><b>Terra 600</b><span>#8F4A2E · marca</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-terra-700)"></i><b>Terra 700</b><span>#7A3E26 · hover</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-couro-900)"></i><b>Couro 900</b><span>#2B1F18 · texto, menu</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-couro-700)"></i><b>Couro 700</b><span>#4D3A2D · submenu</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-areia-100)"></i><b>Areia 100</b><span>#F5EFE2 · fundo</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-areia-50)"></i><b>Areia 50</b><span>#FBF8F1 · superfície</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-areia-200)"></i><b>Areia 200</b><span>#EADFCB · fichas</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-areia-300)"></i><b>Areia 300</b><span>#D9CAAE · bordas</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-acude-700)"></i><b>Açude 700</b><span>#17566E · links</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-acude-100)"></i><b>Açude 100</b><span>#DCEAF1 · informação</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-caatinga-700)"></i><b>Caatinga 700</b><span>#47612C · sucesso</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-ocre-600)"></i><b>Ocre 600</b><span>#B97A1C · foco</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-ocre-400)"></i><b>Ocre 400</b><span>#D9A441 · sobre escuro</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-ocre-100)"></i><b>Ocre 100</b><span>#F7E8C6 · citações</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-pedra-600)"></i><b>Pedra 600</b><span>#6A6057 · texto secundário</span></li>
+			<li class="ds-swatch"><i style="background:var(--hbv-alerta-700)"></i><b>Alerta 700</b><span>#9B2C1C · erro</span></li>
+		</ul>
+	</section>
+
+	<section aria-labelledby="tipografia">
+		<h2 id="tipografia">Tipografia</h2>
+		<div class="ds-type">
+			<div><small>h1 · 30–40 px</small><span style="font-family:var(--hbv-font-display);font-size:var(--hbv-fs-3xl);font-weight:700;line-height:1.2">A história da cidade de Boa Viagem</span></div>
+			<div><small>h2 · 30 px</small><span style="font-family:var(--hbv-font-display);font-size:var(--hbv-fs-2xl);font-weight:700;line-height:1.2">1º Momento: de uma fazenda à vila</span></div>
+			<div><small>h3 · 24 px</small><span style="font-family:var(--hbv-font-display);font-size:var(--hbv-fs-xl);font-weight:700">Da Lagoa do Cavalo Morto à capela</span></div>
+			<div><small>Lead · 20 px</small><span style="font-size:var(--hbv-fs-lg)">A história do Município de Boa Viagem em fatos e fotos.</span></div>
+			<div><small>Texto · 17 px</small><span>Em 1863 a vila já possuía oitenta casas e, graças ao bom desempenho de sua produção agrícola, ganhou um significativo aumento de população.</span></div>
+			<div><small>Meta · 15 px</small><span style="font-size:var(--hbv-fs-sm);color:var(--hbv-text-muted)">Publicado em 18 de junho de 2021 · Por Eliel Rafael da Silva Júnior</span></div>
+			<div><small>Rótulo · 13 px</small><span class="hbv-eyebrow">Sertão Central do Ceará</span></div>
+		</div>
+	</section>
+
+	<section aria-labelledby="espaco">
+		<h2 id="espaco">Espaçamento</h2>
+		<div class="ds-space">
+			<div><i style="width:4px;height:4px"></i>1 · 4</div>
+			<div><i style="width:8px;height:8px"></i>2 · 8</div>
+			<div><i style="width:12px;height:12px"></i>3 · 12</div>
+			<div><i style="width:16px;height:16px"></i>4 · 16</div>
+			<div><i style="width:24px;height:24px"></i>5 · 24</div>
+			<div><i style="width:32px;height:32px"></i>6 · 32</div>
+			<div><i style="width:48px;height:48px"></i>7 · 48</div>
+			<div><i style="width:64px;height:64px"></i>8 · 64</div>
+		</div>
+	</section>
+
+	<section aria-labelledby="acoes">
+		<h2 id="acoes">Botões, campos e selos</h2>
+		<div class="ds-demo">
+			<div class="ds-row" style="margin-bottom:var(--hbv-space-5)">
+				<a class="hbv-btn" href="#acoes">Buscar</a>
+				<a class="hbv-btn hbv-btn--ghost" href="#acoes">Ver a linha do tempo</a>
+			</div>
+			<form class="hbv-search" action="#" onsubmit="return false" style="margin-bottom:var(--hbv-space-5)">
+				<label class="screen-reader-text" for="ds-busca">Pesquisar no acervo</label>
+				<input type="search" id="ds-busca" placeholder="Pesquisar no acervo">
+				<button type="submit" class="hbv-btn">Buscar</button>
+			</form>
+			<ul class="hbv-badges" style="margin:0">
+				<li><a class="hbv-badge hbv-badge--tema" href="#acoes">Cultura</a></li>
+				<li><a class="hbv-badge hbv-badge--periodo" href="#acoes">1º Momento</a></li>
+				<li><span class="hbv-badge">Biografia</span></li>
+			</ul>
+		</div>
+		<div class="ds-grid-2" style="margin-top:var(--hbv-space-5)">
+			<p class="hbv-alert">A informação aparece em azul claro, com texto de apoio.</p>
+			<p class="hbv-alert hbv-alert--success">Comentário enviado. Obrigado pela contribuição.</p>
+			<p class="hbv-alert hbv-alert--danger">Não foi possível enviar. Confira o e-mail informado.</p>
+		</div>
+	</section>
+
+	<section aria-labelledby="navegacao">
+		<h2 id="navegacao">Menu, trilha e abas</h2>
+		<div class="hbv-navbar" style="margin-bottom:var(--hbv-space-5)">
+			<div style="padding-inline:var(--hbv-space-3)">
+				<ul class="hbv-menu" style="display:flex;flex-wrap:wrap">
+					<li><a href="#navegacao">Editorial</a></li>
+					<li><a href="#navegacao">A História do Município</a></li>
+					<li class="current-menu-item"><a href="#navegacao">A Cidade</a></li>
+					<li><a href="#navegacao">A Cultura</a></li>
+					<li><a href="#navegacao">A Educação</a></li>
+					<li><a href="#navegacao">A História Política</a></li>
+					<li><a href="#navegacao">A Saúde</a></li>
+					<li><a href="#navegacao">O Turismo</a></li>
+				</ul>
+			</div>
+		</div>
+		<nav class="hbv-breadcrumbs" aria-label="Você está em"><ol><li><a href="#navegacao">Início</a></li><li><a href="#navegacao">Biografias</a></li><li aria-current="page">Antônio de Almeida Lustosa</li></ol></nav>
+		<ul class="hbv-tabs">
+			<li><a href="#navegacao">Ano todo</a></li><li><a href="#navegacao">Jan</a></li><li><a href="#navegacao">Fev</a></li><li><a href="#navegacao" aria-current="true">Nov</a></li><li><a href="#navegacao">Dez</a></li>
+		</ul>
+		<ul class="hbv-az">
+			<li><a href="#navegacao">A</a></li><li><a href="#navegacao">B</a></li><li><span>C</span></li><li><a href="#navegacao">D</a></li><li><span>E</span></li><li><a href="#navegacao">F</a></li>
+		</ul>
+	</section>
+
+	<section aria-labelledby="cartoes">
+		<h2 id="cartoes">Cartões</h2>
+		<ul class="hbv-grid">
+			<li>
+				<article class="hbv-card">
+					<div class="hbv-card__body">
+						<p class="hbv-card__kicker">Artigo · Economia</p>
+						<h3 class="hbv-card__title"><a href="#cartoes">Os recursos hídricos do Município</a></h3>
+						<p class="hbv-card__excerpt">Rio Boa Viagem, açudes e o abastecimento da cidade ao longo dos séculos.</p>
+						<p class="hbv-card__meta">18 de junho de 2021</p>
+					</div>
+				</article>
+			</li>
+			<li>
+				<article class="hbv-card hbv-card--pessoa">
+					<div class="hbv-card__body">
+						<p class="hbv-card__kicker">Biografia · Cultura</p>
+						<h3 class="hbv-card__title"><a href="#cartoes">Maria Auzerina Paiva Chaves</a></h3>
+						<p class="hbv-card__meta">Professora</p>
+					</div>
+				</article>
+			</li>
+			<li>
+				<article class="hbv-card hbv-card--secao">
+					<div class="hbv-card__body">
+						<h3 class="hbv-card__title"><a href="#cartoes">A Saúde</a></h3>
+						<p class="hbv-card__excerpt">Rede pública e privada, da atenção primária ao pronto atendimento.</p>
+					</div>
+				</article>
+			</li>
+		</ul>
+	</section>
+
+	<section aria-labelledby="texto">
+		<h2 id="texto">Texto histórico</h2>
+		<dl class="hbv-ficha">
+			<div><dt>Nascimento</dt><dd>14 de janeiro de 1771</dd></div>
+			<div><dt>Local</dt><dd>Fazenda Cavalo Morto</dd></div>
+			<div><dt>Ocupação</dt><dd>Capitão e fazendeiro</dd></div>
+		</dl>
+		<div class="hbv-prose">
+			<h2 class="hbv-basicas">As informações básicas</h2>
+			<p>Segundo a classificação do IBGE, Boa Viagem é uma cidade de porte pequeno, pois abriga menos de 50 mil habitantes.</p>
+
+			<div class="hbv-momento">
+				<p class="hbv-momento__periodo">1743 a 1864</p>
+				<h2>1º Momento: de uma fazenda à vila</h2>
+				<p>Acredita-se que as primeiras habitações surgiram na primeira metade do século XVIII, em torno de uma fazenda de criação de gado.</p>
+			</div>
+
+			<blockquote class="is-style-hbv-fonte">
+				<p>A Lagoa do Cavalo Morto deu origem à cidade de Boa Viagem, no Ceará, fundada sob as bênçãos de Nossa Senhora da Boa Viagem.</p>
+				<cite>Cavalcante Mota, 2000: p. 15</cite>
+			</blockquote>
+
+			<blockquote class="is-style-hbv-lei">
+				<p>Art. 15 – É proibido, dentro do perímetro urbano, edificar-se casas de palha ou taipa.</p>
+				<cite>Lei nº 2, de 30 de maio de 1937</cite>
+			</blockquote>
+
+			<figure class="is-style-hbv-historica">
+				<div style="aspect-ratio:16/9;background:linear-gradient(135deg,var(--hbv-areia-300),var(--hbv-terra-300));border-radius:var(--hbv-radius-sm)" role="img" aria-label="Espaço reservado para fotografia histórica"></div>
+				<figcaption>Imagem do Mercado Público Municipal por volta de 1960.</figcaption>
+			</figure>
+
+			<ul class="hbv-cronologia">
+				<li><strong>1771</strong> Casamento na Fazenda Cavalo Morto.</li>
+				<li><strong>1864</strong> Emancipação política do Município.</li>
+				<li><strong>1931</strong> Extinção do Município.</li>
+			</ul>
+
+			<div class="hbv-nota"><strong>Nota do editor.</strong> Se você tem fotografias ou documentos sobre este assunto, escreva pela página Fale conosco.</div>
+		</div>
+		<div class="hbv-fontes">
+			<h2>Fontes e bibliografia</h2>
+			<ol>
+				<li>FRANCO, Francisco; VIEIRA, Cavalcante. Boa Viagem, conhecer, amar e defender. Fortaleza: LCR, 2007.</li>
+				<li>NASCIMENTO, Raimundo. Memórias de minha terra. Fortaleza: Encaixe, 2002.</li>
+			</ol>
+		</div>
+	</section>
+
+	<section aria-labelledby="listas">
+		<h2 id="listas">Datas, linha do tempo e índices</h2>
+		<div class="ds-grid-2">
+			<ul class="hbv-fatos">
+				<li class="hbv-fato"><span class="hbv-dia" aria-hidden="true"><span class="hbv-dia__n">21</span><span class="hbv-dia__m">nov</span></span><div><h3 class="hbv-fato__title"><a href="#listas">Emancipação política do Município</a></h3><p class="hbv-fato__meta">21 de novembro de 1864 · Boa Viagem</p></div></li>
+				<li class="hbv-fato"><span class="hbv-dia" aria-hidden="true"><span class="hbv-dia__n">18</span><span class="hbv-dia__m">nov</span></span><div><h3 class="hbv-fato__title"><a href="#listas">Vila elevada a cidade</a></h3><p class="hbv-fato__meta">1938</p></div></li>
+				<li class="hbv-fato"><span class="hbv-dia hbv-dia--mes" aria-hidden="true"><span class="hbv-dia__n">mês</span><span class="hbv-dia__m">nov</span></span><div><h3 class="hbv-fato__title"><a href="#listas">Campanhas governamentais de novembro</a></h3><p class="hbv-fato__meta">Ao longo de novembro</p></div></li>
+			</ul>
+			<ol class="hbv-timeline">
+				<li class="hbv-timeline__item"><p class="hbv-timeline__range">1743 a 1864</p><h3 class="hbv-timeline__title"><a href="#listas">1º Momento</a></h3><p class="hbv-timeline__desc">Das primeiras habitações à emancipação.</p></li>
+				<li class="hbv-timeline__item"><p class="hbv-timeline__range">1864 a 1889</p><h3 class="hbv-timeline__title"><a href="#listas">2º Momento</a></h3><p class="hbv-timeline__desc">Primeiros anos do Município.</p></li>
+			</ol>
+		</div>
+		<h3 style="margin-top:var(--hbv-space-6)">Índice e lista numerada</h3>
+		<ul class="hbv-index">
+			<li><a href="#listas">Abel Alves de Morais</a><span class="hbv-index__meta">músico e rabequeiro</span></li>
+			<li><a href="#listas">Adelide de Carvalho</a><span class="hbv-index__meta">freira</span></li>
+			<li><a href="#listas">Aloísio Leo Arlindo Lorscheider</a><span class="hbv-index__meta">cardeal</span></li>
+		</ul>
+		<ol class="hbv-numlist" style="margin-top:var(--hbv-space-4)">
+			<li><a href="#listas">Avenida Abdon Francisco da Rocha</a></li>
+			<li><a href="#listas">Rua Adalcina Vieira de Freitas</a></li>
+			<li><a href="#listas">Travessa Basílio Vieira Carneiro</a></li>
+		</ol>
+	</section>
+
+	<section aria-labelledby="mes">
+		<h2 id="mes">Arquivo de um mês</h2>
+		<p>Abertura no padrão "As informações básicas", fatos, aniversários agrupados por dia e bibliografia. O selo "mês" marca o fato sem dia.</p>
+		<section class="hbv-mes-abertura hbv-prose" aria-labelledby="ex-mes-abertura">
+			<h3 id="ex-mes-abertura" class="hbv-basicas">As informações básicas</h3>
+			<p>Novembro é o décimo primeiro mês do calendário gregoriano. O nome vem do latim <em>november</em>, de <em>novem</em> (nove), porque era o nono mês do calendário romano antigo.</p>
+		</section>
+		<section class="hbv-letra hbv-aniversarios" aria-labelledby="ex-nasceram">
+			<h3 id="ex-nasceram">Nasceram em novembro</h3>
+			<dl class="hbv-aniv">
+				<div class="hbv-aniv__grupo">
+					<dt class="hbv-aniv__dia">5 de novembro</dt>
+					<dd class="hbv-aniv__itens"><ul class="hbv-aniv__nomes">
+						<li><a href="#mes">Abel Alves de Morais</a> <span class="hbv-aniv__ano">(1901)</span></li>
+						<li><a href="#mes">Adelide de Carvalho</a></li>
+					</ul></dd>
+				</div>
+				<div class="hbv-aniv__grupo">
+					<dt class="hbv-aniv__dia">12 de novembro</dt>
+					<dd class="hbv-aniv__itens"><ul class="hbv-aniv__nomes">
+						<li><a href="#mes">Maria Auzerina Paiva Chaves</a></li>
+					</ul></dd>
+				</div>
+			</dl>
+		</section>
+		<h3>Nasceram neste dia (home)</h3>
+		<p class="hbv-aniv__data">12 de novembro</p>
+		<ul class="hbv-aniv__nomes hbv-aniv__nomes--grid">
+			<li><a href="#mes">Maria Auzerina Paiva Chaves</a> <span class="hbv-aniv__ano">(1920)</span></li>
+			<li><a href="#mes">Raimundo Nascimento</a></li>
+		</ul>
+	</section>
+
+	<section aria-labelledby="novos">
+		<h2 id="novos">Ícones, tema, números e barra inferior (versão 1.3)</h2>
+
+		<h3>Ícones próprios</h3>
+		<p>Traço de 1,75 px numa grade de 24 px, na cor do texto (<span class="ds-code">currentColor</span>), sempre decorativos (<span class="ds-code">aria-hidden</span>). Ficam em <span class="ds-code">inc/icons.php</span>; não há biblioteca externa.</p>
+		<ul class="ds-icons"><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z M14 7l3 3"/></svg><span>pen</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18 M5 21V10 M9 21V10 M15 21V10 M19 21V10 M2 10l10-6 10 6z"/></svg><span>landmark</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V8l6-3v16 M10 21V11h10v10 M3 21h18 M13 14h2 M13 17h2 M6.5 10h1 M6.5 13h1 M6.5 16h1"/></svg><span>buildings</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l11-2v13 M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3z M20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/></svg><span>music</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5z M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5 M22 9v6"/></svg><span>graduation</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4 M5 4h12l-2 4 2 4H5"/></svg><span>flag</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span>cross</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>compass</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>person</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18 M6 5h10l3 3-3 3H6z M18 14H8l-3 3 3 3h10z"/></svg><span>signpost</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><span>clock</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>pin</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h14v16H5z M5 10h14 M9 3v4 M15 3v4"/></svg><span>calendar</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6"/></svg><span>home</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-4.3-4.3"/></svg><span>search</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16 M4 12h16 M4 17h16"/></svg><span>menu</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 3v18"/></svg><span>contrast</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"/></svg><span>sun</span></li><li><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>moon</span></li></ul>
+
+		<h3 style="margin-top:var(--hbv-space-6)">Cartão de seção com ícone</h3>
+		<ul class="hbv-grid hbv-grid--3"><li><article class="hbv-card hbv-card--secao"><div class="hbv-card__body"><span class="hbv-card__icon"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z M14 7l3 3"/></svg></span><h3 class="hbv-card__title"><a href="#novos">Editorial</a></h3><p class="hbv-card__excerpt">Apresentação, direitos autorais, fale conosco e quem somos.</p></div></article></li><li><article class="hbv-card hbv-card--secao"><div class="hbv-card__body"><span class="hbv-card__icon"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18 M5 21V10 M9 21V10 M15 21V10 M19 21V10 M2 10l10-6 10 6z"/></svg></span><h3 class="hbv-card__title"><a href="#novos">A História do Município</a></h3><p class="hbv-card__excerpt">Economia, distritos, cartórios e símbolos municipais.</p></div></article></li><li><article class="hbv-card hbv-card--secao"><div class="hbv-card__body"><span class="hbv-card__icon"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V8l6-3v16 M10 21V11h10v10 M3 21h18 M13 14h2 M13 17h2 M6.5 10h1 M6.5 13h1 M6.5 16h1"/></svg></span><h3 class="hbv-card__title"><a href="#novos">A Cidade</a></h3><p class="hbv-card__excerpt">Acesso, bairros, avenidas, ruas, travessas e praças.</p></div></article></li></ul>
+
+		<h3 style="margin-top:var(--hbv-space-6)">Cards de números do acervo</h3>
+		<ul class="hbv-statcards"><li><article class="hbv-statcard"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><p class="hbv-statcard__n">550</p><p class="hbv-statcard__label"><a href="#novos">Biografias</a></p></article></li><li><article class="hbv-statcard"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18 M6 5h10l3 3-3 3H6z M18 14H8l-3 3 3 3h10z"/></svg><p class="hbv-statcard__n">380</p><p class="hbv-statcard__label"><a href="#novos">Logradouros</a></p></article></li><li><article class="hbv-statcard"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><p class="hbv-statcard__n">7</p><p class="hbv-statcard__label"><a href="#novos">Momentos da história</a></p></article></li><li><article class="hbv-statcard"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><p class="hbv-statcard__n">[n]</p><p class="hbv-statcard__label"><a href="#novos">Lugares</a></p></article></li><li><article class="hbv-statcard"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h14v16H5z M5 10h14 M9 3v4 M15 3v4"/></svg><p class="hbv-statcard__n">[n]</p><p class="hbv-statcard__label"><a href="#novos">Datas e fatos</a></p></article></li></ul>
+		<p style="font-size:var(--hbv-fs-xs);color:var(--hbv-text-muted)">No tema, os números vêm da contagem do WordPress. Aqui são valores de exemplo.</p>
+
+		<h3 style="margin-top:var(--hbv-space-6)">Alternar tema</h3>
+		<div class="ds-row">
+			<div class="hbv-theme" role="group" aria-label="Tema de cores" hidden><button type="button" data-hbv-theme="auto" aria-pressed="false" aria-label="Tema automático, segue o aparelho" title="Tema automático, segue o aparelho"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 3v18"/></svg></button><button type="button" data-hbv-theme="light" aria-pressed="false" aria-label="Tema claro" title="Tema claro"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-hbv-theme="dark" aria-pressed="false" aria-label="Tema escuro" title="Tema escuro"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+			<p style="margin:0;font-size:var(--hbv-fs-sm);color:var(--hbv-text-muted)">Automático segue o aparelho; claro e escuro forçam a escolha, guardada só no navegador do visitante.</p>
+		</div>
+
+		<h3 style="margin-top:var(--hbv-space-6)">Barra inferior e painel "Menu" (celular)</h3>
+		<p>Só aparece abaixo de 64 rem. Cinco destinos com alvo de pelo menos 44 px; o item da página atual tem <span class="ds-code">aria-current</span>. O botão "Menu" abre o painel com as seções, o seletor de tema e os links de rodapé.</p>
+		<div class="ds-phone">
+			<p>Conteúdo da página.</p>
+			<div class="hbv-sheet" id="ds-sheet" role="region" aria-label="Menu de seções">
+				<h2>Seções</h2>
+				<ul class="hbv-sheet__list"><li><a href="#novos"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z M14 7l3 3"/></svg>Editorial</a></li><li><a href="#novos"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18 M5 21V10 M9 21V10 M15 21V10 M19 21V10 M2 10l10-6 10 6z"/></svg>A História do Município</a></li><li><a href="#novos"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V8l6-3v16 M10 21V11h10v10 M3 21h18 M13 14h2 M13 17h2 M6.5 10h1 M6.5 13h1 M6.5 16h1"/></svg>A Cidade</a></li></ul>
+				<div class="hbv-sheet__row"><span>Aparência</span><div class="hbv-theme" role="group" aria-label="Tema de cores" hidden><button type="button" data-hbv-theme="auto" aria-pressed="false" aria-label="Tema automático, segue o aparelho" title="Tema automático, segue o aparelho"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 3v18"/></svg></button><button type="button" data-hbv-theme="light" aria-pressed="false" aria-label="Tema claro" title="Tema claro"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-hbv-theme="dark" aria-pressed="false" aria-label="Tema escuro" title="Tema escuro"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div></div>
+			</div>
+			<nav class="hbv-tabbar" aria-label="Navegação no celular">
+				<ul><li><a href="#novos" aria-current="page"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6"/></svg><span>Início</span></a></li><li><a href="#novos"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-4.3-4.3"/></svg><span>Buscar</span></a></li><li><a href="#novos"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><span>Linha do tempo</span></a></li><li><a href="#novos"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span>Mapa</span></a></li><li><button type="button" aria-expanded="true" aria-controls="ds-sheet"><svg class="hbv-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16 M4 12h16 M4 17h16"/></svg><span>Menu</span></button></li></ul>
+			</nav>
+		</div>
+	</section>
+
+	<section aria-labelledby="rodape">
+		<h2 id="rodape">Compartilhar e paginação</h2>
+		<ul class="hbv-share">
+			<li class="hbv-share__label">Compartilhar</li>
+			<li><a href="#rodape">WhatsApp</a></li><li><a href="#rodape">Facebook</a></li><li><a href="#rodape" aria-label="Compartilhar no X">X</a></li><li><a href="#rodape">E-mail</a></li><li><button type="button">Copiar link</button></li>
+		</ul>
+		<nav class="hbv-pagination"><div class="nav-links"><span class="page-numbers current">1</span><a class="page-numbers" href="#rodape">2</a><a class="page-numbers" href="#rodape">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#rodape">Próximos →</a></div></nav>
+	</section>
+
+</div>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
