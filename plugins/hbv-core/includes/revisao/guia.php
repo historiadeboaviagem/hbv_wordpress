@@ -80,6 +80,7 @@ function hbv_revisao_guia() {
 					<tr><td>Duas capelas</td><td>Ligadas pelo nome do texto do link: Nossa Senhora do Carmo (Barreira Branca) e Nossa Senhora Auxiliadora (Santa Terezinha).</td><td>Confirmar que são as mesmas capelas.</td></tr>
 					<tr><td>Rua Aprígio Gonçalves de Lima</td><td>O link é uma imagem sob a rua; foi para a página da rua. Na página, a grafia é "Gonçalo".</td><td>Confirmar.</td></tr>
 					<tr><td>Théophfilo da Costa Oliveira</td><td>Grafia estranha no site atual; ligado pelo nome do link.</td><td>Confirmar que é a mesma pessoa.</td></tr>
+<tr><td>Áudio do hino da Escola David Vieira da Silva (página da escola)</td><td>O código do áudio ficou com <code>%22</code> colado no endereço do arquivo MP3, e o player não toca. O arquivo existe; a falha veio da troca de endereços da migração. Pode haver o mesmo problema em outros textos.</td><td>Corrigir o código do áudio. Antes, varrer o site inteiro em busca do mesmo defeito (<code>%22</code> ou outros caracteres de escape colados em endereços dentro de textos).</td></tr>
 				</tbody>
 			</table>
 
