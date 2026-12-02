@@ -397,7 +397,13 @@ add_action( 'add_meta_boxes', 'hbv_add_meta_boxes' );
 function hbv_render_meta_box( $post ) {
 	wp_nonce_field( 'hbv_save_meta', 'hbv_meta_nonce' );
 	echo '<style>.hbv-mb{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px 16px}.hbv-mb .full{grid-column:1/-1}.hbv-mb label{font-weight:600;display:block;margin-bottom:4px}.hbv-mb .description{margin:4px 0 0}</style>';
-	echo '<div class="hbv-mb">';
+	$split = 'hbv_lugar' === $post->post_type;
+	if ( $split ) {
+		echo '<style>.hbv-mb--split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 24px;align-items:start}.hbv-mb--split .hbv-mb-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px 16px}.hbv-mb--split .hbv-mb-campos .full{grid-column:1/-1}.hbv-mb--split .hbv-mapa-lugar{position:sticky;top:48px}@media (max-width:960px){.hbv-mb--split{grid-template-columns:1fr}}</style>';
+		echo '<div class="hbv-mb hbv-mb--split"><div class="hbv-mb-campos">';
+	} else {
+		echo '<div class="hbv-mb">';
+	}
 
 	foreach ( hbv_fields_for( $post->post_type ) as $key => $f ) {
 		$name  = 'hbv_' . $key;
@@ -453,11 +459,12 @@ function hbv_render_meta_box( $post ) {
 		}
 		echo '</div>';
 
-		if ( 'hbv_lugar' === $post->post_type && 'longitude' === $key ) {
-			echo hbv_mapa_lugar_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML fixo, sem dados do usuário.
-		}
 	}
 
+	if ( $split ) {
+		echo '</div>';
+		echo hbv_mapa_lugar_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML fixo, sem dados do usuário.
+	}
 	echo '</div>';
 }
 

@@ -521,6 +521,27 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 }
 .hbv-ficha dd { margin: 0; overflow-wrap: anywhere; }
 
+/* ---------- Imagem, ficha e mapa (lado a lado no desktop) ---------- */
+.hbv-media-and-ficha > figure { max-width: none; margin: 0 0 var(--hbv-space-5); }
+.hbv-mapa-publico { margin-bottom: var(--hbv-space-6); }
+.hbv-mapa-publico__mapa { height: 320px; border-radius: var(--hbv-radius-sm); border: var(--hbv-border-w) solid var(--hbv-border); }
+.hbv-mapa-publico__legenda { margin: var(--hbv-space-2) 0 0; font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+@media (min-width: 64rem) {
+	.hbv-media-and-ficha--com-imagem,
+	.hbv-media-and-ficha--lugar {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: var(--hbv-space-6);
+		align-items: start;
+	}
+	.hbv-media-and-ficha--lugar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.hbv-media-and-ficha--lugar > figure { grid-column: 1 / -1; }
+	.hbv-media-and-ficha > figure { margin: 0; }
+	.hbv-media-and-ficha > .hbv-ficha { margin: 0; }
+	.hbv-mapa-publico { margin: 0; }
+	.hbv-mapa-publico__mapa { height: 360px; }
+}
+
 /* ---------- Fontes e bibliografia ---------- */
 .hbv-fontes { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: 3px double var(--hbv-border); }
 .hbv-fontes h2 { font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }

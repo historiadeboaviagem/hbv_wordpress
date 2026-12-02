@@ -34,7 +34,17 @@ get_header();
 							?>
 						</header>
 
-						<div class="hbv-media-and-ficha">
+						<?php
+						/* Imagem e ficha lado a lado no desktop; em lugares, o mapa fica ao lado da ficha. */
+						$hbv_mapa = ( 'hbv_lugar' === $pt && function_exists( 'hbv_mapa_publico_markup' ) ) ? hbv_mapa_publico_markup( get_the_ID() ) : '';
+						$hbv_mc   = 'hbv-media-and-ficha';
+						if ( $hbv_mapa ) {
+							$hbv_mc .= ' hbv-media-and-ficha--lugar';
+						} elseif ( has_post_thumbnail() ) {
+							$hbv_mc .= ' hbv-media-and-ficha--com-imagem';
+						}
+						?>
+						<div class="<?php echo esc_attr( $hbv_mc ); ?>">
 							<?php if ( has_post_thumbnail() ) : ?>
 								<figure class="hbv-prose">
 									<?php the_post_thumbnail( 'large' ); ?>
@@ -44,6 +54,7 @@ get_header();
 								</figure>
 							<?php endif; ?>
 							<?php hbv_ficha(); ?>
+							<?php echo $hbv_mapa; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML montado por hbv_mapa_publico_markup(), com escape. ?>
 						</div>
 
 						<div class="hbv-prose"><?php the_content(); ?></div>
