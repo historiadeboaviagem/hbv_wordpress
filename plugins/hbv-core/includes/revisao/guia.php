@@ -3,6 +3,7 @@
  * Guia do revisor, exibido na tela "Revisão editorial" (bloco recolhível).
  *
  * Conteúdo fixo, escrito para quem revisa. Fica visível mesmo quando não há casos pendentes.
+ * Situação descrita: 02/12/2026.
  *
  * @package hbv-core
  */
@@ -18,12 +19,13 @@ function hbv_revisao_guia() {
 		<summary><strong>Guia do revisor</strong>: o que é esta tela, o que já foi feito automaticamente e o que ainda depende de você</summary>
 		<div class="hbv-revisao-guia-corpo">
 
-			<h3>1. Resumo</h3>
+			<h3>1. Resumo (situação de 02/12/2026)</h3>
 			<ul>
 				<li>O acervo foi importado do site antigo. Muitos links dos textos apontavam para endereços que mudaram.</li>
-				<li><strong>Já resolvido automaticamente:</strong> os links antigos foram ligados ao destino certo por uma tabela de redirecionamentos (seção 3). São 1.978 caminhos.</li>
-				<li><strong>Verificado:</strong> dos 10.068 caminhos citados nos textos, todos abrem, exceto 3 (seção 4).</li>
-				<li><strong>Depende de você:</strong> publicar 3 rascunhos de discografia (seção 4) e confirmar alguns casos de grafia ou de destino (seção 5).</li>
+				<li><strong>Já resolvido automaticamente:</strong> os links antigos foram ligados ao destino certo por uma tabela de redirecionamentos (seção 3). São 1.981 caminhos.</li>
+				<li><strong>Verificado:</strong> os caminhos citados nos textos abrem, sem 404, na conferência de 02/12/2026.</li>
+				<li><strong>Já publicado:</strong> três discografias que estavam em rascunho (seção 4).</li>
+				<li><strong>Depende de você:</strong> decisões de grafia e de destino listadas na seção 5.</li>
 			</ul>
 			<p>Nada precisa ser feito para o site funcionar hoje. As pendências são decisões editoriais.</p>
 
@@ -42,6 +44,7 @@ function hbv_revisao_guia() {
 					<tr><td>Imagem com página pai</td><td>25</td><td>O destino é a página do pai, onde a imagem aparece.</td><td>Confirmar que a imagem pertence àquela página.</td></tr>
 					<tr><td>Página de autor (bibliografia ou discografia dividida)</td><td>11</td><td>O link vai para a página do autor, que lista as obras.</td><td>Conferir a grafia do nome.</td></tr>
 					<tr><td>Entidades que existem no site atual com outro nome</td><td>23</td><td>Capelas, pessoas, escolas, instituto, logradouros, ginásio, luzia.</td><td>Ver seção 5.</td></tr>
+					<tr><td>Discografias publicadas (seção 4)</td><td>3</td><td>Dois endereços antigos levam às discografias publicadas; o do Yago leva à imagem da capa.</td><td>Nada.</td></tr>
 				</tbody>
 			</table>
 
@@ -55,31 +58,23 @@ function hbv_revisao_guia() {
 				<li><code>/yago-nunes/de-um-jeito-diferente/</code>, <code>/yago-nunes/forrozim-de-vaquejada/</code> e <code>/yago-nunes/macetin/</code> → obras de mesmo nome</li>
 			</ul>
 
-			<h3>4. Rascunhos de discografia: publicar ou não</h3>
-			<p>Estes três conteúdos estão como <strong>rascunho</strong> na homologação, mas <strong>publicados na produção</strong>. Os links antigos dão 404 enquanto continuam em rascunho.</p>
+			<h3>4. Discografias publicadas em 02/12/2026</h3>
+			<p>Estes três conteúdos estavam como <strong>rascunho</strong> na homologação e foram publicados. O texto foi conferido com a versão da produção: está completo (as diferenças são de formatação e, provavelmente, um endereço trocado pela migração, não conferido linha a linha).</p>
 			<table class="hbv-revisao-guia-tabela">
-				<thead><tr><th>Conteúdo</th><th>Link antigo (404 hoje)</th><th>Situação</th></tr></thead>
+				<thead><tr><th>Conteúdo</th><th>Endereço antigo</th><th>Vai para</th></tr></thead>
 				<tbody>
-					<tr><td>Anselmo Pereira Ribeiro - Anselmo SÓS (Discografia)</td><td><code>/anselmo-pereira-anselmo-sos-discografia/</code></td><td>Sem obras ligadas ao autor.</td></tr>
-					<tr><td>Israel Alves de Salles (Discografia)</td><td><code>/israel-alves-de-sales-discografia/</code></td><td>Sem obras ligadas ao autor.</td></tr>
-					<tr><td>Yago Nunes da Silva (Discografia)</td><td><code>/yago-nunes/yago-nunes-3/</code></td><td>Sem obras ligadas ao autor.</td></tr>
+					<tr><td>Anselmo Pereira Ribeiro - Anselmo SÓS (Discografia)</td><td><code>/anselmo-pereira-anselmo-sos-discografia/</code></td><td><code>/anselmo-pereira-ribeiro-anselmo-sos-discografia/</code></td></tr>
+					<tr><td>Israel Alves de Salles (Discografia)</td><td><code>/israel-alves-de-sales-discografia/</code></td><td><code>/israel-alves-de-salles-discografia/</code></td></tr>
+					<tr><td>Yago Nunes da Silva (Discografia)</td><td><code>/yago-nunes/yago-nunes-3/</code></td><td>Imagem da capa (decisão: o endereço antigo leva à imagem, não ao texto da discografia)</td></tr>
 				</tbody>
 			</table>
-			<p><strong>Conteúdo:</strong> comparado com a versão publicada na produção, o texto está completo. As diferenças são de formatação e, provavelmente, um endereço trocado pela migração (não conferido linha a linha). Leia antes de publicar.</p>
-			<p><strong>Ao publicar:</strong></p>
-			<ol>
-				<li>Não duplica obras: não há obras publicadas com esses autores.</li>
-				<li>Aparecem no blog e no feed, porque são do tipo <em>post</em>.</li>
-				<li>O endereço do post é diferente do link antigo. Depois de publicar, é preciso ligar o link antigo ao novo. Avise a equipe técnica com o nome do post.</li>
-				<li>Confira que o link antigo abre o post publicado.</li>
-			</ol>
+			<p><strong>Atenção:</strong> como são do tipo <em>post</em>, os três aparecem nas listagens e no feed do blog. Os tipos de conteúdo do acervo não aparecem ali. Se isso não for desejado, a decisão é editorial e pode ser revista.</p>
+			<p>A discografia do Yago continua publicada em <code>/yago-nunes-da-silva-discografia/</code>, mas nenhum endereço antigo leva a ela.</p>
 
 			<h3>5. Decisões em aberto</h3>
 			<table class="hbv-revisao-guia-tabela">
 				<thead><tr><th>Tema</th><th>Situação</th><th>Decisão</th></tr></thead>
 				<tbody>
-					<tr><td>Discografias de Anselmo, Israel e Yago</td><td>Rascunhos com conteúdo completo.</td><td>Publicar, ou manter como rascunho.</td></tr>
-					<tr><td>Link <code>/yago-nunes/yago-nunes-3/</code></td><td>É uma imagem sob a página do Yago. O destino mais provável é a discografia dele, mas não foi confirmado.</td><td>Confirmar o destino.</td></tr>
 					<tr><td>Escola David Vieira da Silva</td><td>A escola mudou de nome: era Escola Municipal de Ensino Fundamental; hoje é Escola Estadual de Educação Profissional. A página ainda leva o nome antigo.</td><td>Confirmar que o endereço antigo leva à página certa, e decidir se a página deve ser renomeada.</td></tr>
 					<tr><td>Os 8 posts da seção 3</td><td>Destino escolhido pelo nome.</td><td>Confirmar um a um.</td></tr>
 					<tr><td>Duas capelas</td><td>Ligadas pelo nome do texto do link: Nossa Senhora do Carmo (Barreira Branca) e Nossa Senhora Auxiliadora (Santa Terezinha).</td><td>Confirmar que são as mesmas capelas.</td></tr>
