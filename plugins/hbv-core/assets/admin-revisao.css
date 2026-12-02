@@ -124,3 +124,45 @@
 	max-width: 60em;
 	margin-bottom: 16px;
 }
+
+/* Guia do revisor (includes/revisao/guia.php) */
+.hbv-revisao-guia {
+	max-width: 60em;
+	margin: 16px 0;
+	padding: 8px 14px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+}
+.hbv-revisao-guia > summary {
+	cursor: pointer;
+	padding: 6px 0;
+	font-size: 14px;
+}
+.hbv-revisao-guia-corpo {
+	padding: 4px 0 12px;
+	line-height: 1.55;
+}
+.hbv-revisao-guia-corpo h3 {
+	margin: 1.4em 0 .4em;
+	font-size: 15px;
+}
+.hbv-revisao-guia-tabela {
+	width: 100%;
+	border-collapse: collapse;
+	margin: .5em 0 1em;
+	font-size: 13px;
+}
+.hbv-revisao-guia-tabela th,
+.hbv-revisao-guia-tabela td {
+	border: 1px solid #dcdcde;
+	padding: 5px 8px;
+	text-align: left;
+	vertical-align: top;
+}
+.hbv-revisao-guia-tabela th {
+	background: #f6f7f7;
+}
+.hbv-revisao-guia-corpo code {
+	word-break: break-all;
+}

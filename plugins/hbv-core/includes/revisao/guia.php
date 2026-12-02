@@ -1,0 +1,103 @@
+<?php
+/**
+ * Guia do revisor, exibido na tela "Revisão editorial" (bloco recolhível).
+ *
+ * Conteúdo fixo, escrito para quem revisa. Fica visível mesmo quando não há casos pendentes.
+ *
+ * @package hbv-core
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Imprime o guia do revisor como bloco recolhível.
+ */
+function hbv_revisao_guia() {
+	?>
+	<details class="hbv-revisao-guia">
+		<summary><strong>Guia do revisor</strong>: o que é esta tela, o que já foi feito automaticamente e o que ainda depende de você</summary>
+		<div class="hbv-revisao-guia-corpo">
+
+			<h3>1. Resumo</h3>
+			<ul>
+				<li>O acervo foi importado do site antigo. Muitos links dos textos apontavam para endereços que mudaram.</li>
+				<li><strong>Já resolvido automaticamente:</strong> os links antigos foram ligados ao destino certo por uma tabela de redirecionamentos (seção 3). São 1.978 caminhos.</li>
+				<li><strong>Verificado:</strong> dos 10.068 caminhos citados nos textos, todos abrem, exceto 3 (seção 4).</li>
+				<li><strong>Depende de você:</strong> publicar 3 rascunhos de discografia (seção 4) e confirmar alguns casos de grafia ou de destino (seção 5).</li>
+			</ul>
+			<p>Nada precisa ser feito para o site funcionar hoje. As pendências são decisões editoriais.</p>
+
+			<h3>2. O que esta tela cobre e o que não cobre</h3>
+			<p>A lista acima trata de <strong>casos de conteúdo</strong>: papel de uma biografia, data que não bate, link sem destino, obra sem capa, possível duplicado, e conteúdo novo que aguarda aprovação. Cada caso tem uma evidência e uma sugestão, e você decide.</p>
+			<p><strong>Os redirecionamentos da seção 3 não aparecem na lista.</strong> Eles já foram aplicados por uma tabela técnica. Por isso este guia existe.</p>
+
+			<h3>3. Redirecionamentos já aplicados (automáticos)</h3>
+			<p>Cada entrada leva um endereço antigo ao destino atual. Se o endereço antigo aparecer num texto, a visita cai no destino em vez de numa página 404.</p>
+			<table class="hbv-revisao-guia-tabela">
+				<thead><tr><th>Grupo</th><th>Quantidade</th><th>Critério</th><th>O que conferir</th></tr></thead>
+				<tbody>
+					<tr><td>Imagem (página de anexo) → arquivo da imagem</td><td>1.874</td><td>Ligado ao anexo novo pelo ID original.</td><td>Nada.</td></tr>
+					<tr><td>Anexo com ID original</td><td>37</td><td>Mesmo ID no XML do site atual.</td><td>Nada.</td></tr>
+					<tr><td>Post pelo slug exato</td><td>8</td><td>O nome do post é igual ao último trecho do endereço. Não se conferiu o pai.</td><td><strong>Conferir</strong> (lista abaixo).</td></tr>
+					<tr><td>Imagem com página pai</td><td>25</td><td>O destino é a página do pai, onde a imagem aparece.</td><td>Confirmar que a imagem pertence àquela página.</td></tr>
+					<tr><td>Página de autor (bibliografia ou discografia dividida)</td><td>11</td><td>O link vai para a página do autor, que lista as obras.</td><td>Conferir a grafia do nome.</td></tr>
+					<tr><td>Entidades que existem no site atual com outro nome</td><td>23</td><td>Capelas, pessoas, escolas, instituto, logradouros, ginásio, luzia.</td><td>Ver seção 5.</td></tr>
+				</tbody>
+			</table>
+
+			<p><strong>Os 8 posts a conferir</strong>: o destino foi escolhido só pelo nome.</p>
+			<ul>
+				<li><code>/bairro-recreio/conjunto-cohab/</code> → lugar <code>conjunto-cohab</code></li>
+				<li><code>/domingos-da-costa/rua-sabino-pereira-lima/</code> → logradouro <code>rua-sabino-pereira-lima</code></li>
+				<li><code>/escola-de-ensino-fundamental-antonio-facundo-carneiro/…</code> → instituição <code>escola-de-ensino-fundamental-antonio-facundo-carneiro</code></li>
+				<li><code>/francisco-jonas-de-oliveira-vieira/camara/</code> → lugar <code>camara</code></li>
+				<li><code>/jatoba/salva-terra/</code> → lugar <code>salva-terra</code></li>
+				<li><code>/yago-nunes/de-um-jeito-diferente/</code>, <code>/yago-nunes/forrozim-de-vaquejada/</code> e <code>/yago-nunes/macetin/</code> → obras de mesmo nome</li>
+			</ul>
+
+			<h3>4. Rascunhos de discografia: publicar ou não</h3>
+			<p>Estes três conteúdos estão como <strong>rascunho</strong> na homologação, mas <strong>publicados na produção</strong>. Os links antigos dão 404 enquanto continuam em rascunho.</p>
+			<table class="hbv-revisao-guia-tabela">
+				<thead><tr><th>Conteúdo</th><th>Link antigo (404 hoje)</th><th>Situação</th></tr></thead>
+				<tbody>
+					<tr><td>Anselmo Pereira Ribeiro - Anselmo SÓS (Discografia)</td><td><code>/anselmo-pereira-anselmo-sos-discografia/</code></td><td>Sem obras ligadas ao autor.</td></tr>
+					<tr><td>Israel Alves de Salles (Discografia)</td><td><code>/israel-alves-de-sales-discografia/</code></td><td>Sem obras ligadas ao autor.</td></tr>
+					<tr><td>Yago Nunes da Silva (Discografia)</td><td><code>/yago-nunes/yago-nunes-3/</code></td><td>Sem obras ligadas ao autor.</td></tr>
+				</tbody>
+			</table>
+			<p><strong>Conteúdo:</strong> comparado com a versão publicada na produção, o texto está completo. As diferenças são de formatação e, provavelmente, um endereço trocado pela migração (não conferido linha a linha). Leia antes de publicar.</p>
+			<p><strong>Ao publicar:</strong></p>
+			<ol>
+				<li>Não duplica obras: não há obras publicadas com esses autores.</li>
+				<li>Aparecem no blog e no feed, porque são do tipo <em>post</em>.</li>
+				<li>O endereço do post é diferente do link antigo. Depois de publicar, é preciso ligar o link antigo ao novo. Avise a equipe técnica com o nome do post.</li>
+				<li>Confira que o link antigo abre o post publicado.</li>
+			</ol>
+
+			<h3>5. Decisões em aberto</h3>
+			<table class="hbv-revisao-guia-tabela">
+				<thead><tr><th>Tema</th><th>Situação</th><th>Decisão</th></tr></thead>
+				<tbody>
+					<tr><td>Discografias de Anselmo, Israel e Yago</td><td>Rascunhos com conteúdo completo.</td><td>Publicar, ou manter como rascunho.</td></tr>
+					<tr><td>Link <code>/yago-nunes/yago-nunes-3/</code></td><td>É uma imagem sob a página do Yago. O destino mais provável é a discografia dele, mas não foi confirmado.</td><td>Confirmar o destino.</td></tr>
+					<tr><td>Escola David Vieira da Silva</td><td>A escola mudou de nome: era Escola Municipal de Ensino Fundamental; hoje é Escola Estadual de Educação Profissional. A página ainda leva o nome antigo.</td><td>Confirmar que o endereço antigo leva à página certa, e decidir se a página deve ser renomeada.</td></tr>
+					<tr><td>Os 8 posts da seção 3</td><td>Destino escolhido pelo nome.</td><td>Confirmar um a um.</td></tr>
+					<tr><td>Duas capelas</td><td>Ligadas pelo nome do texto do link: Nossa Senhora do Carmo (Barreira Branca) e Nossa Senhora Auxiliadora (Santa Terezinha).</td><td>Confirmar que são as mesmas capelas.</td></tr>
+					<tr><td>Rua Aprígio Gonçalves de Lima</td><td>O link é uma imagem sob a rua; foi para a página da rua. Na página, a grafia é "Gonçalo".</td><td>Confirmar.</td></tr>
+					<tr><td>Théophfilo da Costa Oliveira</td><td>Grafia estranha no site atual; ligado pelo nome do link.</td><td>Confirmar que é a mesma pessoa.</td></tr>
+				</tbody>
+			</table>
+
+			<h3>6. Glossário</h3>
+			<ul>
+				<li><strong>Homologação:</strong> cópia de teste, onde a migração foi feita. Não é o site público.</li>
+				<li><strong>Produção:</strong> o site público. Não foi alterado.</li>
+				<li><strong>Rascunho:</strong> conteúdo salvo que não aparece para visitantes; responde 404 ao público.</li>
+				<li><strong>Endereço antigo:</strong> endereço do site anterior que aparece nos textos.</li>
+				<li><strong>Página de autor:</strong> termo de autoria, que lista as obras da pessoa.</li>
+			</ul>
+
+		</div>
+	</details>
+	<?php
+}
