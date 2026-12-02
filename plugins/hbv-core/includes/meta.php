@@ -292,6 +292,7 @@ function hbv_fields_for( $post_type ) {
 				'type'  => 'text',
 			),
 		),
+		'hbv_norma'        => hbv_norma_campos(),
 		'post'            => array(),
 		'page'            => array(),
 	);
@@ -309,7 +310,7 @@ function hbv_fields_for( $post_type ) {
  * @return string[]
  */
 function hbv_meta_post_types() {
-	return array_merge( array( 'post', 'page' ), hbv_cpts() );
+	return array_merge( array( 'post', 'page' ), hbv_cpts(), array( 'hbv_norma' ) );
 }
 
 /**
