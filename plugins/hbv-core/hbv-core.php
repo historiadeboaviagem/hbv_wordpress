@@ -71,7 +71,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 	// Revisão editorial (ver docs/hbv-core/REVISAO.md). A camada de dados também vale no CLI.
 	require_once HBV_CORE_DIR . 'includes/revisao/class-hbv-revisao.php';
-	require_once HBV_CORE_DIR . 'includes/cli/class-hbv-revisao-command.php';
+	require_once HBV_CORE_DIR . 'includes/revisao/class-hbv-revisao-gerador.php';
+		require_once HBV_CORE_DIR . 'includes/cli/class-hbv-revisao-command.php';
 	WP_CLI::add_command( 'hbv revisao', 'HBV_Revisao_Command' );
 }
 
