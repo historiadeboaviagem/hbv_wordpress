@@ -75,7 +75,7 @@ function hbv_revisao_guia() {
 			<table class="hbv-revisao-guia-tabela">
 				<thead><tr><th>Tema</th><th>Situação</th><th>Decisão</th></tr></thead>
 				<tbody>
-					<tr><td>Escola David Vieira da Silva</td><td>A escola mudou de nome: era Escola Municipal de Ensino Fundamental; hoje é Escola Estadual de Educação Profissional. A página ainda leva o nome antigo.</td><td>Confirmar que o endereço antigo leva à página certa, e decidir se a página deve ser renomeada.</td></tr>
+					<tr><td>Escola David Vieira da Silva</td><td>A escola mudou de nome: era Escola Municipal de Ensino Fundamental; hoje é Escola Estadual de Educação Profissional. A página ainda leva o nome antigo.</td><td>Título trocado para o nome atual (opção A, em 02/12/2026). O endereço da página foi mantido. Confirmar a página com o nome novo.</td></tr>
 					<tr><td>Os 8 posts da seção 3</td><td>Destino escolhido pelo nome.</td><td>Confirmar um a um.</td></tr>
 					<tr><td>Duas capelas</td><td>Ligadas pelo nome do texto do link: Nossa Senhora do Carmo (Barreira Branca) e Nossa Senhora Auxiliadora (Santa Terezinha).</td><td>Confirmar que são as mesmas capelas.</td></tr>
 					<tr><td>Rua Aprígio Gonçalves de Lima</td><td>O link é uma imagem sob a rua; foi para a página da rua. Na página, a grafia é "Gonçalo".</td><td>Confirmar.</td></tr>
