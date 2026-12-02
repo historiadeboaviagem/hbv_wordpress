@@ -71,8 +71,8 @@ function hbv_revisao_guia() {
 			<p><strong>Atenção:</strong> como são do tipo <em>post</em>, os três aparecem nas listagens e no feed do blog. Os tipos de conteúdo do acervo não aparecem ali. Se isso não for desejado, a decisão é editorial e pode ser revista.</p>
 			<p>A discografia do Yago continua publicada em <code>/yago-nunes-da-silva-discografia/</code>, mas nenhum endereço antigo leva a ela.</p>
 
-			<h3>5. Decisões para a revisora</h3>
-			<p>Estes itens ficam para a revisora resolver: confirmar ou corrigir o destino indicado e registrar a decisão.</p>
+			<h3>5. Decisões para o revisor</h3>
+			<p>Estes itens ficam para o revisor resolver: confirmar ou corrigir o destino indicado e registrar a decisão.</p>
 			<table class="hbv-revisao-guia-tabela">
 				<thead><tr><th>Tema</th><th>Situação</th><th>Decisão</th></tr></thead>
 				<tbody>
