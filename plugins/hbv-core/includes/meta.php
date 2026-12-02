@@ -173,6 +173,7 @@ function hbv_fields_for( $post_type ) {
 			'homenageado_texto' => array(
 				'label' => 'Homenageado (texto)',
 				'type'  => 'text',
+				'editavel' => false,
 				'help'  => 'Use quando a pessoa ainda não tem biografia.',
 			),
 			'bairro_id'         => array(
@@ -406,6 +407,9 @@ function hbv_render_meta_box( $post ) {
 	}
 
 	foreach ( hbv_fields_for( $post->post_type ) as $key => $f ) {
+		if ( isset( $f['editavel'] ) && false === $f['editavel'] ) {
+			continue; // Campo só para exibição na ficha pública; não entra no formulário.
+		}
 		$name  = 'hbv_' . $key;
 		$id    = 'hbv_field_' . $key;
 		$value = get_post_meta( $post->ID, $name, true );
