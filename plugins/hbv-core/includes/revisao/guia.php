@@ -48,7 +48,7 @@ function hbv_revisao_guia() {
 				</tbody>
 			</table>
 
-			<p><strong>Os 8 posts a conferir</strong>: o destino foi escolhido só pelo nome.</p>
+			<p><strong>Os 8 posts</strong>: o destino foi escolhido pelo nome e conferido por uma pessoa em 02/12/2026. Todos estão corretos.</p>
 			<ul>
 				<li><code>/bairro-recreio/conjunto-cohab/</code> → lugar <code>conjunto-cohab</code></li>
 				<li><code>/domingos-da-costa/rua-sabino-pereira-lima/</code> → logradouro <code>rua-sabino-pereira-lima</code></li>
@@ -76,8 +76,7 @@ function hbv_revisao_guia() {
 				<thead><tr><th>Tema</th><th>Situação</th><th>Decisão</th></tr></thead>
 				<tbody>
 					<tr><td>Escola David Vieira da Silva</td><td>A escola mudou de nome: era Escola Municipal de Ensino Fundamental; hoje é Escola Estadual de Educação Profissional. A página ainda leva o nome antigo.</td><td>Título trocado para o nome atual (opção A, em 02/12/2026). O endereço da página foi mantido. Confirmar a página com o nome novo.</td></tr>
-					<tr><td>Os 8 posts da seção 3</td><td>Destino escolhido pelo nome.</td><td>Confirmar um a um.</td></tr>
-					<tr><td>Duas capelas</td><td>Ligadas pelo nome do texto do link: Nossa Senhora do Carmo (Barreira Branca) e Nossa Senhora Auxiliadora (Santa Terezinha).</td><td>Confirmar que são as mesmas capelas.</td></tr>
+										<tr><td>Duas capelas</td><td>Ligadas pelo nome do texto do link: Nossa Senhora do Carmo (Barreira Branca) e Nossa Senhora Auxiliadora (Santa Terezinha).</td><td>Confirmar que são as mesmas capelas.</td></tr>
 					<tr><td>Rua Aprígio Gonçalves de Lima</td><td>O link é uma imagem sob a rua; foi para a página da rua. Na página, a grafia é "Gonçalo".</td><td>Confirmar.</td></tr>
 					<tr><td>Théophfilo da Costa Oliveira</td><td>Grafia estranha no site atual; ligado pelo nome do link.</td><td>Confirmar que é a mesma pessoa.</td></tr>
 <tr><td>Áudio do hino da Escola David Vieira da Silva (página da escola)</td><td>O código do áudio ficou com <code>%22</code> colado no endereço do arquivo MP3, e o player não toca. O arquivo existe; a falha veio da troca de endereços da migração. Pode haver o mesmo problema em outros textos.</td><td>Corrigir o código do áudio. Antes, varrer o site inteiro em busca do mesmo defeito (<code>%22</code> ou outros caracteres de escape colados em endereços dentro de textos).</td></tr>
