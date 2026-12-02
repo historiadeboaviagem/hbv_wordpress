@@ -33,7 +33,7 @@ function hbv_mapa_lugar_enqueue( $hook ) {
 		'hbv-mapa-lugar',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/mapa-lugar.js',
 		array( 'hbv-leaflet' ),
-		'1',
+		'2',
 		true
 	);
 }
@@ -72,7 +72,7 @@ function hbv_mapa_publico_enqueue() {
 		'hbv-mapa-publico',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/mapa-publico.js',
 		array( 'hbv-leaflet' ),
-		'1',
+		'2',
 		true
 	);
 }

@@ -16,7 +16,7 @@
 			return;
 		}
 
-		var mapa = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 14);
+		var mapa = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 16);
 
 		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 			maxZoom: 19,

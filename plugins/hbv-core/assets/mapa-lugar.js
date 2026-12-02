@@ -18,7 +18,7 @@
 	// Centro de Boa Viagem (Ceará) como ponto inicial quando o lugar ainda não tem coordenadas.
 	var CENTRO_INICIAL = [-5.1234, -39.7345];
 	var ZOOM_INICIAL = 10;
-	var ZOOM_LUGAR = 14;
+	var ZOOM_LUGAR = 16;
 
 	function validarLat(texto) {
 		var n = Number(String(texto).replace(',', '.'));
