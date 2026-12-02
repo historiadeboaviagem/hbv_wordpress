@@ -109,5 +109,9 @@ function hbv_mapa_publico_markup( $post_id = 0 ) {
 	return '<div class="hbv-mapa-publico">'
 		. '<div class="hbv-mapa-publico__mapa" role="img" aria-label="' . esc_attr( sprintf( /* translators: %s: nome do lugar */ __( 'Mapa de %s', 'hbv' ), get_the_title( $post_id ) ) ) . '" data-lat="' . esc_attr( $lat ) . '" data-lng="' . esc_attr( $lng ) . '"></div>'
 		. '<p class="hbv-mapa-publico__legenda">' . esc_html__( 'Localização aproximada no mapa.', 'hbv' ) . '</p>'
+		. '<p class="hbv-mapa-publico__navegar">'
+		. '<a class="hbv-btn hbv-btn--ghost" href="' . esc_url( 'https://www.google.com/maps/search/?api=1&query=' . $lat . ',' . $lng ) . '" target="_blank" rel="noopener">' . esc_html__( 'Abrir no Google Maps', 'hbv' ) . '</a> '
+		. '<a class="hbv-btn hbv-btn--ghost" href="' . esc_url( 'https://www.waze.com/ul?ll=' . $lat . ',' . $lng . '&navigate=yes' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Abrir no Waze', 'hbv' ) . '</a>'
+		. '</p>'
 		. '</div>';
 }
