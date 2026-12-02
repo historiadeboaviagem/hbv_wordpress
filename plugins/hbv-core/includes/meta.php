@@ -452,6 +452,10 @@ function hbv_render_meta_box( $post ) {
 			echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
 		}
 		echo '</div>';
+
+		if ( 'hbv_lugar' === $post->post_type && 'longitude' === $key ) {
+			echo hbv_mapa_lugar_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML fixo, sem dados do usuário.
+		}
 	}
 
 	echo '</div>';

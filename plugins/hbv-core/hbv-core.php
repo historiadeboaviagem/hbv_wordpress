@@ -48,6 +48,7 @@ function hbv_core_load() {
 	require_once HBV_CORE_DIR . 'includes/post-types.php';
 	require_once HBV_CORE_DIR . 'includes/taxonomies.php';
 	require_once HBV_CORE_DIR . 'includes/meta.php';
+	require_once HBV_CORE_DIR . 'includes/mapa-lugar.php';
 	require_once HBV_CORE_DIR . 'includes/redirecionamentos.php';
 
 	// Revisão editorial: a camada de dados sempre; a tela só no painel.
