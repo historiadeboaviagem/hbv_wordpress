@@ -120,6 +120,9 @@ function hbv_ficha( $post_id = 0 ) {
  */
 function hbv_fontes( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
+	if ( 'hbv_fato' === get_post_type( $post_id ) ) {
+		return; // Fatos citam as fontes no texto; as referências saem da citação.
+	}
 	$raw     = (string) get_post_meta( $post_id, 'hbv_fontes', true );
 	$lines   = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $raw ) ) );
 

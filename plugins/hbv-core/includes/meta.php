@@ -208,10 +208,6 @@ function hbv_fields_for( $post_type ) {
 				'min'   => 1500,
 				'max'   => 2200,
 			),
-			'local' => array(
-				'label' => 'Local',
-				'type'  => 'text',
-			),
 		),
 		'hbv_obra'        => array(
 			'tipo_referencia' => array(
@@ -338,7 +334,9 @@ function hbv_fields_for( $post_type ) {
 		return array();
 	}
 
-	return array_merge( $defs[ $post_type ], hbv_common_fields() );
+	// Datas e fatos citam as fontes no texto (ver Citar obra); não têm campo de fontes.
+	$comuns = 'hbv_fato' === $post_type ? array() : hbv_common_fields();
+	return array_merge( $defs[ $post_type ], $comuns );
 }
 
 /**
