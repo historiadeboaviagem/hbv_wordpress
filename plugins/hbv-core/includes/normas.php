@@ -120,6 +120,11 @@ function hbv_norma_campos() {
 			'label' => 'Ementa',
 			'type'  => 'textarea',
 		),
+		'complemento'         => array(
+			'label' => 'Complemento para citação completa',
+			'type'  => 'text',
+			'help'  => 'Ex.: que consolida o regime jurídico dos servidores municipais. Aparece só na forma completa.',
+		),
 		'fonte'               => array(
 			'label'   => 'Fonte',
 			'type'    => 'select',
