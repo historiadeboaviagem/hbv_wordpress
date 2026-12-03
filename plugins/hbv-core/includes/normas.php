@@ -129,8 +129,8 @@ function hbv_norma_campos() {
 			'label'   => 'Fonte',
 			'type'    => 'select',
 			'options' => array(
-				'automatica' => 'Automática (importada da fonte oficial)',
 				'manual'     => 'Manual (cadastrada ou editada à mão)',
+				'automatica' => 'Automática (importada da fonte oficial)',
 			),
 			'help'    => 'Manual não é atualizada pela importação.',
 		),
@@ -212,3 +212,46 @@ function hbv_norma_gravar_chave( $post_id, $post ) {
 	update_post_meta( $post_id, 'hbv_norma_chave', hbv_norma_chave( $esfera, $tipo, $numero, $ano ) );
 }
 add_action( 'save_post', 'hbv_norma_gravar_chave', 20, 2 );
+
+/**
+ * Se o revisor alterar um campo vindo da fonte de uma norma automática, ela passa a manual
+ * e deixa de ser atualizada automaticamente. Detecta a mudança antes de gravar.
+ *
+ * @param int     $post_id ID.
+ * @param WP_Post $post    Post.
+ */
+function hbv_norma_detectar_edicao( $post_id, $post ) {
+	if ( hbv_norma_slug() !== $post->post_type || wp_is_post_revision( $post_id ) || ! isset( $_POST['hbv_meta_nonce'] ) ) {
+		return;
+	}
+	if ( 'automatica' !== get_post_meta( $post_id, 'hbv_fonte', true ) ) {
+		return;
+	}
+	$campos_fonte = array( 'tipo', 'esfera', 'numero', 'ano', 'data', 'ementa', 'url_oficial', 'url_pdf' );
+	foreach ( $campos_fonte as $c ) {
+		if ( ! isset( $_POST[ 'hbv_' . $c ] ) ) {
+			continue;
+		}
+		$novo  = trim( (string) wp_unslash( $_POST[ 'hbv_' . $c ] ) );
+		$antigo = trim( (string) get_post_meta( $post_id, 'hbv_' . $c, true ) );
+		if ( $novo !== $antigo ) {
+			$GLOBALS['hbv_norma_virou_manual'] = (int) $post_id;
+			return;
+		}
+	}
+}
+add_action( 'save_post', 'hbv_norma_detectar_edicao', 5, 2 );
+
+/**
+ * Aplica a mudança para manual depois que os campos são gravados.
+ *
+ * @param int     $post_id ID.
+ * @param WP_Post $post    Post.
+ */
+function hbv_norma_aplicar_manual( $post_id, $post ) {
+	if ( ! empty( $GLOBALS['hbv_norma_virou_manual'] ) && (int) $GLOBALS['hbv_norma_virou_manual'] === (int) $post_id ) {
+		update_post_meta( $post_id, 'hbv_fonte', 'manual' );
+		unset( $GLOBALS['hbv_norma_virou_manual'] );
+	}
+}
+add_action( 'save_post', 'hbv_norma_aplicar_manual', 21, 2 );
