@@ -214,8 +214,8 @@ function hbv_fields_for( $post_type ) {
 			),
 		),
 		'hbv_obra'        => array(
-			'tipo_obra' => array(
-				'label'   => 'Tipo de obra',
+			'tipo_referencia' => array(
+				'label'   => 'Tipo de referência',
 				'type'    => 'select',
 				'options' => array(
 					'livro'               => 'Livro',
@@ -261,6 +261,21 @@ function hbv_fields_for( $post_type ) {
 			'link'    => array(
 				'label' => 'Link para a obra',
 				'type'  => 'url',
+			),
+			'data_acesso' => array(
+				'label' => 'Data de acesso',
+				'type'  => 'data_br',
+				'help'  => 'Para obras online. Em branco, a citação usa a data de hoje.',
+			),
+			'abnt_manual' => array(
+				'label' => 'Referência ABNT (ajuste manual)',
+				'type'  => 'textarea',
+				'help'  => 'Em branco, a referência é montada pelos campos da ficha. Preencha só para corrigir o formato.',
+			),
+			'apa_manual' => array(
+				'label' => 'Referência APA (ajuste manual)',
+				'type'  => 'textarea',
+				'help'  => 'Em branco, a referência é montada pelos campos da ficha. Preencha só para corrigir o formato.',
 			),
 			'edicao'  => array(
 				'label' => 'Edição',

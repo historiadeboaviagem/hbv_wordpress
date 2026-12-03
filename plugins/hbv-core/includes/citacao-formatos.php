@@ -43,26 +43,69 @@ function hbv_apa_autor( $autor ) {
  * @return string
  */
 function hbv_obra_apa( $id ) {
-	$autor   = hbv_apa_autor( get_post_meta( $id, 'hbv_autor', true ) );
-	$ano     = trim( (string) get_post_meta( $id, 'hbv_ano', true ) );
-	$titulo  = rtrim( get_the_title( $id ), '.' );
-	$edicao  = trim( (string) get_post_meta( $id, 'hbv_edicao', true ) );
-	$editora = trim( (string) get_post_meta( $id, 'hbv_editora', true ) );
-	$link    = trim( (string) get_post_meta( $id, 'hbv_link', true ) );
+	$manual = hbv_obra_campo( $id, 'apa_manual' );
+	if ( '' !== $manual ) {
+		return $manual;
+	}
+	$tipo        = hbv_obra_campo( $id, 'tipo_referencia' );
+	$ano         = hbv_obra_campo( $id, 'ano' );
+	$titulo      = rtrim( get_the_title( $id ), '.' );
+	$editora     = hbv_obra_campo( $id, 'editora' );
+	$edicao      = hbv_obra_campo( $id, 'edicao' );
+	$instituicao = hbv_obra_campo( $id, 'instituicao' );
+	$periodico   = hbv_obra_campo( $id, 'periodico' );
+	$volume      = hbv_obra_campo( $id, 'volume' );
+	$paginas     = hbv_obra_campo( $id, 'paginas' );
+	$link        = hbv_obra_campo( $id, 'link' );
+	$autor       = hbv_apa_autor( get_post_meta( $id, 'hbv_autor', true ) );
 
-	$texto = ( '' !== $autor ? $autor . ' ' : '' ) . '(' . ( '' !== $ano ? $ano : 's.d.' ) . ').';
-	$texto .= ' ' . $titulo;
-	if ( '' !== $edicao ) {
-		$texto .= ' (' . rtrim( $edicao, '.' ) . ')';
+	switch ( $tipo ) {
+		case 'artigo_periodico':
+			$partes = array( $titulo, hbv_obra_juntar( array( $periodico, $volume, $paginas ) ) );
+			break;
+		case 'reportagem_online':
+			$partes = array( $titulo, $periodico );
+			break;
+		case 'pagina_internet':
+			$partes = array( $titulo, $editora );
+			break;
+		case 'dissertacao_tese':
+			$partes = array( $titulo . ' [Dissertação ou tese' . ( '' !== $instituicao ? ', ' . $instituicao : '' ) . ']' );
+			break;
+		case 'documento_nao_publicado':
+			$partes = array( $titulo . ' [Manuscrito não publicado]' );
+			break;
+		case 'documento_arquivo':
+			$autor  = $instituicao;
+			$partes = array( $titulo . ' [Documento de arquivo]' );
+			break;
+		case 'filme_video':
+			$autor  = '' !== $autor ? $autor . ' (Dir.)' : '';
+			$partes = array( $titulo . ' [Filme]', $editora );
+			break;
+		case 'entrevista':
+			$partes = array( $titulo . ' [Entrevista]' );
+			break;
+		default:
+			$partes = array( $titulo . ( '' !== $edicao ? ' (' . rtrim( $edicao, '.' ) . ')' : '' ), $editora );
 	}
-	$texto .= '.';
-	if ( '' !== $editora ) {
-		$texto .= ' ' . rtrim( $editora, '.' ) . '.';
-	}
+	$ano_texto = '' !== $ano ? $ano : 's.d.';
+	$texto     = ( '' !== $autor ? $autor . ' ' : '' ) . '(' . $ano_texto . '). ' . implode( ' ', array_filter( array_map( 'hbv_apa_ponto', $partes ), 'strlen' ) );
 	if ( '' !== $link ) {
 		$texto .= ' ' . $link;
 	}
 	return $texto;
+}
+
+/**
+ * Termina o trecho com ponto. Vazio se o trecho for vazio.
+ *
+ * @param string $trecho Trecho.
+ * @return string
+ */
+function hbv_apa_ponto( $trecho ) {
+	$trecho = rtrim( trim( (string) $trecho ), '.' );
+	return '' === $trecho ? '' : $trecho . '.';
 }
 
 /**

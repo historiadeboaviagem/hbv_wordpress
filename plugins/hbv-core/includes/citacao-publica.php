@@ -28,6 +28,20 @@ function hbv_abnt_data_acesso() {
 }
 
 /**
+ * Data ISO (AAAA-MM-DD) no padrão ABNT: 02 dez. 2026. Vazio se a data não for válida.
+ *
+ * @param string $iso Data ISO.
+ * @return string
+ */
+function hbv_abnt_data_iso( $iso ) {
+	if ( ! preg_match( '#^(\d{4})-(\d{2})-(\d{2})$#', (string) $iso, $m ) ) {
+		return '';
+	}
+	$meses = array( 'jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.' );
+	return $m[3] . ' ' . $meses[ (int) $m[2] - 1 ] . ' ' . $m[1];
+}
+
+/**
  * Jurisdição da norma na referência ABNT.
  *
  * @param string $esfera Esfera.
@@ -131,7 +145,7 @@ function hbv_citacao_conteudo( $conteudo ) {
 		return $conteudo;
 	}
 	$extra = '';
-	if ( ! $norma && get_post_meta( $id, 'hbv_mostrar_referencias', true ) ) {
+	if ( ! $norma && ! get_post_meta( $id, 'hbv_ocultar_referencias', true ) ) {
 		$extra = hbv_referencias_html( $id );
 	}
 	return $conteudo . hbv_citar_html( $id, $norma ) . $extra;
@@ -139,7 +153,7 @@ function hbv_citacao_conteudo( $conteudo ) {
 add_filter( 'the_content', 'hbv_citacao_conteudo', 25 );
 
 /**
- * Caixa do revisor: marcar para mostrar a lista de referências.
+ * Caixa do revisor: marcar para ocultar a lista de referências.
  */
 function hbv_referencias_caixa() {
 	add_meta_box( 'hbv_referencias_caixa', 'Referências', 'hbv_referencias_render_caixa', hbv_cpts(), 'side', 'default' );
@@ -153,9 +167,9 @@ add_action( 'add_meta_boxes', 'hbv_referencias_caixa' );
  */
 function hbv_referencias_render_caixa( $post ) {
 	wp_nonce_field( 'hbv_referencias', 'hbv_ref_nonce' );
-	$marcado = get_post_meta( $post->ID, 'hbv_mostrar_referencias', true ) ? ' checked' : '';
-	echo '<label><input type="checkbox" name="hbv_mostrar_referencias" value="1"' . $marcado . '> Mostrar a lista de referências no fim da página</label>';
-	echo '<p class="description">Marque depois de revisar as normas citadas. A lista sai das normas cadastradas no texto.</p>';
+	$marcado = get_post_meta( $post->ID, 'hbv_ocultar_referencias', true ) ? ' checked' : '';
+	echo '<label><input type="checkbox" name="hbv_ocultar_referencias" value="1"' . $marcado . '> Ocultar a lista de referências no fim da página</label>';
+	echo '<p class="description">A lista aparece por padrão quando há normas ou obras citadas. Marque para ocultá-la neste post.</p>';
 }
 
 /**
@@ -174,10 +188,10 @@ function hbv_referencias_salvar( $post_id, $post ) {
 	if ( ! in_array( $post->post_type, hbv_cpts(), true ) ) {
 		return;
 	}
-	if ( ! empty( $_POST['hbv_mostrar_referencias'] ) ) {
-		update_post_meta( $post_id, 'hbv_mostrar_referencias', 1 );
+	if ( ! empty( $_POST['hbv_ocultar_referencias'] ) ) {
+		update_post_meta( $post_id, 'hbv_ocultar_referencias', 1 );
 	} else {
-		delete_post_meta( $post_id, 'hbv_mostrar_referencias' );
+		delete_post_meta( $post_id, 'hbv_ocultar_referencias' );
 	}
 }
 add_action( 'save_post', 'hbv_referencias_salvar', 26, 2 );

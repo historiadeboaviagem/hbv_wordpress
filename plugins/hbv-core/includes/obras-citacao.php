@@ -53,21 +53,123 @@ function hbv_obra_autor_abnt( $id ) {
  * @return string
  */
 function hbv_obra_abnt( $id ) {
+	$manual = hbv_obra_campo( $id, 'abnt_manual' );
+	if ( '' !== $manual ) {
+		return $manual;
+	}
+	$tipo        = hbv_obra_campo( $id, 'tipo_referencia' );
+	$autor       = hbv_obra_autor_abnt( $id );
+	$titulo      = hbv_obra_ponto( get_the_title( $id ) );
+	$ano         = hbv_obra_campo( $id, 'ano' );
+	$local       = hbv_obra_campo( $id, 'local' );
+	$editora     = hbv_obra_campo( $id, 'editora' );
+	$instituicao = hbv_obra_campo( $id, 'instituicao' );
+	$periodico   = hbv_obra_campo( $id, 'periodico' );
+	$volume      = hbv_obra_campo( $id, 'volume' );
+	$paginas     = hbv_obra_campo( $id, 'paginas' );
+	$link        = hbv_obra_campo( $id, 'link' );
+
 	$partes = array();
-	$autor  = hbv_obra_autor_abnt( $id );
-	if ( '' !== $autor ) {
-		$partes[] = rtrim( $autor, '.' ) . '.';
+	switch ( $tipo ) {
+		case 'artigo_periodico':
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $periodico, '' !== $volume ? 'v. ' . $volume : '', '' !== $paginas ? 'p. ' . $paginas : '', $ano ) ) );
+			break;
+		case 'reportagem_online':
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $periodico, $ano ) ) );
+			break;
+		case 'pagina_internet':
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $editora, $ano ) ) );
+			break;
+		case 'dissertacao_tese':
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( 'Dissertação ou tese', $instituicao, $local, $ano ) ) );
+			break;
+		case 'documento_nao_publicado':
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $local, $ano ) ) );
+			$partes[] = 'Documento não publicado.';
+			break;
+		case 'documento_arquivo':
+			$partes[] = hbv_obra_ponto( '' !== $autor ? $autor : mb_strtoupper( $instituicao, 'UTF-8' ) );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $local, $ano ) ) );
+			$partes[] = 'Documento de arquivo.';
+			break;
+		case 'filme_video':
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( '' !== $autor ? 'Direção: ' . $autor : '' );
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $local, $editora, $ano ) ) );
+			$partes[] = 'Filme.';
+			break;
+		case 'entrevista':
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = 'Entrevista.';
+			$partes[] = hbv_obra_ponto( hbv_obra_juntar( array( $local, $ano ) ) );
+			break;
+		default:
+			$partes[] = hbv_obra_ponto( $autor );
+			$partes[] = $titulo;
+			$partes[] = hbv_obra_ponto( hbv_obra_campo( $id, 'edicao' ) );
+			$partes[] = hbv_obra_ponto( hbv_obra_publicacao( $id ) );
 	}
-	$partes[] = rtrim( get_the_title( $id ), '.' ) . '.';
-
-	$edicao = trim( (string) get_post_meta( $id, 'hbv_edicao', true ) );
-	if ( '' !== $edicao ) {
-		$partes[] = rtrim( $edicao, '.' ) . '.';
+	if ( '' !== $link ) {
+		$partes[] = 'Disponível em: ' . $link . '.';
+		$partes[] = 'Acesso em: ' . hbv_obra_acesso_abnt( $id ) . '.';
 	}
+	return implode( ' ', array_filter( $partes, 'strlen' ) );
+}
 
-	$local   = trim( (string) get_post_meta( $id, 'hbv_local', true ) );
-	$editora = trim( (string) get_post_meta( $id, 'hbv_editora', true ) );
-	$ano     = trim( (string) get_post_meta( $id, 'hbv_ano', true ) );
+/**
+ * Valor de um campo da obra, sem espaços.
+ *
+ * @param int    $id    ID da obra.
+ * @param string $chave Chave sem o prefixo hbv_.
+ * @return string
+ */
+function hbv_obra_campo( $id, $chave ) {
+	return trim( (string) get_post_meta( $id, 'hbv_' . $chave, true ) );
+}
+
+/**
+ * Termina o texto com ponto, sem duplicar. Vazio se o texto for vazio.
+ *
+ * @param string $texto Texto.
+ * @return string
+ */
+function hbv_obra_ponto( $texto ) {
+	$texto = rtrim( trim( (string) $texto ), '.' );
+	return '' === $texto ? '' : $texto . '.';
+}
+
+/**
+ * Junta os trechos não vazios com vírgula.
+ *
+ * @param array $trechos Trechos.
+ * @return string
+ */
+function hbv_obra_juntar( $trechos ) {
+	return implode( ', ', array_filter( array_map( 'trim', $trechos ), 'strlen' ) );
+}
+
+/**
+ * Local e editora como Cidade: Editora, ano.
+ *
+ * @param int $id ID da obra.
+ * @return string
+ */
+function hbv_obra_publicacao( $id ) {
+	$local   = hbv_obra_campo( $id, 'local' );
+	$editora = hbv_obra_campo( $id, 'editora' );
+	$ano     = hbv_obra_campo( $id, 'ano' );
 	$pub     = '';
 	if ( '' !== $local && '' !== $editora ) {
 		$pub = $local . ': ' . $editora;
@@ -77,15 +179,18 @@ function hbv_obra_abnt( $id ) {
 	if ( '' !== $ano ) {
 		$pub = '' !== $pub ? $pub . ', ' . $ano : $ano;
 	}
-	if ( '' !== $pub ) {
-		$partes[] = rtrim( $pub, '.' ) . '.';
-	}
+	return $pub;
+}
 
-	$link = trim( (string) get_post_meta( $id, 'hbv_link', true ) );
-	if ( '' !== $link ) {
-		$partes[] = 'Disponível em: ' . $link . '.';
-	}
-	return implode( ' ', $partes );
+/**
+ * Data de acesso no padrão ABNT: a informada na ficha ou a de hoje.
+ *
+ * @param int $id ID da obra.
+ * @return string
+ */
+function hbv_obra_acesso_abnt( $id ) {
+	$data = hbv_abnt_data_iso( hbv_obra_campo( $id, 'data_acesso' ) );
+	return '' !== $data ? $data : hbv_abnt_data_acesso();
 }
 
 /**
