@@ -226,6 +226,10 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'Editora ou veículo',
 				'type'  => 'text',
 			),
+			'local'   => array(
+				'label' => 'Cidade',
+				'type'  => 'text',
+			),
 			'link'    => array(
 				'label' => 'Link para a obra',
 				'type'  => 'url',

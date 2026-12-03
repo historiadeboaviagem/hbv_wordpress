@@ -84,15 +84,22 @@ function hbv_post_abnt( $id ) {
  * @return string HTML.
  */
 function hbv_citar_html( $id, $norma ) {
-	$texto = $norma ? hbv_norma_abnt( $id ) : hbv_post_abnt( $id );
-	return '<p class="hbv-citar">'
+	$tipo  = get_post_type( $id );
+	if ( $norma ) {
+		$texto = hbv_norma_abnt( $id );
+	} elseif ( 'hbv_obra' === $tipo ) {
+		$texto = hbv_obra_abnt( $id );
+	} else {
+		$texto = hbv_post_abnt( $id );
+	}
+	return '<div class="hbv-citar">'
 		. '<button type="button" class="hbv-btn hbv-btn--ghost" onclick="this.nextElementSibling.showModal()">Citar</button>'
 		. '<dialog class="hbv-citar-dialog" aria-label="Como citar">'
 		. '<h3>Como citar</h3>'
 		. '<p class="hbv-citar-texto">' . esc_html( $texto ) . '</p>'
 		. '<p><button type="button" onclick="navigator.clipboard.writeText(this.closest(\'dialog\').querySelector(\'.hbv-citar-texto\').textContent);this.textContent=\'Copiado\'">Copiar</button> '
 		. '<button type="button" onclick="this.closest(\'dialog\').close()">Fechar</button></p>'
-		. '</dialog></p>';
+		. '</dialog></div>';
 }
 
 /**
@@ -102,18 +109,26 @@ function hbv_citar_html( $id, $norma ) {
  * @return string HTML, vazio se não houver normas.
  */
 function hbv_referencias_html( $id ) {
-	$ids = array_unique( array_map( 'intval', (array) get_post_meta( $id, '_hbv_norma_citada', false ) ) );
-	if ( ! $ids ) {
-		return '';
-	}
 	$linhas = array();
-	foreach ( $ids as $norma_id ) {
+
+	// Normas: chave = jurisdição | ano | número.
+	foreach ( array_unique( array_map( 'intval', (array) get_post_meta( $id, '_hbv_norma_citada', false ) ) ) as $norma_id ) {
 		if ( 'publish' !== get_post_status( $norma_id ) ) {
 			continue;
 		}
-		$chave = hbv_abnt_jurisdicao( get_post_meta( $norma_id, 'hbv_esfera', true ) ) . '|' . str_pad( (string) get_post_meta( $norma_id, 'hbv_ano', true ), 4, '0', STR_PAD_LEFT ) . '|' . str_pad( (string) get_post_meta( $norma_id, 'hbv_numero', true ), 8, '0', STR_PAD_LEFT );
+		$chave = mb_strtoupper( hbv_abnt_jurisdicao( get_post_meta( $norma_id, 'hbv_esfera', true ) ), 'UTF-8' ) . '|' . str_pad( (string) get_post_meta( $norma_id, 'hbv_ano', true ), 4, '0', STR_PAD_LEFT ) . '|' . str_pad( (string) get_post_meta( $norma_id, 'hbv_numero', true ), 8, '0', STR_PAD_LEFT );
 		$linhas[ $chave ] = hbv_norma_abnt( $norma_id );
 	}
+
+	// Obras: chave = sobrenome do autor | ano | título.
+	foreach ( array_unique( array_map( 'intval', (array) get_post_meta( $id, '_hbv_obra_citada', false ) ) ) as $obra_id ) {
+		if ( 'publish' !== get_post_status( $obra_id ) ) {
+			continue;
+		}
+		$chave = hbv_obra_sobrenome( $obra_id ) . '|' . str_pad( (string) get_post_meta( $obra_id, 'hbv_ano', true ), 4, '0', STR_PAD_LEFT ) . '|' . mb_strtoupper( get_the_title( $obra_id ), 'UTF-8' );
+		$linhas[ $chave ] = hbv_obra_abnt( $obra_id );
+	}
+
 	if ( ! $linhas ) {
 		return '';
 	}
