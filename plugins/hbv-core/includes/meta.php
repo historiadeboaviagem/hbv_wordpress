@@ -270,11 +270,6 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'ISBN',
 				'type'  => 'text',
 			),
-			'capa'    => array(
-				'label' => 'Capa',
-				'type'  => 'imagem',
-				'help'  => 'Imagem da capa do livro ou documento. Aparece no topo da página da obra.',
-			),
 			'paginas' => array(
 				'label' => 'Páginas',
 				'type'  => 'text',
@@ -368,8 +363,6 @@ function hbv_sanitize_field( $value, $field ) {
 			}
 			return $n;
 		case 'post':
-			return absint( $value );
-		case 'imagem':
 			return absint( $value );
 		case 'url':
 			return esc_url_raw( (string) $value );
@@ -501,13 +494,6 @@ function hbv_render_meta_box( $post ) {
 				}
 				echo '</select>';
 				break;
-			case 'imagem':
-				$url_previa = (int) $value ? wp_get_attachment_image_url( (int) $value, 'thumbnail' ) : '';
-				echo '<div class="hbv-campo-imagem"><input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( (int) $value ? (int) $value : '' ) . '" />'
-					. '<div class="hbv-campo-imagem-previa">' . ( $url_previa ? '<img src="' . esc_url( $url_previa ) . '" alt="" style="max-width:120px;height:auto" />' : '' ) . '</div>'
-					. '<p><button type="button" class="button hbv-escolher-imagem" data-alvo="' . esc_attr( $id ) . '">Escolher imagem</button> <button type="button" class="button hbv-remover-imagem" data-alvo="' . esc_attr( $id ) . '">Remover</button></p></div>';
-				hbv_imagem_script();
-				break;
 			case 'data_br':
 				echo '<input class="widefat hbv-mascara-data" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" title="Use o formato dd/mm/aaaa" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( hbv_data_para_br( $value ) ) . '" />';
 				hbv_mascara_data_script();
@@ -607,30 +593,3 @@ function hbv_mascara_data_script() {
 	echo '<script>document.addEventListener("input",function(e){if(!e.target.classList||!e.target.classList.contains("hbv-mascara-data"))return;var d=e.target.value.replace(/\D/g,"").slice(0,8),o=d;if(d.length>4){o=d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4);}else if(d.length>2){o=d.slice(0,2)+"/"+d.slice(2);}e.target.value=o;});</script>';
 }
 
-/**
- * Seletor de imagem da biblioteca de mídia para o campo de capa. Imprime o script uma vez por tela.
- */
-function hbv_imagem_script() {
-	static $impresso = false;
-	if ( $impresso ) {
-		return;
-	}
-	$impresso = true;
-	echo '<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".hbv-escolher-imagem");if(b){e.preventDefault();var id=b.getAttribute("data-alvo");var frame=wp.media({title:"Capa",multiple:false,library:{type:"image"},button:{text:"Usar como capa"}});frame.on("select",function(){var a=frame.state().get("selection").first().toJSON();var campo=document.getElementById(id);campo.value=a.id;var u=a.sizes&&a.sizes.thumbnail?a.sizes.thumbnail.url:a.url;campo.parentNode.querySelector(".hbv-campo-imagem-previa").innerHTML="<img src=\""+u+"\" alt=\"\" style=\"max-width:120px;height:auto\" />";});frame.open();return;}var r=e.target.closest&&e.target.closest(".hbv-remover-imagem");if(r){e.preventDefault();var campo2=document.getElementById(r.getAttribute("data-alvo"));campo2.value="";campo2.parentNode.querySelector(".hbv-campo-imagem-previa").innerHTML="";}});</script>';
-}
-
-/**
- * Carrega a biblioteca de mídia na edição de obras, para o seletor de capa.
- *
- * @param string $hook Página atual.
- */
-function hbv_capa_carregar_midia( $hook ) {
-	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
-		return;
-	}
-	$screen = get_current_screen();
-	if ( $screen && 'hbv_obra' === $screen->post_type ) {
-		wp_enqueue_media();
-	}
-}
-add_action( 'admin_enqueue_scripts', 'hbv_capa_carregar_midia' );

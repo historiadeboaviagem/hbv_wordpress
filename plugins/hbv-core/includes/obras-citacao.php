@@ -287,21 +287,3 @@ function hbv_obra_carregar_editor() {
 }
 add_action( 'enqueue_block_editor_assets', 'hbv_obra_carregar_editor' );
 
-/**
- * Acrescenta a capa, quando houver, no começo da página da obra.
- *
- * @param string $conteudo Conteúdo.
- * @return string
- */
-function hbv_obra_capa_conteudo( $conteudo ) {
-	if ( ! is_singular( 'hbv_obra' ) || ! in_the_loop() || ! is_main_query() ) {
-		return $conteudo;
-	}
-	$capa = (int) get_post_meta( get_the_ID(), 'hbv_capa', true );
-	if ( ! $capa ) {
-		return $conteudo;
-	}
-	$img = wp_get_attachment_image( $capa, 'medium', false, array( 'class' => 'hbv-obra-capa', 'alt' => get_the_title() ) );
-	return $img ? '<figure class="hbv-obra-capa-figura">' . $img . '</figure>' . $conteudo : $conteudo;
-}
-add_filter( 'the_content', 'hbv_obra_capa_conteudo', 15 );
