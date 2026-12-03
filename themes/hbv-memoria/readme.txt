@@ -21,4 +21,4 @@ Fica no repositório historiadeboaviagem/hbv_wordpress, fora da pasta do tema:
 docs/hbv-memoria/RESUMO-DO-SITE.md, docs/hbv-memoria/DESIGN-SYSTEM.md, docs/hbv-memoria/GUIA-DO-TEMPLATE.md e docs/hbv-memoria/design-system.html.
 
 == Privacidade ==
-O tema não carrega fontes, scripts nem contadores de terceiros. Os links de compartilhamento (WhatsApp, Facebook, X e e-mail) abrem os serviços apenas quando o visitante clica. A escolha de tema claro ou escuro fica só no navegador do visitante (localStorage), sem envio ao servidor.
+O tema evita carregar fontes, scripts e contadores de terceiros. Os links de compartilhamento (WhatsApp, Facebook, X e e-mail) abrem os serviços apenas quando o visitante clica. A escolha de tema claro ou escuro fica só no navegador do visitante (localStorage), sem envio ao servidor.

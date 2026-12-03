@@ -116,7 +116,7 @@ function hbv_widgets_init() {
 add_action( 'widgets_init', 'hbv_widgets_init' );
 
 /**
- * Estilos e scripts. Sem fontes ou scripts de terceiros (LGPD e desempenho).
+ * Estilos e scripts. Evitar fontes e scripts de terceiros (LGPD e desempenho).
  */
 function hbv_enqueue() {
 	wp_enqueue_style( 'hbv-tokens', HBV_URI . '/assets/css/tokens.css', array(), HBV_VERSION );

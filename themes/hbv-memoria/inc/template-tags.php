@@ -181,7 +181,7 @@ function hbv_badges() {
 }
 
 /**
- * Links de compartilhamento sem scripts de terceiros.
+ * Links de compartilhamento, evitando scripts de terceiros.
  */
 function hbv_share_links() {
 	$url   = get_permalink();
