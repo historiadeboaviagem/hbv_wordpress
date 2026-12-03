@@ -111,10 +111,6 @@ function hbv_fields_for( $post_type ) {
 			),
 		),
 		'hbv_lugar'       => array(
-			'origem_nome' => array(
-				'label' => 'Origem do nome',
-				'type'  => 'textarea',
-			),
 			'localizacao' => array(
 				'label' => 'Localização',
 				'type'  => 'text',
