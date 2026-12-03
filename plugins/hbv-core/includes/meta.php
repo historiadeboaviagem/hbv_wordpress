@@ -332,12 +332,6 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'Endereço',
 				'type'  => 'text',
 			),
-			'lugar_id'  => array(
-				'help' => 'Bairro ou localidade onde a instituição fica. Escolha um lugar cadastrado.',
-				'label'     => 'Bairro ou localidade',
-				'type'      => 'post',
-				'post_type' => 'hbv_lugar',
-			),
 			'telefone'  => array(
 				'help' => 'Telefone para contato, com DDD. Ex.: (88) 3000-0000.',
 				'label' => 'Telefone',

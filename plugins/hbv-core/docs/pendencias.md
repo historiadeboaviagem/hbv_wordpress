@@ -20,5 +20,6 @@ Tudo abaixo foi feito só no localhost. Não rodar em homologação sem backup d
 7. Apagar `hbv_localizacao` e `hbv_fundacao` dos lugares (valores antigos já sem uso na ficha; no localhost só a Casa de Pedra tinha localização).
 8. Pessoas: ocupação passa a aceitar vários valores separados por "; ". Valores antigos continuam válidos.
 9. Obra 90226 e 90228 (duplicata): revisor decide.
+10. Instituições: remover o campo `lugar_id` ("Bairro ou localidade"), que não tinha nenhum valor. A informação de bairro fica no texto.
 
 Após cada etapa em homologação: conferir a ficha de um registro de cada tipo e o mapa de um lugar com polígono.
