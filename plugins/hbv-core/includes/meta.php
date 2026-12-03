@@ -238,10 +238,6 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'Instituição (dissertação, tese ou arquivo)',
 				'type'  => 'text',
 			),
-			'autor'   => array(
-				'label' => 'Autor ou autora',
-				'type'  => 'text',
-			),
 			'ano'     => array(
 				'label' => 'Ano',
 				'type'  => 'text',

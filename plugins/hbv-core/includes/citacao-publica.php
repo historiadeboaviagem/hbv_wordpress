@@ -148,7 +148,7 @@ function hbv_citacao_conteudo( $conteudo ) {
 	if ( ! $norma && ! get_post_meta( $id, 'hbv_ocultar_referencias', true ) ) {
 		$extra = hbv_referencias_html( $id );
 	}
-	return $conteudo . hbv_citar_html( $id, $norma ) . $extra;
+	return $conteudo . hbv_citar_html( $id ) . hbv_como_citar_html( $id ) . $extra;
 }
 add_filter( 'the_content', 'hbv_citacao_conteudo', 25 );
 

@@ -47,6 +47,7 @@ function hbv_core_load() {
 
 	require_once HBV_CORE_DIR . 'includes/post-types.php';
 	require_once HBV_CORE_DIR . 'includes/taxonomies.php';
+	require_once HBV_CORE_DIR . 'includes/autoria.php';
 	require_once HBV_CORE_DIR . 'includes/normas.php';
 	require_once HBV_CORE_DIR . 'includes/normas-importacao.php';
 	require_once HBV_CORE_DIR . 'includes/normas-citacao.php';

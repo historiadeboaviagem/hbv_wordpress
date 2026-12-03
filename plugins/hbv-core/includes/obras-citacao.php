@@ -20,11 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string
  */
 function hbv_obra_sobrenome( $id ) {
-	$autor = trim( (string) get_post_meta( $id, 'hbv_autor', true ) );
-	if ( '' === $autor ) {
+	$autores = hbv_obra_autores( $id );
+	if ( ! $autores ) {
 		return '';
 	}
-	$partes = explode( ',', $autor, 2 );
+	$partes = explode( ',', $autores[0], 2 );
 	return mb_strtoupper( trim( $partes[0] ), 'UTF-8' );
 }
 
@@ -35,13 +35,16 @@ function hbv_obra_sobrenome( $id ) {
  * @return string
  */
 function hbv_obra_autor_abnt( $id ) {
-	$autor = trim( (string) get_post_meta( $id, 'hbv_autor', true ) );
-	if ( '' === $autor ) {
-		return '';
+	$nomes = array();
+	foreach ( hbv_obra_autores( $id ) as $nome ) {
+		$partes  = explode( ',', $nome, 2 );
+		$nomes[] = mb_strtoupper( trim( $partes[0] ), 'UTF-8' ) . ( isset( $partes[1] ) ? ', ' . trim( $partes[1] ) : '' );
 	}
-	$partes = explode( ',', $autor, 2 );
-	$sobrenome = mb_strtoupper( trim( $partes[0] ), 'UTF-8' );
-	return isset( $partes[1] ) ? $sobrenome . ', ' . trim( $partes[1] ) : $sobrenome;
+	// NBR 6023: até três autores, separados por ponto e vírgula; mais de três, o primeiro seguido de et al.
+	if ( count( $nomes ) > 3 ) {
+		return $nomes[0] . ' et al.';
+	}
+	return implode( '; ', $nomes );
 }
 
 /**
@@ -197,9 +200,15 @@ function hbv_obra_acesso_abnt( $id ) {
  * @return string
  */
 function hbv_obra_citacao( $id, $pagina = '' ) {
-	$sobrenome = hbv_obra_sobrenome( $id );
-	$ano       = trim( (string) get_post_meta( $id, 'hbv_ano', true ) );
-	$partes    = array_filter( array( $sobrenome, $ano ), 'strlen' );
+	$sobrenomes = array();
+	foreach ( hbv_obra_autores( $id ) as $nome ) {
+		$partes       = explode( ',', $nome, 2 );
+		$sobrenomes[] = mb_strtoupper( trim( $partes[0] ), 'UTF-8' );
+	}
+	// NBR 10520: dois autores, separados por ponto e vírgula; mais de dois, o primeiro seguido de et al.
+	$autor  = count( $sobrenomes ) > 2 ? $sobrenomes[0] . ' et al.' : implode( '; ', $sobrenomes );
+	$ano    = trim( (string) get_post_meta( $id, 'hbv_ano', true ) );
+	$partes = array_filter( array( $autor, $ano ), 'strlen' );
 	if ( '' !== trim( $pagina ) ) {
 		$partes[] = 'p. ' . trim( $pagina );
 	}
@@ -345,18 +354,24 @@ function hbv_obra_api_buscar( $req ) {
 			's'              => $q,
 		)
 	);
-	$por_autor = get_posts(
-		array(
-			'post_type'      => 'hbv_obra',
-			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
-			'posts_per_page' => 20,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-			'meta_key'       => 'hbv_autor',
-			'meta_value'     => $q,
-			'meta_compare'   => 'LIKE',
-		)
-	);
+	$termos    = get_terms(
+			array(
+				'taxonomy'   => 'hbv_autoria',
+				'name__like' => $q,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		);
+		$por_autor = ( $termos && ! is_wp_error( $termos ) ) ? get_posts(
+			array(
+				'post_type'      => 'hbv_obra',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+				'posts_per_page' => 20,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'tax_query'      => array( array( 'taxonomy' => 'hbv_autoria', 'field' => 'term_id', 'terms' => $termos ) ),
+			)
+		) : array();
 	$ids = array_values( array_unique( array_merge( $ids, $por_autor ) ) );
 
 	$itens = array();
@@ -364,7 +379,7 @@ function hbv_obra_api_buscar( $req ) {
 		$itens[] = array(
 			'id'       => (int) $id,
 			'titulo'   => get_the_title( $id ),
-			'autor'    => (string) get_post_meta( $id, 'hbv_autor', true ),
+			'autor'    => implode( '; ', hbv_obra_autores( $id ) ),
 			'ano'      => (string) get_post_meta( $id, 'hbv_ano', true ),
 			'status'   => get_post_status( $id ),
 			'citacao'  => hbv_obra_citacao( $id, '' ),
