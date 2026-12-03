@@ -90,8 +90,8 @@ function hbv_ficha( $post_id = 0 ) {
 	$fields = hbv_fields_for( get_post_type( $post_id ) );
 
 	foreach ( $fields as $key => $field ) {
-		if ( 'fontes' === $key ) {
-			continue;
+		if ( 'fontes' === $key || 'geojson' === $field['type'] ) {
+			continue; // Geometria aparece no mapa, não na ficha.
 		}
 		// Dia, mês e ano separados (ex.: nascimento_dia) servem às consultas
 		// ("Nasceram em…", "Hoje na história"); a ficha mostra o campo de texto.

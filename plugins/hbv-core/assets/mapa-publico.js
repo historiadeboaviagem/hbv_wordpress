@@ -1,5 +1,5 @@
 /**
- * Mapa de leitura da página pública do lugar: mostra o ponto, sem edição.
+ * Mapa de leitura da página pública: mostra ponto, trajeto ou área, sem edição.
  *
  * @package hbv-core
  */
@@ -8,16 +8,15 @@
 		return;
 	}
 
-	var nodes = document.querySelectorAll('.hbv-mapa-publico__mapa[data-lat][data-lng]');
+	var nodes = document.querySelectorAll('.hbv-mapa-publico__mapa[data-geojson]');
 	Array.prototype.forEach.call(nodes, function (el) {
-		var lat = Number(String(el.getAttribute('data-lat')).replace(',', '.'));
-		var lng = Number(String(el.getAttribute('data-lng')).replace(',', '.'));
-		if (isNaN(lat) || isNaN(lng)) {
+		var geo;
+		try { geo = JSON.parse(el.getAttribute('data-geojson')); } catch (e) { return; }
+		if (!geo) {
 			return;
 		}
 
-		var mapa = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 16);
-
+		var mapa = L.map(el, { scrollWheelZoom: false });
 		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 			maxZoom: 19,
 			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -30,6 +29,15 @@
 			iconSize: [26, 26],
 			iconAnchor: [13, 13]
 		});
-		L.marker([lat, lng], { icon: icone, keyboard: false }).addTo(mapa);
+
+		var camada = L.geoJSON(geo, {
+			pointToLayer: function (f, ll) { return L.marker(ll, { icon: icone, keyboard: false }); },
+			style: { color: '#b5462b', weight: 4, fillOpacity: 0.15 }
+		}).addTo(mapa);
+
+		var limites = camada.getBounds();
+		if (limites.isValid()) {
+			mapa.fitBounds(limites, { maxZoom: 16, padding: [20, 20] });
+		}
 	});
 })();

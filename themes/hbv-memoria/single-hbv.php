@@ -36,7 +36,7 @@ get_header();
 
 						<?php
 						/* Imagem e ficha lado a lado no desktop; em lugares, o mapa fica ao lado da ficha. */
-						$hbv_mapa = ( 'hbv_lugar' === $pt && function_exists( 'hbv_mapa_publico_markup' ) ) ? hbv_mapa_publico_markup( get_the_ID() ) : '';
+						$hbv_mapa = ( in_array( $pt, array( 'hbv_lugar', 'hbv_logradouro' ), true ) && function_exists( 'hbv_mapa_publico_markup' ) ) ? hbv_mapa_publico_markup( get_the_ID() ) : '';
 						$hbv_mc   = 'hbv-media-and-ficha';
 						if ( $hbv_mapa ) {
 							$hbv_mc .= ' hbv-media-and-ficha--lugar';

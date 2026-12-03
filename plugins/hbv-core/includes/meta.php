@@ -123,15 +123,20 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'Lei ou decreto',
 				'type'  => 'text',
 			),
-			'latitude'    => array(
-				'label' => 'Latitude',
-				'type'  => 'text',
-				'help'  => 'Ex.: -5.1234',
+			'tipo_localizacao' => array(
+				'label'   => 'Tipo de localização',
+				'type'    => 'select',
+				'options' => array(
+					'ponto'   => 'Ponto',
+					'trajeto' => 'Trajeto',
+					'area'    => 'Área',
+				),
+				'help'    => 'Ponto: um lugar sem extensão. Trajeto: um caminho, como uma rua ou um rio. Área: uma região, como um bairro, distrito ou localidade.',
 			),
-			'longitude'   => array(
-				'label' => 'Longitude',
-				'type'  => 'text',
-				'help'  => 'Ex.: -39.7345',
+			'geometria' => array(
+				'label' => 'Localização no mapa',
+				'type'  => 'geojson',
+				'help'  => 'Desenhe no mapa conforme o tipo escolhido. Para um endereço, use a busca.',
 			),
 		),
 		'hbv_logradouro'  => array(
@@ -169,6 +174,21 @@ function hbv_fields_for( $post_type ) {
 			'nome_anterior'     => array(
 				'label' => 'Nome anterior',
 				'type'  => 'text',
+			),
+			'tipo_localizacao' => array(
+				'label'   => 'Tipo de localização',
+				'type'    => 'select',
+				'options' => array(
+					'ponto'   => 'Ponto',
+					'trajeto' => 'Trajeto',
+					'area'    => 'Área',
+				),
+				'help'    => 'Ponto: um lugar sem extensão. Trajeto: um caminho, como uma rua ou um rio. Área: uma região, como um bairro, distrito ou localidade.',
+			),
+			'geometria' => array(
+				'label' => 'Localização no mapa',
+				'type'  => 'geojson',
+				'help'  => 'Desenhe no mapa conforme o tipo escolhido. Para um endereço, use a busca.',
 			),
 		),
 		'hbv_fato'        => array(
@@ -347,6 +367,8 @@ function hbv_sanitize_field( $value, $field ) {
 			return esc_url_raw( (string) $value );
 		case 'data_br':
 			return hbv_data_normalizar( $value );
+		case 'geojson':
+			return hbv_geometria_sanitizar( $value );
 		case 'select':
 			$value = (string) $value;
 			return array_key_exists( $value, $field['options'] ) ? $value : '';
@@ -424,6 +446,9 @@ function hbv_render_meta_box( $post ) {
 		if ( isset( $f['editavel'] ) && false === $f['editavel'] ) {
 			continue; // Campo só para exibição na ficha pública; não entra no formulário.
 		}
+		if ( 'geojson' === $f['type'] ) {
+			continue; // Vai para o mapa, abaixo.
+		}
 		$name  = 'hbv_' . $key;
 		$id    = 'hbv_field_' . $key;
 		$value = get_post_meta( $post->ID, $name, true );
@@ -490,7 +515,9 @@ function hbv_render_meta_box( $post ) {
 
 	if ( $split ) {
 		echo '</div>';
-		echo hbv_mapa_lugar_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML fixo, sem dados do usuário.
+	}
+	if ( in_array( $post->post_type, hbv_tipos_com_mapa(), true ) ) {
+		echo hbv_mapa_editor_markup( $post ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML montado com escape em hbv_mapa_editor_markup().
 	}
 	echo '</div>';
 }

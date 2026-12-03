@@ -1,9 +1,10 @@
 <?php
 /**
- * Mapa para escolher latitude e longitude na ficha de lugar (hbv_lugar).
+ * Localização no mapa de lugares e logradouros.
  *
- * Usa o Leaflet 1.9.4 copiado para assets/vendor/leaflet (sem CDN) e os tiles do OpenStreetMap.
- * Os campos de latitude e longitude continuam sendo os valores gravados; o mapa só os preenche.
+ * A localização é uma geometria GeoJSON (campo hbv_geometria) e um tipo (campo
+ * hbv_tipo_localizacao): ponto, trajeto ou área. Mapa com Leaflet 1.9.4 copiado para
+ * assets/vendor/leaflet (sem CDN) e tiles do OpenStreetMap.
  *
  * @package hbv-core
  */
@@ -13,7 +14,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Carrega o Leaflet e o script do mapa só na edição de um lugar.
+ * Tipos de conteúdo que têm localização no mapa.
+ *
+ * @return string[]
+ */
+function hbv_tipos_com_mapa() {
+	return array( 'hbv_lugar', 'hbv_logradouro' );
+}
+
+/**
+ * Carrega o Leaflet e o editor só na edição de lugar ou logradouro.
  *
  * @param string $hook Página atual do admin.
  */
@@ -22,7 +32,7 @@ function hbv_mapa_lugar_enqueue( $hook ) {
 		return;
 	}
 	$screen = get_current_screen();
-	if ( ! $screen || 'hbv_lugar' !== $screen->post_type ) {
+	if ( ! $screen || ! in_array( $screen->post_type, hbv_tipos_com_mapa(), true ) ) {
 		return;
 	}
 
@@ -33,35 +43,128 @@ function hbv_mapa_lugar_enqueue( $hook ) {
 		'hbv-mapa-lugar',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/mapa-lugar.js',
 		array( 'hbv-leaflet' ),
-		'2',
+		'3',
 		true
 	);
 }
 add_action( 'admin_enqueue_scripts', 'hbv_mapa_lugar_enqueue' );
 
 /**
- * HTML do mapa, logo abaixo dos campos de latitude e longitude.
+ * Valida uma geometria GeoJSON (Point, LineString, Polygon e os Multi) e devolve o array, ou null.
  *
+ * @param string $texto JSON.
+ * @return array|null
+ */
+function hbv_geometria_valida( $texto ) {
+	$g = json_decode( (string) $texto, true );
+	if ( ! is_array( $g ) || empty( $g['type'] ) || ! isset( $g['coordinates'] ) ) {
+		return null;
+	}
+	// Profundidade do array de coordenadas de cada tipo (0 = posição [lng, lat]).
+	$profundidade = array(
+		'Point'           => 0,
+		'LineString'      => 1,
+		'Polygon'         => 2,
+		'MultiLineString' => 2,
+		'MultiPolygon'    => 3,
+	);
+	if ( ! isset( $profundidade[ $g['type'] ] ) ) {
+		return null;
+	}
+	return hbv_coordenadas_validas( $g['coordinates'], $profundidade[ $g['type'] ] ) ? $g : null;
+}
+
+/**
+ * Confere as coordenadas recursivamente.
+ *
+ * @param mixed $c     Coordenadas.
+ * @param int   $nivel Níveis de aninhamento restantes.
+ * @return bool
+ */
+function hbv_coordenadas_validas( $c, $nivel ) {
+	if ( ! is_array( $c ) ) {
+		return false;
+	}
+	if ( 0 === $nivel ) {
+		return count( $c ) >= 2 && is_numeric( $c[0] ) && is_numeric( $c[1] ) && abs( (float) $c[0] ) <= 180 && abs( (float) $c[1] ) <= 90;
+	}
+	if ( ! $c ) {
+		return false;
+	}
+	foreach ( $c as $parte ) {
+		if ( ! hbv_coordenadas_validas( $parte, $nivel - 1 ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * Sanitiza o campo de geometria: devolve o GeoJSON normalizado, ou vazio.
+ *
+ * @param mixed $valor Valor enviado.
  * @return string
  */
-function hbv_mapa_lugar_markup() {
-	return '<div class="hbv-mapa-lugar">'
-		. '<label>Escolher no mapa</label>'
-		. '<div id="hbv_mapa_lugar" style="height:420px;border:1px solid #ddd;border-radius:4px"></div>'
-		. '<p class="description">Clique no mapa para preencher latitude e longitude. Também é possível arrastar o marcador ou digitar os valores acima.</p>'
+function hbv_geometria_sanitizar( $valor ) {
+	$g = hbv_geometria_valida( wp_unslash( (string) $valor ) );
+	return $g ? wp_json_encode( $g ) : '';
+}
+
+/**
+ * Ponto representativo da geometria (média das posições), para os links de navegação.
+ *
+ * @param array $g Geometria.
+ * @return float[]|null [lat, lng]
+ */
+function hbv_geometria_representativa( $g ) {
+	$soma  = array( 0.0, 0.0 );
+	$total = 0;
+	$pilha = array( $g['coordinates'] );
+	while ( $pilha ) {
+		$c = array_pop( $pilha );
+		if ( is_array( $c ) && isset( $c[0], $c[1] ) && is_numeric( $c[0] ) && is_numeric( $c[1] ) ) {
+			$soma[0] += (float) $c[1];
+			$soma[1] += (float) $c[0];
+			++$total;
+		} elseif ( is_array( $c ) ) {
+			foreach ( $c as $parte ) {
+				$pilha[] = $parte;
+			}
+		}
+	}
+	return $total ? array( $soma[0] / $total, $soma[1] / $total ) : null;
+}
+
+/**
+ * Editor do mapa, para a caixa de edição do lugar ou do logradouro.
+ *
+ * @param WP_Post $post Conteúdo.
+ * @return string HTML.
+ */
+function hbv_mapa_editor_markup( $post ) {
+	$geo = (string) get_post_meta( $post->ID, 'hbv_geometria', true );
+	return '<div class="hbv-mapa-lugar full">'
+		. '<label for="hbv_mapa_busca">' . esc_html__( 'Localização no mapa', 'hbv' ) . '</label>'
+		. '<div class="hbv-mapa-busca"><input type="search" id="hbv_mapa_busca" placeholder="' . esc_attr__( 'Buscar endereço ou lugar', 'hbv' ) . '" /> '
+		. '<button type="button" class="button" id="hbv_mapa_buscar">' . esc_html__( 'Buscar', 'hbv' ) . '</button></div>'
+		. '<div id="hbv_mapa_lugar" style="height:420px;border:1px solid #ddd;border-radius:4px;margin-top:6px"></div>'
+		. '<div class="hbv-mapa-acoes" style="margin-top:6px">'
+		. '<button type="button" class="button" id="hbv_mapa_desfazer">' . esc_html__( 'Desfazer último ponto', 'hbv' ) . '</button> '
+		. '<button type="button" class="button" id="hbv_mapa_limpar">' . esc_html__( 'Limpar', 'hbv' ) . '</button> '
+		. '<span id="hbv_mapa_status" class="description"></span></div>'
+		. '<input type="hidden" id="hbv_field_geometria" name="hbv_geometria" value="' . esc_attr( $geo ) . '" />'
+		. '<p class="description">' . esc_html__( 'Ponto: clique no mapa. Trajeto: clique em cada curva do caminho. Área: clique em cada vértice do contorno; a área se fecha sozinha. O tipo escolhido no campo ao lado define o modo.', 'hbv' ) . '</p>'
 		. '</div>';
 }
 
 /**
- * Carrega o Leaflet e o mapa de leitura nas páginas públicas de lugar com coordenadas.
+ * Carrega o Leaflet e o mapa de leitura nas páginas públicas com localização válida.
  */
 function hbv_mapa_publico_enqueue() {
-	if ( ! is_singular( 'hbv_lugar' ) ) {
+	if ( ! is_singular( hbv_tipos_com_mapa() ) ) {
 		return;
 	}
-	$lat = (string) get_post_meta( get_the_ID(), 'hbv_latitude', true );
-	$lng = (string) get_post_meta( get_the_ID(), 'hbv_longitude', true );
-	if ( ! hbv_mapa_coordenadas_validas( $lat, $lng ) ) {
+	if ( ! hbv_geometria_valida( get_post_meta( get_the_ID(), 'hbv_geometria', true ) ) ) {
 		return;
 	}
 
@@ -72,46 +175,46 @@ function hbv_mapa_publico_enqueue() {
 		'hbv-mapa-publico',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/mapa-publico.js',
 		array( 'hbv-leaflet' ),
-		'2',
+		'3',
 		true
 	);
 }
 add_action( 'wp_enqueue_scripts', 'hbv_mapa_publico_enqueue' );
 
 /**
- * Confere se latitude e longitude são números dentro do intervalo.
+ * Mapa de leitura para a página pública. Vazio se não houver geometria válida.
  *
- * @param string $lat Latitude.
- * @param string $lng Longitude.
- * @return bool
- */
-function hbv_mapa_coordenadas_validas( $lat, $lng ) {
-	$lat = str_replace( ',', '.', trim( (string) $lat ) );
-	$lng = str_replace( ',', '.', trim( (string) $lng ) );
-	return is_numeric( $lat ) && is_numeric( $lng )
-		&& (float) $lat >= -90 && (float) $lat <= 90
-		&& (float) $lng >= -180 && (float) $lng <= 180;
-}
-
-/**
- * Mapa de leitura para a página pública do lugar. Vazio se não houver coordenadas válidas.
- *
- * @param int $post_id ID do lugar.
+ * @param int $post_id ID do conteúdo.
  * @return string HTML.
  */
 function hbv_mapa_publico_markup( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
-	$lat     = str_replace( ',', '.', trim( (string) get_post_meta( $post_id, 'hbv_latitude', true ) ) );
-	$lng     = str_replace( ',', '.', trim( (string) get_post_meta( $post_id, 'hbv_longitude', true ) ) );
-	if ( ! hbv_mapa_coordenadas_validas( $lat, $lng ) ) {
+	$g       = hbv_geometria_valida( get_post_meta( $post_id, 'hbv_geometria', true ) );
+	if ( ! $g ) {
 		return '';
 	}
+	$ponto = hbv_geometria_representativa( $g );
+	$tipo  = (string) get_post_meta( $post_id, 'hbv_tipo_localizacao', true );
+	$legendas = array(
+		'ponto'   => __( 'Localização aproximada no mapa.', 'hbv' ),
+		'trajeto' => __( 'Trajeto aproximado no mapa.', 'hbv' ),
+		'area'    => __( 'Área aproximada no mapa.', 'hbv' ),
+	);
+	$legenda = isset( $legendas[ $tipo ] ) ? $legendas[ $tipo ] : $legendas['ponto'];
+
+	$navegar = '';
+	if ( $ponto ) {
+		$lat     = round( $ponto[0], 6 );
+		$lng     = round( $ponto[1], 6 );
+		$navegar = '<p class="hbv-mapa-publico__navegar">'
+			. '<a class="hbv-btn hbv-btn--ghost" href="' . esc_url( 'https://www.google.com/maps/search/?api=1&query=' . $lat . ',' . $lng ) . '" target="_blank" rel="noopener">' . esc_html__( 'Abrir no Google Maps', 'hbv' ) . '</a> '
+			. '<a class="hbv-btn hbv-btn--ghost" href="' . esc_url( 'https://www.waze.com/ul?ll=' . $lat . ',' . $lng . '&navigate=yes' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Abrir no Waze', 'hbv' ) . '</a>'
+			. '</p>';
+	}
+
 	return '<div class="hbv-mapa-publico">'
-		. '<div class="hbv-mapa-publico__mapa" role="img" aria-label="' . esc_attr( sprintf( /* translators: %s: nome do lugar */ __( 'Mapa de %s', 'hbv' ), get_the_title( $post_id ) ) ) . '" data-lat="' . esc_attr( $lat ) . '" data-lng="' . esc_attr( $lng ) . '"></div>'
-		. '<p class="hbv-mapa-publico__legenda">' . esc_html__( 'Localização aproximada no mapa.', 'hbv' ) . '</p>'
-		. '<p class="hbv-mapa-publico__navegar">'
-		. '<a class="hbv-btn hbv-btn--ghost" href="' . esc_url( 'https://www.google.com/maps/search/?api=1&query=' . $lat . ',' . $lng ) . '" target="_blank" rel="noopener">' . esc_html__( 'Abrir no Google Maps', 'hbv' ) . '</a> '
-		. '<a class="hbv-btn hbv-btn--ghost" href="' . esc_url( 'https://www.waze.com/ul?ll=' . $lat . ',' . $lng . '&navigate=yes' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Abrir no Waze', 'hbv' ) . '</a>'
-		. '</p>'
+		. '<div class="hbv-mapa-publico__mapa" role="img" aria-label="' . esc_attr( sprintf( /* translators: %s: nome do lugar */ __( 'Mapa de %s', 'hbv' ), get_the_title( $post_id ) ) ) . '" data-geojson="' . esc_attr( wp_json_encode( $g ) ) . '"></div>'
+		. '<p class="hbv-mapa-publico__legenda">' . esc_html( $legenda ) . '</p>'
+		. $navegar
 		. '</div>';
 }
