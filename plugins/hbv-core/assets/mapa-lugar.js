@@ -21,7 +21,8 @@
 		attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 	}).addTo(mapa);
 
-	var camada = L.layerGroup().addTo(mapa);
+	// featureGroup (e não layerGroup): só ele tem getBounds(); sem isso o script para antes dos cliques.
+	var camada = L.featureGroup().addTo(mapa);
 	var pontos = []; // [lat, lng] em edição
 	var naoEditavel = false; // geometrias multi são só exibidas
 
