@@ -18,7 +18,7 @@ while ( have_posts() ) {
 	$groups[ hbv_initial( get_the_title() ) ][] = array(
 		'url'   => get_permalink(),
 		'title' => get_the_title(),
-		'role'  => (string) get_post_meta( get_the_ID(), 'hbv_ocupacao', true ),
+		'role'  => function_exists( 'hbv_lista_texto' ) ? hbv_lista_texto( (string) get_post_meta( get_the_ID(), 'hbv_ocupacao', true ) ) : (string) get_post_meta( get_the_ID(), 'hbv_ocupacao', true ),
 	);
 }
 ksort( $groups );

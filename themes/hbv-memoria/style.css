@@ -3,7 +3,7 @@ Theme Name: História de Boa Viagem — Memória
 Theme URI: https://www.historiadeboaviagem.com.br/
 Author: História de Boa Viagem
 Description: Tema clássico para o acervo histórico do Município de Boa Viagem (CE). Inclui design system (tokens, componentes), templates para os tipos de conteúdo do plugin HBV Core (biografias, lugares, logradouros, datas e fatos, obras, instituições), taxonomias de tema e período, padrões de bloco para citações e fontes, e templates de índice alfabético, calendário de fatos e linha do tempo.
-Version: 1.3.0
+Version: 1.3.6
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -520,6 +520,33 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 	color: var(--hbv-text-muted);
 }
 .hbv-ficha dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Imagem, ficha e mapa (lado a lado no desktop) ---------- */
+.hbv-media-and-ficha > figure { max-width: none; margin: 0 0 var(--hbv-space-5); }
+.hbv-mapa-publico { margin-bottom: var(--hbv-space-6); }
+.hbv-mapa-publico__mapa { height: 320px; border-radius: var(--hbv-radius-sm); border: var(--hbv-border-w) solid var(--hbv-border); }
+.hbv-mapa-publico__legenda { margin: var(--hbv-space-2) 0 0; font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+.hbv-mapa-publico__navegar { display: flex; flex-wrap: wrap; gap: var(--hbv-space-2); margin: var(--hbv-space-3) 0 0; }
+/* Lugares: ficha e mapa primeiro; a imagem fica centralizada abaixo dos dois. */
+.hbv-media-and-ficha--lugar { display: flex; flex-direction: column; gap: var(--hbv-space-6); }
+.hbv-media-and-ficha--lugar > figure { order: 1; align-self: center; width: min(100%, 40rem); margin: 0; }
+.hbv-media-and-ficha--lugar > figure img { display: block; margin-inline: auto; }
+.hbv-media-and-ficha--lugar > figure figcaption { text-align: center; }
+@media (min-width: 64rem) {
+	.hbv-media-and-ficha--com-imagem,
+	.hbv-media-and-ficha--lugar {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: var(--hbv-space-6);
+		align-items: start;
+	}
+	.hbv-media-and-ficha--lugar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.hbv-media-and-ficha--lugar > figure { grid-column: 1 / -1; justify-self: center; }
+	.hbv-media-and-ficha > figure { margin: 0; }
+	.hbv-media-and-ficha > .hbv-ficha { margin: 0; }
+	.hbv-mapa-publico { margin: 0; }
+	.hbv-mapa-publico__mapa { height: 360px; }
+}
 
 /* ---------- Fontes e bibliografia ---------- */
 .hbv-fontes { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: 3px double var(--hbv-border); }

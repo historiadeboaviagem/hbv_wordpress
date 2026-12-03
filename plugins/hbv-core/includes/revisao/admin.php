@@ -308,6 +308,7 @@ function hbv_revisao_pagina() {
 function hbv_revisao_pagina_lista() {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 	require_once __DIR__ . '/class-hbv-revisao-lista.php';
+	require_once __DIR__ . '/guia.php';
 
 	$lista = new HBV_Revisao_Lista();
 	$lista->prepare_items();
@@ -315,6 +316,7 @@ function hbv_revisao_pagina_lista() {
 	echo '<div class="wrap hbv-revisao-wrap">';
 	echo '<h1 class="wp-heading-inline">Revisão editorial</h1><hr class="wp-header-end" />';
 	hbv_revisao_mostrar_aviso();
+	hbv_revisao_guia();
 
 	echo '<p class="hbv-revisao-intro">Aqui ficam os casos duvidosos que a migração do acervo deixou para uma pessoa decidir: um papel que talvez esteja errado, um link quebrado, uma data que não bate, um nome sem biografia. Clique em <strong>Analisar</strong>, leia a evidência e escolha entre aplicar a sugestão, marcar como resolvido à mão (depois de corrigir no editor) ou rejeitar. O que já está publicado continua publicado.</p>';
 

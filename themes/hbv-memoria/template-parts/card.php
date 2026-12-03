@@ -21,7 +21,7 @@ if ( $theme && ! is_wp_error( $theme ) ) {
 
 $meta = '';
 if ( 'hbv_pessoa' === get_post_type() ) {
-	$meta = (string) get_post_meta( get_the_ID(), 'hbv_ocupacao', true );
+	$meta = function_exists( 'hbv_lista_texto' ) ? hbv_lista_texto( (string) get_post_meta( get_the_ID(), 'hbv_ocupacao', true ) ) : (string) get_post_meta( get_the_ID(), 'hbv_ocupacao', true );
 } elseif ( 'hbv_fato' === get_post_type() ) {
 	$dia = (int) get_post_meta( get_the_ID(), 'hbv_dia', true );
 	$mes = (int) get_post_meta( get_the_ID(), 'hbv_mes', true );

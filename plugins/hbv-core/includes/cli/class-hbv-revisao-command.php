@@ -108,6 +108,77 @@ class HBV_Revisao_Command extends WP_CLI_Command {
 	}
 
 	/**
+	 * Gera os casos a partir do próprio banco: obra sem capa, livro sem resenha, obras com o
+	 * mesmo título, links internos quebrados e conteúdo novo em rascunho.
+	 *
+	 * Não usa arquivo externo. Gerar de novo não duplica casos já existentes nem mexe nas
+	 * decisões já tomadas. Com --simular, mostra o que seria gerado e nada é gravado.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--simular]
+	 * : Só conta e mostra exemplos; não grava nada.
+	 *
+	 * [--lote=<nome>]
+	 * : Nome do lote (a-z, 0-9 e hífen, até 60 caracteres). Padrão: revisao-AAAAMMDD-HHMMSS (UTC).
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     # Conferir sem gravar
+	 *     wp hbv revisao gerar --simular
+	 *
+	 *     # Gerar
+	 *     wp hbv revisao gerar --lote=revisao-gerada-1
+	 *
+	 * @when after_wp_load
+	 *
+	 * @param array $args       Argumentos posicionais.
+	 * @param array $assoc_args Argumentos nomeados.
+	 */
+	public function gerar( $args, $assoc_args ) {
+		$this->preparar();
+
+		$simular = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'simular', false );
+		$lote    = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'lote', '' );
+		if ( '' !== $lote && ! HBV_Revisao::lote_valido( $lote ) ) {
+			WP_CLI::error( '--lote deve ter só a-z, 0-9 e hífen, até ' . HBV_Revisao::TAMANHO_LOTE . ' caracteres.' );
+		}
+
+		$r = HBV_Revisao_Gerador::gerar( $simular, $lote );
+
+		$linhas = array();
+		foreach ( $r['por_tipo'] as $tipo => $n ) {
+			$linhas[] = array(
+				'tipo'       => HBV_Revisao::rotulo_tipo( $tipo ) . ' (' . $tipo . ')',
+				'casos'      => $n['casos'],
+				'já existem' => $n['ja_existem'],
+				'inválidos'  => $n['invalidos'],
+			);
+		}
+		if ( $linhas ) {
+			\WP_CLI\Utils\format_items( 'table', $linhas, array( 'tipo', 'casos', 'já existem', 'inválidos' ) );
+		} else {
+			WP_CLI::log( 'Nenhum caso encontrado.' );
+		}
+
+		if ( $simular ) {
+			foreach ( $r['exemplos'] as $tipo => $resumos ) {
+				WP_CLI::log( $tipo . ':' );
+				foreach ( $resumos as $resumo ) {
+					WP_CLI::log( '  - ' . $resumo );
+				}
+			}
+		}
+
+		WP_CLI::log( 'Lote: ' . $r['lote'] . '. ' . ( $simular ? 'Simulação: nada foi gravado. Seriam gravados: ' : 'Gravados: ' ) . $r['gravados'] . '.' );
+		foreach ( array_slice( $r['invalidos'], 0, 20 ) as $motivo ) {
+			WP_CLI::warning( $motivo );
+		}
+
+		WP_CLI::success( $simular ? 'Simulação concluída.' : 'Geração concluída.' );
+	}
+
+	/**
 	 * Mostra a tabela de casos por tipo e situação.
 	 *
 	 * ## EXAMPLES

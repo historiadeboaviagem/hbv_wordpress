@@ -47,7 +47,18 @@ function hbv_core_load() {
 
 	require_once HBV_CORE_DIR . 'includes/post-types.php';
 	require_once HBV_CORE_DIR . 'includes/taxonomies.php';
+	require_once HBV_CORE_DIR . 'includes/autoria.php';
+	require_once HBV_CORE_DIR . 'includes/normas.php';
+	require_once HBV_CORE_DIR . 'includes/normas-importacao.php';
+	require_once HBV_CORE_DIR . 'includes/normas-citacao.php';
+	require_once HBV_CORE_DIR . 'includes/citacao-publica.php';
+	require_once HBV_CORE_DIR . 'includes/citacao-formatos.php';
+	require_once HBV_CORE_DIR . 'includes/obras-citacao.php';
+	require_once HBV_CORE_DIR . 'includes/lugares-citacao.php';
 	require_once HBV_CORE_DIR . 'includes/meta.php';
+	require_once HBV_CORE_DIR . 'includes/campos-token.php';
+	require_once HBV_CORE_DIR . 'includes/mapa-lugar.php';
+	require_once HBV_CORE_DIR . 'includes/filtros-listagem.php';
 	require_once HBV_CORE_DIR . 'includes/redirecionamentos.php';
 
 	// Revisão editorial: a camada de dados sempre; a tela só no painel.
@@ -71,7 +82,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 	// Revisão editorial (ver docs/hbv-core/REVISAO.md). A camada de dados também vale no CLI.
 	require_once HBV_CORE_DIR . 'includes/revisao/class-hbv-revisao.php';
-	require_once HBV_CORE_DIR . 'includes/cli/class-hbv-revisao-command.php';
+	require_once HBV_CORE_DIR . 'includes/revisao/class-hbv-revisao-gerador.php';
+		require_once HBV_CORE_DIR . 'includes/cli/class-hbv-revisao-command.php';
 	WP_CLI::add_command( 'hbv revisao', 'HBV_Revisao_Command' );
 }
 

@@ -46,6 +46,8 @@ function hbv_format_field( $value, $field ) {
 			return '';
 		case 'textarea':
 			return nl2br( esc_html( $value ) );
+		case 'lista':
+			return esc_html( function_exists( 'hbv_lista_texto' ) ? hbv_lista_texto( $value ) : $value );
 		default:
 			return esc_html( $value );
 	}
@@ -80,10 +82,21 @@ function hbv_ficha( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	$rows    = array();
 
+	if ( 'hbv_obra' === get_post_type( $post_id ) && function_exists( 'hbv_obra_autores_nomes' ) ) {
+		$autores = hbv_obra_autores_nomes( $post_id );
+		if ( $autores ) {
+			$rows[] = array( __( 'Autoria', 'hbv' ), esc_html( implode( ', ', $autores ) ) );
+		}
+	}
+
 	$fields = hbv_fields_for( get_post_type( $post_id ) );
 
 	foreach ( $fields as $key => $field ) {
-		if ( 'fontes' === $key ) {
+		if ( 'fontes' === $key || 'geojson' === $field['type'] ) {
+			continue; // Geometria aparece no mapa, não na ficha.
+		}
+		// Texto original da lei só aparece quando a lei ainda não é uma norma publicada.
+		if ( 'lei_texto' === $key && ( $lei_id = (int) get_post_meta( $post_id, 'hbv_lei', true ) ) && 'publish' === get_post_status( $lei_id ) ) {
 			continue;
 		}
 		// Dia, mês e ano separados (ex.: nascimento_dia) servem às consultas
@@ -120,6 +133,9 @@ function hbv_ficha( $post_id = 0 ) {
  */
 function hbv_fontes( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
+	if ( 'hbv_fato' === get_post_type( $post_id ) ) {
+		return; // Fatos citam as fontes no texto; as referências saem da citação.
+	}
 	$raw     = (string) get_post_meta( $post_id, 'hbv_fontes', true );
 	$lines   = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $raw ) ) );
 
@@ -171,7 +187,7 @@ function hbv_badges() {
 }
 
 /**
- * Links de compartilhamento sem scripts de terceiros.
+ * Links de compartilhamento, evitando scripts de terceiros.
  */
 function hbv_share_links() {
 	$url   = get_permalink();

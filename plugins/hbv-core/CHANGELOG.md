@@ -3,6 +3,15 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões em
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- `wp hbv revisao gerar [--simular] [--lote=<nome>]`: gera os casos da revisão editorial a partir do
+  próprio banco, sem TSV externo (classe `HBV_Revisao_Gerador`). Tipos: `obra_capa`, `obra_resenha`
+  (só literatura), `duplicado`, `link_quebrado` e `novo` (só conteúdo criado pela migração em
+  rascunho; os rascunhos de origem "dividida" não entram). Gerar de novo não duplica casos
+  existentes nem mexe em decisões já tomadas.
+
 ## [0.8.0] - 2026-11-12
 
 ### Adicionado
