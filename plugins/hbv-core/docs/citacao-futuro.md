@@ -18,3 +18,10 @@ Registro do que ficou fora da primeira versão do modal "Citar" e do botão "Cit
 
 ## Referência externa
 - MORE (UFSC): gera apenas ABNT NBR 6023 para livros, artigos e legislação; sem APA e sem exportação.
+
+## Ajuste de formato por tipo de referência (versão futura)
+- Tela administrativa com um modelo ABNT e um APA para cada tipo de referência.
+- Marcadores: {autor}, {titulo}, {editora}, {ano}, {periodico}, {volume}, {paginas}, {instituicao}, {local}, {link}, {acesso}.
+- Cada trecho do modelo some quando todos os seus marcadores estiverem vazios, para não sobrar pontuação.
+- Limitação: casos fora do padrão do tipo (ex.: reportagem sem jornal, livro com dois autores) não ficam perfeitos pelo modelo. Decidir depois: texto incompleto sinalizado para revisão ou regra específica por tipo.
+- Decisão do usuário: fica para versão futura; os campos de ajuste manual por obra foram removidos (commit 6a2107d).
