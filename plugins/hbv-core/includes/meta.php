@@ -214,6 +214,34 @@ function hbv_fields_for( $post_type ) {
 			),
 		),
 		'hbv_obra'        => array(
+			'tipo_obra' => array(
+				'label'   => 'Tipo de obra',
+				'type'    => 'select',
+				'options' => array(
+					'livro'               => 'Livro',
+					'artigo_periodico'    => 'Artigo de periódico',
+					'reportagem_online'   => 'Reportagem ou notícia online',
+					'pagina_internet'     => 'Página na internet',
+					'dissertacao_tese'    => 'Dissertação ou tese',
+					'documento_nao_publicado' => 'Documento não publicado',
+					'documento_arquivo'   => 'Documento de arquivo (paróquia, cartório etc.)',
+					'filme_video'         => 'Filme ou vídeo',
+					'entrevista'          => 'Entrevista',
+				),
+				'help'    => 'Define quais campos a referência usa. Em branco equivale a livro.',
+			),
+			'periodico' => array(
+				'label' => 'Periódico (revista ou jornal)',
+				'type'  => 'text',
+			),
+			'volume'    => array(
+				'label' => 'Volume',
+				'type'  => 'text',
+			),
+			'instituicao' => array(
+				'label' => 'Instituição (dissertação, tese ou arquivo)',
+				'type'  => 'text',
+			),
 			'autor'   => array(
 				'label' => 'Autor ou autora',
 				'type'  => 'text',
