@@ -77,32 +77,6 @@ function hbv_post_abnt( $id ) {
 }
 
 /**
- * Botão "Citar" com a referência pronta e botão de copiar.
- *
- * @param int  $id     ID do post.
- * @param bool $norma  Se a página é de norma.
- * @return string HTML.
- */
-function hbv_citar_html( $id, $norma ) {
-	$tipo  = get_post_type( $id );
-	if ( $norma ) {
-		$texto = hbv_norma_abnt( $id );
-	} elseif ( 'hbv_obra' === $tipo ) {
-		$texto = hbv_obra_abnt( $id );
-	} else {
-		$texto = hbv_post_abnt( $id );
-	}
-	return '<div class="hbv-citar">'
-		. '<button type="button" class="hbv-btn hbv-btn--ghost" onclick="this.nextElementSibling.showModal()">Citar</button>'
-		. '<dialog class="hbv-citar-dialog" aria-label="Como citar">'
-		. '<h3>Como citar</h3>'
-		. '<p class="hbv-citar-texto">' . esc_html( $texto ) . '</p>'
-		. '<p><button type="button" onclick="navigator.clipboard.writeText(this.closest(\'dialog\').querySelector(\'.hbv-citar-texto\').textContent);this.textContent=\'Copiado\'">Copiar</button> '
-		. '<button type="button" onclick="this.closest(\'dialog\').close()">Fechar</button></p>'
-		. '</dialog></div>';
-}
-
-/**
  * Lista ABNT das normas citadas no post, em ordem (jurisdição, ano, número).
  *
  * @param int $id ID do post.

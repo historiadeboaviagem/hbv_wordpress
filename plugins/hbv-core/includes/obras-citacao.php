@@ -198,3 +198,110 @@ function hbv_obra_conteudo( $conteudo ) {
 	return $topo . $conteudo . $lista;
 }
 add_filter( 'the_content', 'hbv_obra_conteudo', 26 );
+
+/**
+ * API para o modal "Citar obra" no editor: busca obras por autor ou título.
+ */
+function hbv_obra_registrar_api() {
+	register_rest_route(
+		'hbv/v1',
+		'/obras',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'hbv_obra_api_buscar',
+			'permission_callback' => function () {
+				return current_user_can( 'edit_posts' );
+			},
+			'args'                => array(
+				'q' => array(
+					'type'              => 'string',
+					'sanitize_callback' => 'sanitize_text_field',
+				),
+			),
+		)
+	);
+}
+add_action( 'rest_api_init', 'hbv_obra_registrar_api' );
+
+/**
+ * Busca obras por título ou autor.
+ *
+ * @param WP_REST_Request $req Requisição.
+ * @return array
+ */
+function hbv_obra_api_buscar( $req ) {
+	$q = trim( (string) $req->get_param( 'q' ) );
+	if ( '' === $q ) {
+		return array();
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => 'hbv_obra',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => 20,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			's'              => $q,
+		)
+	);
+	$por_autor = get_posts(
+		array(
+			'post_type'      => 'hbv_obra',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => 20,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'meta_key'       => 'hbv_autor',
+			'meta_value'     => $q,
+			'meta_compare'   => 'LIKE',
+		)
+	);
+	$ids = array_values( array_unique( array_merge( $ids, $por_autor ) ) );
+
+	$itens = array();
+	foreach ( $ids as $id ) {
+		$itens[] = array(
+			'id'       => (int) $id,
+			'titulo'   => get_the_title( $id ),
+			'autor'    => (string) get_post_meta( $id, 'hbv_autor', true ),
+			'ano'      => (string) get_post_meta( $id, 'hbv_ano', true ),
+			'status'   => get_post_status( $id ),
+			'citacao'  => hbv_obra_citacao( $id, '' ),
+		);
+	}
+	return $itens;
+}
+
+/**
+ * Carrega o botão "Citar obra" no editor de blocos.
+ */
+function hbv_obra_carregar_editor() {
+	$url = plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/citar-obra.js';
+	wp_enqueue_script(
+		'hbv-citar-obra',
+		$url,
+		array( 'wp-rich-text', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ),
+		'1',
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'hbv_obra_carregar_editor' );
+
+/**
+ * Acrescenta a capa, quando houver, no começo da página da obra.
+ *
+ * @param string $conteudo Conteúdo.
+ * @return string
+ */
+function hbv_obra_capa_conteudo( $conteudo ) {
+	if ( ! is_singular( 'hbv_obra' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $conteudo;
+	}
+	$capa = (int) get_post_meta( get_the_ID(), 'hbv_capa', true );
+	if ( ! $capa ) {
+		return $conteudo;
+	}
+	$img = wp_get_attachment_image( $capa, 'medium', false, array( 'class' => 'hbv-obra-capa', 'alt' => get_the_title() ) );
+	return $img ? '<figure class="hbv-obra-capa-figura">' . $img . '</figure>' . $conteudo : $conteudo;
+}
+add_filter( 'the_content', 'hbv_obra_capa_conteudo', 15 );
