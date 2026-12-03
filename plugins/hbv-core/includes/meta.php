@@ -168,15 +168,22 @@ function hbv_fields_for( $post_type ) {
 				'help'  => 'Use quando a pessoa ainda não tem biografia.',
 			),
 			'bairro_id'         => array(
-				'help' => 'Bairro ou localidade onde fica a via.',
-				'label'     => 'Bairro',
+				'help' => 'Lugar onde fica a via. Normalmente é um lugar do tipo Bairro.',
+				'label'     => 'Lugar',
 				'type'      => 'post',
 				'post_type' => 'hbv_lugar',
 			),
 			'lei'               => array(
-				'help' => 'Lei que deu o nome à via, em texto livre. Ex.: Lei nº 1.234, de 5 de maio de 2000.',
-				'label' => 'Lei de denominação',
-				'type'  => 'text',
+				'help'      => 'Escolha a lei que deu o nome à via. Se ela não estiver na lista, cadastre-a em Normas Jurídicas.',
+				'label'     => 'Lei de denominação',
+				'type'      => 'post',
+				'post_type' => 'hbv_norma',
+			),
+			'lei_texto'         => array(
+				'help'     => 'Texto que estava no campo antes de a lei ser escolhida como norma. Só para consulta.',
+				'label'    => 'Lei de denominação (texto original)',
+				'type'     => 'text',
+				'editavel' => false,
 			),
 			'nome_anterior'     => array(
 				'help' => 'Nome que a via tinha antes da mudança, se houve.',

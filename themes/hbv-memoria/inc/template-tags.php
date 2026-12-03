@@ -95,6 +95,10 @@ function hbv_ficha( $post_id = 0 ) {
 		if ( 'fontes' === $key || 'geojson' === $field['type'] ) {
 			continue; // Geometria aparece no mapa, não na ficha.
 		}
+		// Texto original da lei só aparece quando a lei ainda não é uma norma publicada.
+		if ( 'lei_texto' === $key && ( $lei_id = (int) get_post_meta( $post_id, 'hbv_lei', true ) ) && 'publish' === get_post_status( $lei_id ) ) {
+			continue;
+		}
 		// Dia, mês e ano separados (ex.: nascimento_dia) servem às consultas
 		// ("Nasceram em…", "Hoje na história"); a ficha mostra o campo de texto.
 		if ( preg_match( '/^(.+)_(dia|mes|ano)$/', $key, $m ) && isset( $fields[ $m[1] ] ) ) {
