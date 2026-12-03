@@ -53,10 +53,6 @@ function hbv_obra_autor_abnt( $id ) {
  * @return string
  */
 function hbv_obra_abnt( $id ) {
-	$manual = hbv_obra_campo( $id, 'abnt_manual' );
-	if ( '' !== $manual ) {
-		return $manual;
-	}
 	$tipo        = hbv_obra_campo( $id, 'tipo_referencia' );
 	$autor       = hbv_obra_autor_abnt( $id );
 	$titulo      = hbv_obra_ponto( get_the_title( $id ) );

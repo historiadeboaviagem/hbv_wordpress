@@ -267,16 +267,6 @@ function hbv_fields_for( $post_type ) {
 				'type'  => 'data_br',
 				'help'  => 'Para obras online. Em branco, a citação usa a data de hoje.',
 			),
-			'abnt_manual' => array(
-				'label' => 'Referência ABNT (ajuste manual)',
-				'type'  => 'textarea',
-				'help'  => 'Em branco, a referência é montada pelos campos da ficha. Preencha só para corrigir o formato.',
-			),
-			'apa_manual' => array(
-				'label' => 'Referência APA (ajuste manual)',
-				'type'  => 'textarea',
-				'help'  => 'Em branco, a referência é montada pelos campos da ficha. Preencha só para corrigir o formato.',
-			),
 			'edicao'  => array(
 				'label' => 'Edição',
 				'type'  => 'text',

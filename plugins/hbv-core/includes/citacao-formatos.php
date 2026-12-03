@@ -43,10 +43,6 @@ function hbv_apa_autor( $autor ) {
  * @return string
  */
 function hbv_obra_apa( $id ) {
-	$manual = hbv_obra_campo( $id, 'apa_manual' );
-	if ( '' !== $manual ) {
-		return $manual;
-	}
 	$tipo        = hbv_obra_campo( $id, 'tipo_referencia' );
 	$ano         = hbv_obra_campo( $id, 'ano' );
 	$titulo      = rtrim( get_the_title( $id ), '.' );
