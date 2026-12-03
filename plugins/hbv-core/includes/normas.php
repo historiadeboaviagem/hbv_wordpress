@@ -71,6 +71,7 @@ add_action( 'init', 'hbv_register_norma_post_type' );
 function hbv_norma_campos() {
 	$campos = array(
 		'esfera'              => array(
+			'help'  => 'Esfera de governo que aprovou a norma: municipal, estadual ou federal.',
 			'label'   => 'Esfera',
 			'type'    => 'select',
 			'options' => array(
@@ -80,6 +81,7 @@ function hbv_norma_campos() {
 			),
 		),
 		'tipo'                => array(
+			'help'  => 'Tipo da norma. Ex.: Lei, Decreto.',
 			'label'   => 'Tipo',
 			'type'    => 'select',
 			'options' => array(
@@ -106,6 +108,7 @@ function hbv_norma_campos() {
 			'help'  => 'Ex.: 1771. Com tipo, esfera e ano, identifica a norma.',
 		),
 		'ano'                 => array(
+			'help'  => 'Ano da norma, com quatro dígitos. Ex.: 1984.',
 			'label' => 'Ano',
 			'type'  => 'number',
 			'min'   => 1800,
@@ -117,6 +120,7 @@ function hbv_norma_campos() {
 			'help'  => 'Dia, mês e ano da publicação. A barra entra sozinha ao digitar.',
 		),
 		'ementa'              => array(
+			'help'  => 'Resumo oficial do conteúdo da norma, como consta na publicação.',
 			'label' => 'Ementa',
 			'type'  => 'textarea',
 		),
@@ -135,14 +139,17 @@ function hbv_norma_campos() {
 			'help'    => 'Manual não é atualizada pela importação.',
 		),
 		'fonte_id'            => array(
+			'help'  => 'Número que identifica a norma no site oficial de origem, quando houver. Preenchido na importação.',
 			'label' => 'Código na fonte oficial',
 			'type'  => 'text',
 		),
 		'url_oficial'         => array(
+			'help'  => 'Página da norma no site oficial (Câmara, Assembleia ou Diário Oficial).',
 			'label' => 'Página oficial',
 			'type'  => 'url',
 		),
 		'url_pdf'             => array(
+			'help'  => 'Arquivo PDF oficial da norma, quando disponível.',
 			'label' => 'PDF oficial',
 			'type'  => 'url',
 		),

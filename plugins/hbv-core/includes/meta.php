@@ -43,6 +43,7 @@ function hbv_fields_for( $post_type ) {
 	$defs = array(
 		'hbv_pessoa'      => array(
 			'apelido'         => array(
+				'help' => 'Como a pessoa é conhecida popularmente, quando for diferente do nome completo.',
 				'label' => 'Apelido ou nome popular',
 				'type'  => 'text',
 			),
@@ -72,10 +73,12 @@ function hbv_fields_for( $post_type ) {
 				'help'  => 'Servem para "Nasceram neste mês" e "Hoje na história". O campo de texto continua sendo o que aparece na ficha.',
 			),
 			'local_nascimento' => array(
+				'help' => 'Cidade ou localidade onde a pessoa nasceu.',
 				'label' => 'Local de nascimento',
 				'type'  => 'text',
 			),
 			'falecimento'     => array(
+				'help' => 'Data ou período do falecimento, em texto livre. Ex.: 03/05/1950, c. 1960.',
 				'label' => 'Falecimento',
 				'type'  => 'text',
 			),
@@ -118,6 +121,7 @@ function hbv_fields_for( $post_type ) {
 				'help'  => 'Escolha uma norma cadastrada. Para cadastrar uma lei que não está na lista, crie-a em Normas Jurídicas ou use Buscar e importar.',
 			),
 			'lei_texto' => array(
+				'help'      => 'Texto da lei como estava antes de ser cadastrada como norma. Só para consulta.',
 				'label'     => 'Lei ou decreto (texto original)',
 				'type'      => 'text',
 				'editavel'  => false,
@@ -140,6 +144,7 @@ function hbv_fields_for( $post_type ) {
 		),
 		'hbv_logradouro'  => array(
 			'tipo'              => array(
+				'help' => 'Tipo de via, que compõe o nome. Ex.: Rua, Avenida, Travessa.',
 				'label'   => 'Tipo',
 				'type'    => 'select',
 				'options' => array(
@@ -151,6 +156,7 @@ function hbv_fields_for( $post_type ) {
 				),
 			),
 			'homenageado_id'    => array(
+				'help' => 'Biografia da pessoa que dá nome à via, se houver.',
 				'label'     => 'Homenageado (biografia)',
 				'type'      => 'post',
 				'post_type' => 'hbv_pessoa',
@@ -162,15 +168,18 @@ function hbv_fields_for( $post_type ) {
 				'help'  => 'Use quando a pessoa ainda não tem biografia.',
 			),
 			'bairro_id'         => array(
+				'help' => 'Bairro ou localidade onde fica a via.',
 				'label'     => 'Bairro',
 				'type'      => 'post',
 				'post_type' => 'hbv_lugar',
 			),
 			'lei'               => array(
+				'help' => 'Lei que deu o nome à via, em texto livre. Ex.: Lei nº 1.234, de 5 de maio de 2000.',
 				'label' => 'Lei de denominação',
 				'type'  => 'text',
 			),
 			'nome_anterior'     => array(
+				'help' => 'Nome que a via tinha antes da mudança, se houve.',
 				'label' => 'Nome anterior',
 				'type'  => 'text',
 			),
@@ -192,17 +201,20 @@ function hbv_fields_for( $post_type ) {
 		),
 		'hbv_fato'        => array(
 			'dia'   => array(
+				'help' => 'Dia do fato, de 1 a 31. Deixe em branco se não se sabe.',
 				'label' => 'Dia (1 a 31)',
 				'type'  => 'number',
 				'min'   => 1,
 				'max'   => 31,
 			),
 			'mes'   => array(
+				'help' => 'Mês do fato, de 1 a 12. Deixe em branco se não se sabe.',
 				'label'   => 'Mês',
 				'type'    => 'select',
 				'options' => hbv_month_names(),
 			),
 			'ano'   => array(
+				'help' => 'Ano do fato, entre 1500 e 2200.',
 				'label' => 'Ano',
 				'type'  => 'number',
 				'min'   => 1500,
@@ -227,30 +239,37 @@ function hbv_fields_for( $post_type ) {
 				'help'    => 'Define quais campos a referência usa. Em branco equivale a livro.',
 			),
 			'periodico' => array(
+				'help' => 'Nome da revista ou do jornal onde o artigo ou a reportagem foi publicado.',
 				'label' => 'Periódico (revista ou jornal)',
 				'type'  => 'text',
 			),
 			'volume'    => array(
+				'help' => 'Número do volume da publicação, se houver. Ex.: 12.',
 				'label' => 'Volume',
 				'type'  => 'text',
 			),
 			'instituicao' => array(
+				'help' => 'Instituição onde a dissertação, a tese ou o documento de arquivo foi produzido ou está guardado.',
 				'label' => 'Instituição (dissertação, tese ou arquivo)',
 				'type'  => 'text',
 			),
 			'ano'     => array(
+				'help' => 'Ano de publicação da obra. Ex.: 2007.',
 				'label' => 'Ano',
 				'type'  => 'text',
 			),
 			'editora' => array(
+				'help' => 'Editora ou veículo de publicação, como site, jornal ou emissora.',
 				'label' => 'Editora ou veículo',
 				'type'  => 'text',
 			),
 			'local'   => array(
+				'help' => 'Cidade de publicação. Aparece na referência e na citação.',
 				'label' => 'Cidade',
 				'type'  => 'text',
 			),
 			'link'    => array(
+				'help' => 'Endereço na internet onde a obra pode ser lida ou assistida.',
 				'label' => 'Link para a obra',
 				'type'  => 'url',
 			),
@@ -260,22 +279,27 @@ function hbv_fields_for( $post_type ) {
 				'help'  => 'Para obras online. Em branco, a citação usa a data de hoje.',
 			),
 			'edicao'  => array(
+				'help' => 'Número ou descrição da edição, quando não for a primeira. Ex.: 2ª ed.',
 				'label' => 'Edição',
 				'type'  => 'text',
 			),
 			'isbn'    => array(
+				'help' => 'Número ISBN do livro, se houver.',
 				'label' => 'ISBN',
 				'type'  => 'text',
 			),
 			'paginas' => array(
+				'help' => 'Páginas usadas, quando a obra é parte de outra, como um capítulo ou artigo. Ex.: 45-67.',
 				'label' => 'Páginas',
 				'type'  => 'text',
 			),
 			'tiragem' => array(
+				'help' => 'Número de exemplares da tiragem, se a obra informar.',
 				'label' => 'Tiragem',
 				'type'  => 'text',
 			),
 			'estudio' => array(
+				'help' => 'Estúdio ou gravadora, para filmes, vídeos e músicas.',
 				'label' => 'Estúdio',
 				'type'  => 'text',
 			),
@@ -287,6 +311,7 @@ function hbv_fields_for( $post_type ) {
 		),
 		'hbv_instituicao' => array(
 			'rede'      => array(
+				'help' => 'Se a instituição é pública, privada ou mista.',
 				'label'   => 'Rede',
 				'type'    => 'select',
 				'options' => array(
@@ -296,27 +321,33 @@ function hbv_fields_for( $post_type ) {
 				),
 			),
 			'endereco'  => array(
+				'help' => 'Rua, número e referência para encontrar a instituição.',
 				'label' => 'Endereço',
 				'type'  => 'text',
 			),
 			'lugar_id'  => array(
+				'help' => 'Bairro ou localidade onde a instituição fica. Escolha um lugar cadastrado.',
 				'label'     => 'Bairro ou localidade',
 				'type'      => 'post',
 				'post_type' => 'hbv_lugar',
 			),
 			'telefone'  => array(
+				'help' => 'Telefone para contato, com DDD. Ex.: (88) 3000-0000.',
 				'label' => 'Telefone',
 				'type'  => 'text',
 			),
 			'horario'   => array(
+				'help' => 'Horário de funcionamento, em texto livre. Ex.: seg. a sex., 8h às 17h.',
 				'label' => 'Horário de funcionamento',
 				'type'  => 'text',
 			),
 			'site'      => array(
+				'help' => 'Endereço do site ou da rede social oficial da instituição.',
 				'label' => 'Site ou rede social',
 				'type'  => 'url',
 			),
 			'fundacao'  => array(
+				'help' => 'Data ou ano de fundação ou inauguração, em texto livre.',
 				'label' => 'Fundação ou inauguração',
 				'type'  => 'text',
 			),
