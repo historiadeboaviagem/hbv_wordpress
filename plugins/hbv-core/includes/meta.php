@@ -119,9 +119,16 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'Criação ou fundação',
 				'type'  => 'text',
 			),
-			'lei'         => array(
+			'lei' => array(
 				'label' => 'Lei ou decreto',
-				'type'  => 'text',
+				'type'  => 'post',
+				'post_type' => 'hbv_norma',
+				'help'  => 'Escolha uma norma cadastrada. Para cadastrar uma lei que não está na lista, crie-a em Normas Jurídicas ou use Buscar e importar.',
+			),
+			'lei_texto' => array(
+				'label'     => 'Lei ou decreto (texto original)',
+				'type'      => 'text',
+				'editavel'  => false,
 			),
 			'tipo_localizacao' => array(
 				'label'   => 'Tipo de localização',
