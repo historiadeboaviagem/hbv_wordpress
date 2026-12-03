@@ -111,14 +111,6 @@ function hbv_fields_for( $post_type ) {
 			),
 		),
 		'hbv_lugar'       => array(
-			'localizacao' => array(
-				'label' => 'Localização',
-				'type'  => 'text',
-			),
-			'fundacao'    => array(
-				'label' => 'Criação ou fundação',
-				'type'  => 'text',
-			),
 			'lei' => array(
 				'label' => 'Lei ou decreto',
 				'type'  => 'post',
