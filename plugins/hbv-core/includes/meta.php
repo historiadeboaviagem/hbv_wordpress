@@ -34,21 +34,6 @@ function hbv_month_names() {
 }
 
 /**
- * Campo comum de fontes (todos os tipos).
- *
- * @return array
- */
-function hbv_common_fields() {
-	return array(
-		'fontes' => array(
-			'label' => 'Fontes e bibliografia',
-			'type'  => 'textarea',
-			'help'  => 'Uma fonte por linha, no formato: SOBRENOME, Nome. Título. Cidade: Editora, ano. Aparece no fim do conteúdo.',
-		),
-	);
-}
-
-/**
  * Campos por tipo de conteúdo.
  *
  * @param string $post_type Tipo de conteúdo.
@@ -330,9 +315,8 @@ function hbv_fields_for( $post_type ) {
 		return array();
 	}
 
-	// Datas e fatos citam as fontes no texto (ver Citar obra); não têm campo de fontes.
-	$comuns = 'hbv_fato' === $post_type ? array() : hbv_common_fields();
-	return array_merge( $defs[ $post_type ], $comuns );
+	// Nenhuma ficha tem campo de fontes: as fontes são citações no texto (Citar obra).
+	return $defs[ $post_type ];
 }
 
 /**

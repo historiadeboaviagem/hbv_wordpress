@@ -93,6 +93,43 @@ function hbv_autor_nome_citacao( $term_id ) {
 	return ( $termo && ! is_wp_error( $termo ) ) ? $termo->name : '';
 }
 
+/* ---------- Tabela de termos de Autoria ---------- */
+
+/**
+ * Colunas da lista de autores: nome em citações no lugar da descrição; sem slug.
+ *
+ * @param array $colunas Colunas.
+ * @return array
+ */
+function hbv_autoria_colunas( $colunas ) {
+	unset( $colunas['description'], $colunas['slug'] );
+	$nova = array();
+	foreach ( $colunas as $chave => $rotulo ) {
+		$nova[ $chave ] = $rotulo;
+		if ( 'name' === $chave ) {
+			$nova['hbv_nome_citacao'] = __( 'Nome em citações bibliográficas', 'hbv' );
+		}
+	}
+	return $nova;
+}
+add_filter( 'manage_edit-hbv_autoria_columns', 'hbv_autoria_colunas' );
+
+/**
+ * Valor da coluna "Nome em citações bibliográficas".
+ *
+ * @param string $conteudo Conteúdo padrão.
+ * @param string $coluna   Coluna.
+ * @param int    $term_id  Termo.
+ * @return string
+ */
+function hbv_autoria_coluna_valor( $conteudo, $coluna, $term_id ) {
+	if ( 'hbv_nome_citacao' === $coluna ) {
+		return esc_html( (string) get_term_meta( $term_id, 'hbv_nome_citacao', true ) );
+	}
+	return $conteudo;
+}
+add_filter( 'manage_hbv_autoria_custom_column', 'hbv_autoria_coluna_valor', 10, 3 );
+
 /* ---------- Ordem dos autores na obra ---------- */
 
 /**
