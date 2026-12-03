@@ -221,3 +221,136 @@ function hbv_norma_conteudo( $conteudo ) {
 	return $topo . $conteudo . $lista;
 }
 add_filter( 'the_content', 'hbv_norma_conteudo', 20 );
+
+/**
+ * API para o modal de citação: busca normas e devolve os três formatos prontos.
+ */
+function hbv_norma_registrar_api() {
+	register_rest_route(
+		'hbv/v1',
+		'/normas',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'hbv_norma_api_buscar',
+			'permission_callback' => function () {
+				return current_user_can( 'edit_posts' );
+			},
+			'args'                => array(
+				'q' => array(
+					'type'              => 'string',
+					'sanitize_callback' => 'sanitize_text_field',
+				),
+			),
+		)
+	);
+}
+add_action( 'rest_api_init', 'hbv_norma_registrar_api' );
+
+/**
+ * Busca normas por texto (ementa, título) ou por número.
+ *
+ * @param WP_REST_Request $req Requisição.
+ * @return array
+ */
+function hbv_norma_api_buscar( $req ) {
+	$q   = trim( (string) $req->get_param( 'q' ) );
+	$ids = array();
+	if ( '' !== $q ) {
+		$base = array(
+			'post_type'      => hbv_norma_slug(),
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => 20,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		);
+		$ids = get_posts( $base + array( 's' => $q ) );
+		if ( ctype_digit( $q ) ) {
+			$porNumero = get_posts(
+				$base + array(
+					'meta_key'   => 'hbv_numero',
+					'meta_value' => $q,
+				)
+			);
+			$ids = array_values( array_unique( array_merge( $porNumero, $ids ) ) );
+		}
+	}
+
+	$itens = array();
+	foreach ( $ids as $id ) {
+		$itens[] = array(
+			'id'      => (int) $id,
+			'titulo'  => get_the_title( $id ),
+			'ementa'  => (string) get_post_meta( $id, 'hbv_ementa', true ),
+			'status'  => get_post_status( $id ),
+			'formatos' => array(
+				'curto'    => hbv_norma_formatar( $id, 'curto' ),
+				'extenso'  => hbv_norma_formatar( $id, 'extenso' ),
+				'completo' => hbv_norma_formatar( $id, 'completo' ),
+			),
+		);
+	}
+	return $itens;
+}
+
+/**
+ * Coluna com o ID na lista de normas.
+ *
+ * @param array $colunas Colunas.
+ * @return array
+ */
+function hbv_norma_colunas( $colunas ) {
+	$colunas['hbv_id'] = 'ID';
+	return $colunas;
+}
+add_filter( 'manage_hbv_norma_posts_columns', 'hbv_norma_colunas' );
+
+/**
+ * Conteúdo da coluna ID.
+ *
+ * @param string $coluna Coluna.
+ * @param int    $id     ID.
+ */
+function hbv_norma_coluna_conteudo( $coluna, $id ) {
+	if ( 'hbv_id' === $coluna ) {
+		echo (int) $id;
+	}
+}
+add_action( 'manage_hbv_norma_posts_custom_column', 'hbv_norma_coluna_conteudo', 10, 2 );
+
+/**
+ * Caixa com os três formatos de shortcode, para copiar no cadastro da norma.
+ */
+function hbv_norma_caixa_shortcodes() {
+	add_meta_box( 'hbv_norma_shortcodes', 'Citar esta norma no texto', 'hbv_norma_render_shortcodes', hbv_norma_slug(), 'side', 'high' );
+}
+add_action( 'add_meta_boxes', 'hbv_norma_caixa_shortcodes' );
+
+/**
+ * Desenha os shortcodes prontos para copiar.
+ *
+ * @param WP_Post $post Norma.
+ */
+function hbv_norma_render_shortcodes( $post ) {
+	echo '<p>Copie um destes códigos e cole no texto, ou use o botão "Citar norma" no editor.</p>';
+	foreach ( array( 'curto' => 'Curta', 'extenso' => 'Extensa', 'completo' => 'Completa' ) as $chave => $rotulo ) {
+		$codigo = '[hbv_norma id="' . (int) $post->ID . '"' . ( 'curto' === $chave ? '' : ' formato="' . $chave . '"' ) . ']';
+		echo '<p><strong>' . esc_html( $rotulo ) . '</strong><br>';
+		echo '<input type="text" readonly class="widefat" value="' . esc_attr( $codigo ) . '" onclick="this.select()"><br>';
+		echo '<span class="description">' . esc_html( hbv_norma_formatar( $post->ID, $chave ) ) . '</span></p>';
+	}
+}
+
+/**
+ * Carrega o botão "Citar norma" no editor de blocos.
+ */
+function hbv_norma_carregar_editor() {
+	$url = plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/citar-norma.js';
+	wp_enqueue_script(
+		'hbv-citar-norma',
+		$url,
+		array( 'wp-rich-text', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ),
+		'1',
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'hbv_norma_carregar_editor' );
