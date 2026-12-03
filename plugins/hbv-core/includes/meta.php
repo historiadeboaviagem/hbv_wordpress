@@ -334,6 +334,8 @@ function hbv_sanitize_field( $value, $field ) {
 			return absint( $value );
 		case 'url':
 			return esc_url_raw( (string) $value );
+		case 'data_br':
+			return hbv_data_normalizar( $value );
 		case 'select':
 			$value = (string) $value;
 			return array_key_exists( $value, $field['options'] ) ? $value : '';
@@ -398,7 +400,7 @@ add_action( 'add_meta_boxes', 'hbv_add_meta_boxes' );
  */
 function hbv_render_meta_box( $post ) {
 	wp_nonce_field( 'hbv_save_meta', 'hbv_meta_nonce' );
-	echo '<style>.hbv-mb{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px 16px}.hbv-mb .full{grid-column:1/-1}.hbv-mb label{font-weight:600;display:block;margin-bottom:4px}.hbv-mb .description{margin:4px 0 0}</style>';
+	echo '<style>.hbv-ajuda{position:relative;display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:#dcdcde;color:#1d2327;font-size:11px;font-weight:700;cursor:help;margin-left:4px;vertical-align:middle}.hbv-ajuda:hover::after,.hbv-ajuda:focus::after{content:attr(data-dica);position:absolute;left:0;top:22px;width:260px;padding:8px;background:#1d2327;color:#fff;font-size:12px;font-weight:400;line-height:1.4;border-radius:4px;z-index:50}.hbv-mb{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px 16px}.hbv-mb .full{grid-column:1/-1}.hbv-mb label{font-weight:600;display:block;margin-bottom:4px}.hbv-mb .description{margin:4px 0 0}</style>';
 	$split = 'hbv_lugar' === $post->post_type;
 	if ( $split ) {
 		echo '<style>.hbv-mb--split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 24px;align-items:start}.hbv-mb--split .hbv-mb-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:12px 16px}.hbv-mb--split .hbv-mb-campos .full{grid-column:1/-1}.hbv-mb--split .hbv-mapa-lugar{position:sticky;top:48px}@media (max-width:960px){.hbv-mb--split{grid-template-columns:1fr}}</style>';
@@ -417,7 +419,11 @@ function hbv_render_meta_box( $post ) {
 		$full  = in_array( $f['type'], array( 'textarea' ), true ) ? ' full' : '';
 
 		echo '<div class="' . esc_attr( trim( $full ) ) . '">';
-		echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . '</label>';
+		$icone = '';
+		if ( ! empty( $f['help'] ) && ! empty( $f['icone'] ) ) {
+			$icone = ' <span class="hbv-ajuda" tabindex="0" role="note" aria-label="' . esc_attr( $f['help'] ) . '" data-dica="' . esc_attr( $f['help'] ) . '">?</span>';
+		}
+		echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . $icone . '</label>';
 
 		switch ( $f['type'] ) {
 			case 'textarea':
@@ -456,6 +462,10 @@ function hbv_render_meta_box( $post ) {
 				}
 				echo '</select>';
 				break;
+			case 'data_br':
+				echo '<input class="widefat hbv-mascara-data" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" title="Use o formato dd/mm/aaaa" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( hbv_data_para_br( $value ) ) . '" />';
+				hbv_mascara_data_script();
+				break;
 			case 'url':
 				echo '<input class="widefat" type="url" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 				break;
@@ -463,7 +473,7 @@ function hbv_render_meta_box( $post ) {
 				echo '<input class="widefat" type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 		}
 
-		if ( ! empty( $f['help'] ) ) {
+		if ( ! empty( $f['help'] ) && empty( $f['icone'] ) ) {
 			echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
 		}
 		echo '</div>';
@@ -508,3 +518,45 @@ function hbv_save_meta( $post_id, $post ) {
 	}
 }
 add_action( 'save_post', 'hbv_save_meta', 10, 2 );
+
+/**
+ * Data ISO (AAAA-MM-DD) para dd/mm/aaaa, como aparece no campo.
+ *
+ * @param string $iso Data ISO.
+ * @return string
+ */
+function hbv_data_para_br( $iso ) {
+	if ( preg_match( '#^(\d{4})-(\d{2})-(\d{2})$#', (string) $iso, $m ) ) {
+		return $m[3] . '/' . $m[2] . '/' . $m[1];
+	}
+	return '';
+}
+
+/**
+ * Aceita dd/mm/aaaa ou AAAA-MM-DD e devolve AAAA-MM-DD; vazio se a data não existir.
+ *
+ * @param string $valor Valor digitado.
+ * @return string
+ */
+function hbv_data_normalizar( $valor ) {
+	$valor = trim( (string) $valor );
+	if ( preg_match( '#^(\d{2})/(\d{2})/(\d{4})$#', $valor, $m ) ) {
+		return checkdate( (int) $m[2], (int) $m[1], (int) $m[3] ) ? $m[3] . '-' . $m[2] . '-' . $m[1] : '';
+	}
+	if ( preg_match( '#^(\d{4})-(\d{2})-(\d{2})$#', $valor, $m ) ) {
+		return checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ? $valor : '';
+	}
+	return '';
+}
+
+/**
+ * Máscara dd/mm/aaaa para campos de data. Imprime o script uma vez por tela.
+ */
+function hbv_mascara_data_script() {
+	static $impresso = false;
+	if ( $impresso ) {
+		return;
+	}
+	$impresso = true;
+	echo '<script>document.addEventListener("input",function(e){if(!e.target.classList||!e.target.classList.contains("hbv-mascara-data"))return;var d=e.target.value.replace(/\D/g,"").slice(0,8),o=d;if(d.length>4){o=d.slice(0,2)+"/"+d.slice(2,4)+"/"+d.slice(4);}else if(d.length>2){o=d.slice(0,2)+"/"+d.slice(2);}e.target.value=o;});</script>';
+}

@@ -240,6 +240,9 @@ function hbv_norma_importar( $codigo, $numero, $ano ) {
 	update_post_meta( $id, 'hbv_ementa', sanitize_textarea_field( $achado['ementa'] ) );
 	update_post_meta( $id, 'hbv_fonte', 'automatica' );
 	update_post_meta( $id, 'hbv_url_oficial', esc_url_raw( $achado['url'] ) );
+	if ( preg_match( '#/norma-juridica/(\d+)/#', $achado['url'], $fid ) ) {
+		update_post_meta( $id, 'hbv_fonte_id', $fid[1] );
+	}
 	update_post_meta( $id, 'hbv_url_pdf', $pdf );
 	update_post_meta( $id, 'hbv_ultima_sincronizacao', current_time( 'Y-m-d H:i' ) );
 	hbv_norma_gravar_chave( $id, get_post( $id ) );

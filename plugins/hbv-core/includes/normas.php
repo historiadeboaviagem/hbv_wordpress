@@ -69,7 +69,7 @@ add_action( 'init', 'hbv_register_norma_post_type' );
  * @return array
  */
 function hbv_norma_campos() {
-	return array(
+	$campos = array(
 		'esfera'              => array(
 			'label'   => 'Esfera',
 			'type'    => 'select',
@@ -113,8 +113,8 @@ function hbv_norma_campos() {
 		),
 		'data'                => array(
 			'label' => 'Data de publicação',
-			'type'  => 'text',
-			'help'  => 'Formato AAAA-MM-DD.',
+			'type'  => 'data_br',
+			'help'  => 'Dia, mês e ano da publicação. A barra entra sozinha ao digitar.',
 		),
 		'ementa'              => array(
 			'label' => 'Ementa',
@@ -152,6 +152,20 @@ function hbv_norma_campos() {
 			'help'  => 'Notas internas. Não aparecem no site.',
 		),
 	);
+	$dicas = array(
+		'fonte_id'    => 'Número da norma no site da Câmara (código da página de detalhe). Preenchido pela importação; não precisa alterar.',
+		'url_oficial' => 'Página da norma no site da Câmara. Usada no link "Página oficial" e na referência ABNT.',
+		'url_pdf'     => 'Arquivo PDF oficial da norma. Preenchido pela importação.',
+	);
+	foreach ( $campos as $k => $c ) {
+		if ( isset( $dicas[ $k ] ) && empty( $c['help'] ) ) {
+			$campos[ $k ]['help'] = $dicas[ $k ];
+		}
+		if ( ! empty( $campos[ $k ]['help'] ) ) {
+			$campos[ $k ]['icone'] = true;
+		}
+	}
+	return $campos;
 }
 
 /**
@@ -234,6 +248,10 @@ function hbv_norma_detectar_edicao( $post_id, $post ) {
 		}
 		$novo  = trim( (string) wp_unslash( $_POST[ 'hbv_' . $c ] ) );
 		$antigo = trim( (string) get_post_meta( $post_id, 'hbv_' . $c, true ) );
+		if ( 'data' === $c ) {
+			$novo   = hbv_data_normalizar( $novo );
+			$antigo = hbv_data_normalizar( $antigo );
+		}
 		if ( $novo !== $antigo ) {
 			$GLOBALS['hbv_norma_virou_manual'] = (int) $post_id;
 			return;
