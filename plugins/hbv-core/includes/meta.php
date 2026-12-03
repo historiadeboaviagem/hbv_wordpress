@@ -104,7 +104,7 @@ function hbv_fields_for( $post_type ) {
 			),
 			'ocupacao'        => array(
 				'label' => 'Ocupação ou função',
-				'type'  => 'text',
+				'type'  => 'lista',
 				'help'  => 'Aparece no índice alfabético. Ex.: professora, agropecuarista, bispo.',
 			),
 			'mandato'         => array(
@@ -399,6 +399,8 @@ function hbv_sanitize_field( $value, $field ) {
 			return hbv_data_normalizar( $value );
 		case 'geojson':
 			return hbv_geometria_sanitizar( $value );
+		case 'lista':
+			return hbv_lista_sanitizar( $value );
 		case 'select':
 			$value = (string) $value;
 			return array_key_exists( $value, $field['options'] ) ? $value : '';
@@ -510,23 +512,8 @@ function hbv_render_meta_box( $post ) {
 				echo ' />';
 				break;
 			case 'post':
-				// wp_dropdown_pages() só lista tipos hierárquicos; para os tipos do acervo, monta a lista direta.
-				$itens = get_posts(
-					array(
-						'post_type'        => $f['post_type'],
-						'post_status'      => array( 'publish', 'private', 'draft' ),
-						'numberposts'      => -1,
-						'orderby'          => 'title',
-						'order'            => 'ASC',
-						'no_found_rows'    => true,
-						'suppress_filters' => true,
-					)
-				);
-				echo '<select class="widefat" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '"><option value="0">—</option>';
-				foreach ( $itens as $item ) {
-					echo '<option value="' . (int) $item->ID . '"' . selected( (int) $value, (int) $item->ID, false ) . '>' . esc_html( $item->post_title ) . '</option>';
-				}
-				echo '</select>';
+			case 'lista':
+				echo hbv_campo_token_html( $key, $f, $post->ID, $value ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup montado com escape em hbv_campo_token_html().
 				break;
 			case 'data_br':
 				echo '<input class="widefat hbv-mascara-data" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" title="Use o formato dd/mm/aaaa" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( hbv_data_para_br( $value ) ) . '" />';

@@ -46,6 +46,8 @@ function hbv_format_field( $value, $field ) {
 			return '';
 		case 'textarea':
 			return nl2br( esc_html( $value ) );
+		case 'lista':
+			return esc_html( function_exists( 'hbv_lista_texto' ) ? hbv_lista_texto( $value ) : $value );
 		default:
 			return esc_html( $value );
 	}

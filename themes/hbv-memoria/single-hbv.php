@@ -29,7 +29,7 @@ get_header();
 							<h1><?php the_title(); ?></h1>
 							<?php
 							if ( 'hbv_pessoa' === $pt && get_post_meta( get_the_ID(), 'hbv_ocupacao', true ) ) {
-								echo '<p class="hbv-page-head__desc">' . esc_html( get_post_meta( get_the_ID(), 'hbv_ocupacao', true ) ) . '</p>';
+								echo '<p class="hbv-page-head__desc">' . esc_html( function_exists( 'hbv_lista_texto' ) ? hbv_lista_texto( get_post_meta( get_the_ID(), 'hbv_ocupacao', true ) ) : get_post_meta( get_the_ID(), 'hbv_ocupacao', true ) ) . '</p>';
 							}
 							?>
 						</header>
