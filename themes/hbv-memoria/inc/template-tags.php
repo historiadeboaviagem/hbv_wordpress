@@ -80,10 +80,10 @@ function hbv_ficha( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	$rows    = array();
 
-	if ( 'hbv_obra' === get_post_type( $post_id ) && function_exists( 'hbv_obra_autores' ) ) {
-		$autores = hbv_obra_autores( $post_id );
+	if ( 'hbv_obra' === get_post_type( $post_id ) && function_exists( 'hbv_obra_autores_nomes' ) ) {
+		$autores = hbv_obra_autores_nomes( $post_id );
 		if ( $autores ) {
-			$rows[] = array( __( 'Autoria', 'hbv' ), esc_html( implode( '; ', $autores ) ) );
+			$rows[] = array( __( 'Autoria', 'hbv' ), esc_html( implode( ', ', $autores ) ) );
 		}
 	}
 

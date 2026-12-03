@@ -133,29 +133,25 @@ add_filter( 'manage_hbv_autoria_custom_column', 'hbv_autoria_coluna_valor', 10, 
 /* ---------- Ordem dos autores na obra ---------- */
 
 /**
- * Autores da obra na ordem da citação, no formato SOBRENOME, Nome.
- * Autores sem número vão para o fim, na ordem de cadastro.
+ * Autores da obra (termos), na ordem em que foram informados na caixa Autoria.
+ *
+ * @param int $obra_id ID da obra.
+ * @return WP_Term[]
+ */
+function hbv_obra_autores_termos( $obra_id ) {
+	$termos = wp_get_object_terms( $obra_id, 'hbv_autoria', array( 'orderby' => 'term_order' ) );
+	return ( is_wp_error( $termos ) || ! $termos ) ? array() : $termos;
+}
+
+/**
+ * Autores no formato de citação (SOBRENOME, Nome), na ordem da caixa Autoria.
  *
  * @param int $obra_id ID da obra.
  * @return string[]
  */
 function hbv_obra_autores( $obra_id ) {
-	$termos = wp_get_object_terms( $obra_id, 'hbv_autoria' );
-	if ( is_wp_error( $termos ) || ! $termos ) {
-		return array();
-	}
-	$ordem = get_post_meta( $obra_id, 'hbv_ordem_autores', true );
-	$ordem = is_array( $ordem ) ? $ordem : array();
-	usort(
-		$termos,
-		function ( $a, $b ) use ( $ordem ) {
-			$oa = isset( $ordem[ $a->term_id ] ) ? (int) $ordem[ $a->term_id ] : 999;
-			$ob = isset( $ordem[ $b->term_id ] ) ? (int) $ordem[ $b->term_id ] : 999;
-			return $oa === $ob ? $a->term_id - $b->term_id : $oa - $ob;
-		}
-	);
 	$nomes = array();
-	foreach ( $termos as $termo ) {
+	foreach ( hbv_obra_autores_termos( $obra_id ) as $termo ) {
 		$nome = hbv_autor_nome_citacao( $termo->term_id );
 		if ( '' !== $nome ) {
 			$nomes[] = $nome;
@@ -165,64 +161,45 @@ function hbv_obra_autores( $obra_id ) {
 }
 
 /**
- * Caixa "Ordem dos autores" na obra.
- */
-function hbv_ordem_autores_caixa() {
-	add_meta_box( 'hbv_ordem_autores', __( 'Ordem dos autores', 'hbv' ), 'hbv_ordem_autores_render', 'hbv_obra', 'side', 'default' );
-}
-add_action( 'add_meta_boxes', 'hbv_ordem_autores_caixa' );
-
-/**
- * Desenha os campos de ordem, um por autor.
+ * Nomes de exibição dos autores (ficha técnica), na ordem da caixa Autoria.
  *
- * @param WP_Post $post Obra.
+ * @param int $obra_id ID da obra.
+ * @return string[]
  */
-function hbv_ordem_autores_render( $post ) {
-	wp_nonce_field( 'hbv_ordem_autores', 'hbv_ordem_nonce' );
-	$termos = wp_get_object_terms( $post->ID, 'hbv_autoria' );
-	if ( is_wp_error( $termos ) || ! $termos ) {
-		echo '<p class="description">' . esc_html__( 'Adicione os autores em Autoria, ao lado. Depois defina a ordem aqui.', 'hbv' ) . '</p>';
-		return;
-	}
-	$ordem = get_post_meta( $post->ID, 'hbv_ordem_autores', true );
-	$ordem = is_array( $ordem ) ? $ordem : array();
-	echo '<p class="description">' . esc_html__( 'Número de cada autor na citação. Sem número, o autor vai para o fim.', 'hbv' ) . '</p>';
-	foreach ( $termos as $termo ) {
-		$valor = isset( $ordem[ $termo->term_id ] ) ? (int) $ordem[ $termo->term_id ] : '';
-		echo '<p><label>' . esc_html( hbv_autor_nome_citacao( $termo->term_id ) ) . '<br>'
-			. '<input type="number" min="1" max="20" style="width:100%" name="hbv_ordem_autores[' . (int) $termo->term_id . ']" value="' . esc_attr( $valor ) . '" /></label></p>';
-	}
+function hbv_obra_autores_nomes( $obra_id ) {
+	return wp_list_pluck( hbv_obra_autores_termos( $obra_id ), 'name' );
 }
 
 /**
- * Grava a ordem dos autores.
+ * Grava a ordem dos autores conforme os nomes digitados na caixa Autoria.
  *
- * @param int     $post_id ID.
+ * @param int     $post_id ID da obra.
  * @param WP_Post $post    Obra.
  */
-function hbv_ordem_autores_salvar( $post_id, $post ) {
-	if ( ! isset( $_POST['hbv_ordem_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hbv_ordem_nonce'] ) ), 'hbv_ordem_autores' ) ) {
+function hbv_autoria_gravar_ordem( $post_id, $post ) {
+	if ( 'hbv_obra' !== $post->post_type || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
 		return;
 	}
-	if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+	if ( empty( $_POST['tax_input']['hbv_autoria'] ) || ! is_string( $_POST['tax_input']['hbv_autoria'] ) ) {
 		return;
 	}
-	if ( 'hbv_obra' !== $post->post_type ) {
-		return;
-	}
-	$ordem = array();
-	if ( ! empty( $_POST['hbv_ordem_autores'] ) && is_array( $_POST['hbv_ordem_autores'] ) ) {
-		foreach ( wp_unslash( $_POST['hbv_ordem_autores'] ) as $term_id => $n ) {
-			$n = absint( $n );
-			if ( $n > 0 ) {
-				$ordem[ absint( $term_id ) ] = $n;
-			}
+	$nomes = array_filter( array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $_POST['tax_input']['hbv_autoria'] ) ) ) ) );
+	global $wpdb;
+	$ordem = 1;
+	foreach ( $nomes as $nome ) {
+		$termo = get_term_by( 'name', $nome, 'hbv_autoria' );
+		if ( ! $termo ) {
+			continue;
 		}
-	}
-	if ( $ordem ) {
-		update_post_meta( $post_id, 'hbv_ordem_autores', $ordem );
-	} else {
-		delete_post_meta( $post_id, 'hbv_ordem_autores' );
+		$wpdb->update(
+			$wpdb->term_relationships,
+			array( 'term_order' => $ordem ),
+			array(
+				'object_id'        => (int) $post_id,
+				'term_taxonomy_id' => (int) $termo->term_taxonomy_id,
+			)
+		);
+		++$ordem;
 	}
 }
-add_action( 'save_post', 'hbv_ordem_autores_salvar', 25, 2 );
+add_action( 'save_post', 'hbv_autoria_gravar_ordem', 30, 2 );

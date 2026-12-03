@@ -435,7 +435,7 @@ function hbv_render_meta_box( $post ) {
 
 		echo '<div class="' . esc_attr( trim( $full ) ) . '">';
 		$icone = '';
-		if ( ! empty( $f['help'] ) && ! empty( $f['icone'] ) ) {
+		if ( ! empty( $f['help'] ) ) {
 			$icone = ' <span class="hbv-ajuda" tabindex="0" role="note" aria-label="' . esc_attr( $f['help'] ) . '" data-dica="' . esc_attr( $f['help'] ) . '">?</span>';
 		}
 		echo '<label for="' . esc_attr( $id ) . '">' . esc_html( $f['label'] ) . $icone . '</label>';
@@ -488,10 +488,7 @@ function hbv_render_meta_box( $post ) {
 				echo '<input class="widefat" type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 		}
 
-		if ( ! empty( $f['help'] ) && empty( $f['icone'] ) ) {
-			echo '<p class="description">' . esc_html( $f['help'] ) . '</p>';
-		}
-		echo '</div>';
+				echo '</div>';
 
 	}
 
