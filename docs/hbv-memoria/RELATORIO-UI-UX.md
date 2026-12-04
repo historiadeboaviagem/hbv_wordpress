@@ -112,3 +112,35 @@ Total: **24 achados** (`2` P0 · `10` P1 · `10` P2 · `2` P3).
 3. **[Frente A · P0/P1] `/impeccable adapt` + `/impeccable layout` (`F1`, `F2`, `F10`):** Reconstruir `#hbv-sheet` em `template-parts/tabbar.php` com acordeões para submenus (níveis 2–4) e atalhos diretos aos índices; corrigir `posts_per_page` da busca em `functions.php` e adicionar abas de filtro por tipo em `search.php`; tornar barra de filtro + índice sticky em `archive-hbv_pessoa.php` e `archive-hbv_logradouro.php` com chips de salto rápido (`Avenidas · Ruas · Travessas`).
 4. **[Frente B · P1] `/impeccable harden` + `/impeccable clarify` (`F5`, `F6`, `F19`, `F7`, `F23`):** Evitar duplicação da imagem destacada em `single-hbv.php`/`single.php` + `clear: both` em `blockquote`; aplicar `overflow-wrap: anywhere` e neutralizar `text-align: justify` no mobile via `style.css`; adicionar `hbv_posted_on()` em `single-hbv.php` e crédito a Eliel Rafael da Silva Júnior em `footer.php`; adicionar filtro no tema para preencher `alt` de fallback em imagens editoriais vazias usando legenda/título.
 5. **[Fechamento Fase 1] `/impeccable polish`:** Revisão final em desktop (`1440x900`) e mobile (`390x844`) nos modos claro e escuro + nova rodada de `/impeccable critique` para medir a evolução do score.
+
+
+---
+
+## 7. Reavaliação Pós-Merge (PRs #6–#9) e Fechamento
+
+- **Data:** 2026-12-04 (`main` em `6a24481`)
+- **Snapshot Impeccable:** `.impeccable/critique/2026-12-04T04-19-12Z__themes-hbv-memoria.md`
+- **Evolução da nota:** **`22/40` → `27/40` (+5 pontos; 0 achados P0)**
+
+### Verificação Automatizada (7 URLs em `1440x900` e `390x844`)
+- `justified-text`: `228 → 0`
+- `line-length`: `39 → 0`
+- `text-overflow`: `4 → 0`
+- `low-contrast`: `2 → 0`
+- `hero-eyebrow-chip` / `kicker-above-heading`: `2 → 0`
+- `first-viewport-column-overflow`: `1 → 0`
+- Imagens editoriais com `alt=""`: `20 → 0` (`41/41` imagens com `alt` preenchido)
+- Assets locais quebrados: `0` em `64` referências
+
+### Correções Finais Aplicadas no PR de Fechamento (`fix/ui-reaval-e-hbv-core`)
+- **`hbv-core` (`includes/citacao-formatos.php`):** título do modal `"Como citar esta página"` ajustado de `<h3>` para `<h2>`.
+- **Hierarquia de cabeçalhos (`comments.php`):** `comment_form()` agora usa `<h2>` (`title_reply_before`/`title_reply_after`), zerando o último `skipped-heading` do site (`1 → 0`), com `aria-label` condicional na `<section id="comments">` quando não há comentários reais e remoção do prefixo técnico `"Pingback:"` e sufixo `"| História de Boa Viagem"`.
+- **Sumário automático (`assets/js/main.js`):** seletor corrigido de `article .hbv-prose` para `article div.hbv-prose`, ativando o sumário e o tempo de leitura em artigos e biografias com imagem destacada.
+- **Menu ativo na home (`functions.php`):** guarda em `nav_menu_css_class` e `nav_menu_link_attributes` impedindo que subitens placeholder apontando para `/` marquem `A Saúde` como ativa na página inicial.
+- **Acessibilidade modal do painel mobile (`tabbar.php`, `main.js`):** `#hbv-sheet` promovido para `role="dialog" aria-modal="true"` com gerenciamento de foco, focus trap e bloqueio de scroll ao fundo.
+- **Busca e mobile (`search.php`, `style.css`):** aba `Páginas` adicionada, atalho *"Ver resultados em todos os tipos"* no estado vazio filtrado, `align-items: start` na grade de busca, fade lateral indicando rolagem na barra A–Z mobile e alvos de toque `≥ 44 px` em breadcrumbs, badges, meta e rodapé (`@media (pointer: coarse)`).
+
+### Checklist Manual Restante (Painel WordPress — banco de dados)
+1. **Aparência → Menus (`Menu principal`):** corrigir os subitens *Rede Pública* e *Rede Privada* (sob *A Saúde*) para apontarem para suas páginas reais (ou `#` se forem agrupadores) e consolidar os 8 itens de topo em 5–6 entradas principais.
+2. **Aparência → Widgets (`Barra lateral`):** remover os widgets legados (AdSense, *Previsão do Tempo*, contador *Usuários* e o menu redundante de 19 links) para ativar o fallback limpo do tema (*Temas*, *Períodos*, *Mais recentes*).
+3. **Aparência → Personalizar → Imagem de cabeçalho:** selecionar uma fotografia histórica real de Boa Viagem para o Hero da página inicial.

@@ -163,7 +163,7 @@ function hbv_citar_html( $id ) {
 		'APA 7'         => hbv_post_apa( $id ),
 	);
 	return '<div class="hbv-citar"><button type="button" class="hbv-btn hbv-btn--ghost" onclick="this.nextElementSibling.showModal()">Citar</button>'
-		. '<dialog class="hbv-citar-dialog" aria-label="Como citar"><h3>Como citar esta página</h3>'
+		. '<dialog class="hbv-citar-dialog" aria-label="Como citar"><h2>Como citar esta página</h2>'
 		. hbv_formatos_blocos( $formatos )
 		. '<p class="description">Em breve: MLA, BibTeX, EndNote e RIS.</p>'
 		. '<p><button type="button" onclick="this.closest(\'dialog\').close()">Fechar</button></p>'

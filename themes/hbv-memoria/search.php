@@ -43,6 +43,7 @@ get_header();
 					'hbv_obra'        => __( 'Obras', 'hbv' ),
 					'hbv_instituicao' => __( 'Instituições', 'hbv' ),
 					'post'            => __( 'Artigos', 'hbv' ),
+					'page'            => __( 'Páginas', 'hbv' ),
 				);
 				$base_search_url = add_query_arg( 's', get_search_query( false ), home_url( '/' ) );
 				?>
@@ -63,7 +64,7 @@ get_header();
 				</nav>
 
 				<?php if ( have_posts() ) : ?>
-					<ul class="hbv-grid">
+					<ul class="hbv-grid hbv-grid--search">
 						<?php
 						while ( have_posts() ) :
 							the_post();
@@ -84,6 +85,9 @@ get_header();
 				<?php else : ?>
 					<div class="hbv-empty">
 						<p><?php esc_html_e( 'Nada encontrado. Tente outra palavra, um sobrenome ou o nome de um bairro.', 'hbv' ); ?></p>
+						<?php if ( '' !== $active_type ) : ?>
+							<p><a class="hbv-btn hbv-btn--ghost" href="<?php echo esc_url( $base_search_url ); ?>"><?php esc_html_e( 'Ver resultados em todos os tipos', 'hbv' ); ?></a></p>
+						<?php endif; ?>
 						<?php get_search_form(); ?>
 					</div>
 				<?php endif; ?>

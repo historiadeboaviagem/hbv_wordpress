@@ -442,6 +442,48 @@ function hbv_clean_excerpt_prefix( $excerpt ) {
 add_filter( 'get_the_excerpt', 'hbv_clean_excerpt_prefix', 20 );
 
 /**
+ * Evita que subitens placeholder apontando para a raiz marquem uma seção (ex.: "A Saúde")
+ * como ativa na página inicial.
+ *
+ * @param string[] $classes Classes CSS do item de menu.
+ * @param WP_Post  $item    Item de menu.
+ * @return string[]
+ */
+function hbv_guard_front_page_menu_classes( $classes, $item ) {
+	if ( ! is_front_page() ) {
+		return $classes;
+	}
+	$is_sub_home = (int) $item->menu_item_parent > 0
+		&& untrailingslashit( (string) $item->url ) === untrailingslashit( home_url( '/' ) );
+	if ( $is_sub_home ) {
+		return array_diff( $classes, array( 'current-menu-item', 'current_page_item' ) );
+	}
+	if ( 0 === (int) $item->menu_item_parent && in_array( 'current-menu-ancestor', $classes, true ) ) {
+		$home = untrailingslashit( home_url( '/' ) );
+		if ( untrailingslashit( (string) $item->url ) !== $home ) {
+			return array_diff( $classes, array( 'current-menu-ancestor', 'current-page-ancestor', 'current-menu-parent' ) );
+		}
+	}
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'hbv_guard_front_page_menu_classes', 20, 2 );
+
+/**
+ * Remove aria-current="page" de subitens placeholder apontando para a raiz na home.
+ *
+ * @param array   $atts Atributos do link.
+ * @param WP_Post $item Item de menu.
+ * @return array
+ */
+function hbv_guard_front_page_menu_aria( $atts, $item ) {
+	if ( is_front_page() && (int) $item->menu_item_parent > 0 && untrailingslashit( (string) $item->url ) === untrailingslashit( home_url( '/' ) ) ) {
+		unset( $atts['aria-current'] );
+	}
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'hbv_guard_front_page_menu_aria', 20, 2 );
+
+/**
  * Classes de corpo úteis.
  *
  * @param string[] $classes Classes.

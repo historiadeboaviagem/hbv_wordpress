@@ -571,6 +571,7 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 /* ---------- Cartões e grades ---------- */
 .hbv-grid { display: grid; gap: var(--hbv-space-5); grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); margin: 0; padding: 0; list-style: none; }
 .hbv-grid--3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.hbv-grid--search { align-items: start; }
 
 .hbv-card {
 	display: flex;
@@ -716,6 +717,9 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 		padding-bottom: var(--hbv-space-1);
 		scrollbar-width: thin;
 		-webkit-overflow-scrolling: touch;
+		padding-right: var(--hbv-space-6);
+		-webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+		mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
 	}
 	.hbv-index-bar .hbv-az li { flex: 0 0 auto; }
 }
@@ -986,6 +990,12 @@ a.page-numbers:hover { background: var(--hbv-surface-alt); }
 @media (max-width: 47.999rem) {
 	.hbv-index a,
 	.hbv-numlist a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+}
+@media (pointer: coarse) {
+	.hbv-breadcrumbs a,
+	.hbv-badge,
+	.hbv-meta a,
+	.hbv-footer__menu a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-block: 0.25rem; }
 }
 
 /* ---------- Impressão ---------- */
