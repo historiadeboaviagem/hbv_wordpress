@@ -107,6 +107,17 @@
 			sheetBtn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 		} );
 
+		// Acordeões de subseções dentro do painel mobile.
+		sheet.querySelectorAll( '.hbv-sheet__toggle' ).forEach( function ( btn ) {
+			btn.addEventListener( 'click', function () {
+				var target = doc.getElementById( btn.getAttribute( 'aria-controls' ) );
+				if ( ! target ) { return; }
+				var open = target.hidden;
+				target.hidden = ! open;
+				btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			} );
+		} );
+
 		// Fecha ao tocar fora, ao escolher um link e com Esc.
 		doc.addEventListener( 'click', function ( e ) {
 			if ( sheet.hidden ) { return; }
@@ -124,7 +135,7 @@
 	// "Buscar" na barra inferior: leva ao topo e põe o foco no campo de busca (sem script, abre a busca).
 	doc.querySelectorAll( '[data-hbv-focus-search]' ).forEach( function ( link ) {
 		link.addEventListener( 'click', function ( e ) {
-			var field = doc.querySelector( '.hbv-header input[type="search"]' );
+			var field = doc.querySelector( '.hbv-hero input[type="search"], .hbv-header input[type="search"]' );
 			if ( ! field ) { return; }
 			e.preventDefault();
 			window.scrollTo( { top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' } );

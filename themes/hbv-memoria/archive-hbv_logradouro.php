@@ -44,10 +44,30 @@ while ( have_posts() ) {
 		</header>
 
 		<?php if ( $groups ) : ?>
-			<div class="hbv-filter">
-				<label for="hbv-filtro-ruas"><?php esc_html_e( 'Filtrar por nome', 'hbv' ); ?></label>
-				<input type="search" id="hbv-filtro-ruas" data-hbv-filter="#hbv-ruas" autocomplete="off" />
-				<p class="hbv-filter__count" id="hbv-filtro-ruas-count" aria-live="polite"></p>
+			<div class="hbv-index-bar">
+				<div class="hbv-filter">
+					<label for="hbv-filtro-ruas"><?php esc_html_e( 'Filtrar por nome', 'hbv' ); ?></label>
+					<input type="search" id="hbv-filtro-ruas" data-hbv-filter="#hbv-ruas" autocomplete="off" />
+					<p class="hbv-filter__count" id="hbv-filtro-ruas-count" aria-live="polite"></p>
+				</div>
+
+				<nav aria-label="<?php esc_attr_e( 'Tipos de logradouro', 'hbv' ); ?>">
+					<ul class="hbv-tabs hbv-tabs--compact">
+						<?php foreach ( $type_labels as $key => $label ) : ?>
+							<?php
+							if ( empty( $groups[ $key ] ) ) {
+								continue;
+							}
+							?>
+							<li>
+								<a href="#tipo-<?php echo esc_attr( $key ? $key : 'outros' ); ?>">
+									<?php echo esc_html( $label ); ?>
+									<span class="hbv-tabs__count">(<?php echo esc_html( count( $groups[ $key ] ) ); ?>)</span>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
 			</div>
 
 			<div id="hbv-ruas">

@@ -263,9 +263,16 @@ function hbv_pre_get_posts( $q ) {
 		$q->set( 'order', 'ASC' );
 	}
 
-	// A busca procura em todos os tipos de conteúdo.
+	// A busca procura em todos os tipos de conteúdo (com paginação adequada e filtro opcional por tipo).
 	if ( $q->is_search() ) {
-		$q->set( 'post_type', array_merge( array( 'post', 'page' ), hbv_cpts() ) );
+		$allowed = array_merge( array( 'post', 'page' ), hbv_cpts() );
+		$tipo    = isset( $_GET['hbv_tipo'] ) ? sanitize_key( wp_unslash( $_GET['hbv_tipo'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- filtro público de busca.
+		if ( $tipo && in_array( $tipo, $allowed, true ) ) {
+			$q->set( 'post_type', array( $tipo ) );
+		} else {
+			$q->set( 'post_type', $allowed );
+		}
+		$q->set( 'posts_per_page', 12 );
 	}
 }
 add_action( 'pre_get_posts', 'hbv_pre_get_posts' );

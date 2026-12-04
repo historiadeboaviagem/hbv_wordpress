@@ -32,6 +32,36 @@ get_header();
 					</p>
 				</header>
 
+				<?php
+				$active_type = isset( $_GET['hbv_tipo'] ) ? sanitize_key( wp_unslash( $_GET['hbv_tipo'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- filtro público de busca.
+				$search_tabs = array(
+					''                => __( 'Todos', 'hbv' ),
+					'hbv_pessoa'      => __( 'Biografias', 'hbv' ),
+					'hbv_lugar'       => __( 'Lugares', 'hbv' ),
+					'hbv_logradouro'  => __( 'Logradouros', 'hbv' ),
+					'hbv_fato'        => __( 'Datas e fatos', 'hbv' ),
+					'hbv_obra'        => __( 'Obras', 'hbv' ),
+					'hbv_instituicao' => __( 'Instituições', 'hbv' ),
+					'post'            => __( 'Artigos', 'hbv' ),
+				);
+				$base_search_url = add_query_arg( 's', get_search_query( false ), home_url( '/' ) );
+				?>
+				<nav aria-label="<?php esc_attr_e( 'Filtrar resultados por tipo', 'hbv' ); ?>">
+					<ul class="hbv-tabs">
+						<?php foreach ( $search_tabs as $slug => $label ) : ?>
+							<?php
+							if ( '' !== $slug && 'post' !== $slug && ! post_type_exists( $slug ) ) {
+								continue;
+							}
+							$tab_url = '' === $slug ? $base_search_url : add_query_arg( 'hbv_tipo', $slug, $base_search_url );
+							?>
+							<li>
+								<a href="<?php echo esc_url( $tab_url ); ?>"<?php echo $active_type === $slug ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+
 				<?php if ( have_posts() ) : ?>
 					<ul class="hbv-grid">
 						<?php
