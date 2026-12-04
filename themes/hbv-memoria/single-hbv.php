@@ -103,7 +103,11 @@ get_header();
 									while ( $rel->have_posts() ) :
 										$rel->the_post();
 										echo '<li>';
-										get_template_part( 'template-parts/card' );
+										get_template_part(
+											'template-parts/card',
+											null,
+											array( 'variant' => 'hbv_pessoa' === get_post_type() ? 'pessoa' : 'default' )
+										);
 										echo '</li>';
 									endwhile;
 									wp_reset_postdata();

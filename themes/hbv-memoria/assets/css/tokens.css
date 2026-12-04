@@ -119,7 +119,7 @@
 
 	/* ---------- 6. Layout ---------- */
 	--hbv-container: 72rem;
-	--hbv-prose: 42.5rem;
+	--hbv-prose: 38rem;
 	--hbv-sidebar: 18.5rem;
 	--hbv-gutter: clamp(1rem, 4vw, 2rem);
 

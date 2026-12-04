@@ -283,11 +283,19 @@ $contact      = get_page_by_path( 'fale-conosco' );
 		<?php endif; ?>
 
 		<?php
-		/* Novidades. */
+		/* Novidades (excluindo páginas utilitárias como Fale conosco e Direitos autorais). */
+		$exclude_ids = array();
+		foreach ( array( 'fale-conosco', 'direitos-autorais', 'quem-somos', 'editorial' ) as $util_slug ) {
+			$util_post = get_page_by_path( $util_slug, OBJECT, array( 'post', 'page' ) );
+			if ( $util_post ) {
+				$exclude_ids[] = (int) $util_post->ID;
+			}
+		}
 		$recent = new WP_Query(
 			array(
 				'post_type'           => array_merge( array( 'post' ), hbv_cpts() ),
 				'posts_per_page'      => 6,
+				'post__not_in'        => $exclude_ids,
 				'ignore_sticky_posts' => true,
 				'no_found_rows'       => true,
 			)

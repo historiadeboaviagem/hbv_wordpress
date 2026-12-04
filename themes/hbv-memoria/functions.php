@@ -428,6 +428,20 @@ function hbv_fallback_content_img_alt( $content ) {
 add_filter( 'the_content', 'hbv_fallback_content_img_alt', 20 );
 
 /**
+ * Remove o prefixo editorial repetitivo "AS INFORMAÇÕES BÁSICAS:" dos resumos de cards.
+ *
+ * @param string $excerpt Resumo do post.
+ * @return string
+ */
+function hbv_clean_excerpt_prefix( $excerpt ) {
+	if ( is_admin() || '' === trim( (string) $excerpt ) ) {
+		return $excerpt;
+	}
+	return (string) preg_replace( '/^\s*AS\s+INFORMA[ÇC][ÕO]ES\s+B[ÁA]SICAS\s*:?\s*/iu', '', $excerpt );
+}
+add_filter( 'get_the_excerpt', 'hbv_clean_excerpt_prefix', 20 );
+
+/**
  * Classes de corpo úteis.
  *
  * @param string[] $classes Classes.

@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $variant = isset( $args['variant'] ) ? $args['variant'] : 'default';
+$heading = ( isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3' ), true ) ) ? $args['heading'] : 'h3';
 $classes = 'hbv-card' . ( 'default' !== $variant ? ' hbv-card--' . $variant : '' );
 $kicker  = hbv_type_label();
 $theme   = get_the_terms( get_the_ID(), 'hbv_tema' );
@@ -50,7 +51,7 @@ if ( 'hbv_pessoa' === get_post_type() ) {
 				<span class="hbv-card__icon"><?php echo $section_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG de lista fixa, escapado em hbv_icon(). ?></span>
 			<?php endif; ?>
 		<?php endif; ?>
-		<h3 class="hbv-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<<?php echo esc_attr( $heading ); ?> class="hbv-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></<?php echo esc_attr( $heading ); ?>>
 		<?php if ( 'pessoa' !== $variant ) : ?>
 			<p class="hbv-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 24, '…' ) ); ?></p>
 		<?php endif; ?>
