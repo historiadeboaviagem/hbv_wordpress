@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Corrigido
+- Endereços antigos que coincidem com o nome de um anexo voltam a levar ao conteúdo atual. Antes, o
+  WordPress entregava a página do anexo ou redirecionava para o arquivo.
+
 ### Adicionado
 - `wp hbv revisao gerar [--simular] [--lote=<nome>]`: gera os casos da revisão editorial a partir do
   próprio banco, sem TSV externo (classe `HBV_Revisao_Gerador`). Tipos: `obra_capa`, `obra_resenha`

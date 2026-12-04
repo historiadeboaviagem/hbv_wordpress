@@ -94,7 +94,8 @@ o total (`N de N resolvem`). Termina com código de erro se houver falha.
 
 Sempre ativo com o plugin (desligável pelo filtro `hbv_core_redirecionar` → `false`).
 
-1. **Posts convertidos.** Em `template_redirect` (prioridade 1), só quando `is_404()`:
+1. **Posts convertidos.** Em `template_redirect` (prioridade 1), quando `is_404()` ou
+   `is_attachment()` (um anexo com o mesmo nome não pode tomar o lugar do endereço antigo):
    normaliza o caminho da requisição (sem query, minúsculas, barra no fim, sem o caminho de
    instalação), busca `post_id` com `_hbv_caminho_antigo` = caminho (consulta preparada,
    `LIMIT 1`, só posts publicados) e faz `wp_safe_redirect( get_permalink(), 301 )`.
