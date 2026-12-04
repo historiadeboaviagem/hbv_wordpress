@@ -17,13 +17,17 @@ $contact      = get_page_by_path( 'fale-conosco' );
 ?>
 
 <section class="hbv-hero"<?php echo $hero_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL escapada acima. ?>>
-	<div class="hbv-container hbv-hero__inner">
-		<p class="hbv-eyebrow"><?php esc_html_e( 'Sertão Central do Ceará', 'hbv' ); ?></p>
-		<h1 class="hbv-hero__title"><?php bloginfo( 'name' ); ?></h1>
-		<p class="hbv-hero__lead">
-			<?php echo esc_html( get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : __( 'A história do Município de Boa Viagem em fatos e fotos.', 'hbv' ) ); ?>
-		</p>
-		<?php get_search_form(); ?>
+	<div class="hbv-container">
+		<div class="hbv-hero__inner">
+			<h1 class="hbv-hero__title"><?php bloginfo( 'name' ); ?></h1>
+			<p class="hbv-hero__lead">
+				<?php echo esc_html( get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : __( 'A história do Município de Boa Viagem em fatos e fotos.', 'hbv' ) ); ?>
+			</p>
+			<p class="hbv-hero__meta">
+				<?php esc_html_e( 'Acervo documental do Sertão Central do Ceará — pesquisa de Eliel Rafael da Silva Júnior.', 'hbv' ); ?>
+			</p>
+			<?php get_search_form(); ?>
+		</div>
 	</div>
 </section>
 

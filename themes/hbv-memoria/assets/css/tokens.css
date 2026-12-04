@@ -67,6 +67,8 @@
 	--hbv-chrome-bg-2: var(--hbv-couro-700);
 	--hbv-chrome-text: var(--hbv-areia-50);
 	--hbv-chrome-accent: var(--hbv-ocre-400);
+	--hbv-tab-active-bg: var(--hbv-chrome-bg);
+	--hbv-tab-active-text: var(--hbv-chrome-text);
 	--hbv-quote-bg: var(--hbv-ocre-100);
 	--hbv-quote-mark: var(--hbv-ocre-600);
 	--hbv-info-bg: var(--hbv-acude-100);
@@ -144,6 +146,8 @@
 		--hbv-focus: var(--hbv-ocre-400);
 		--hbv-chrome-bg: #140e0a;
 		--hbv-chrome-bg-2: #2b1f18;
+		--hbv-tab-active-bg: var(--hbv-accent);
+		--hbv-tab-active-text: var(--hbv-on-accent);
 		--hbv-quote-bg: #3a2b21;
 		--hbv-quote-mark: var(--hbv-ocre-400);
 		--hbv-info-bg: #1d3a47;
@@ -170,6 +174,8 @@
 	--hbv-focus: var(--hbv-ocre-400);
 	--hbv-chrome-bg: #140e0a;
 	--hbv-chrome-bg-2: #2b1f18;
+	--hbv-tab-active-bg: var(--hbv-accent);
+	--hbv-tab-active-text: var(--hbv-on-accent);
 	--hbv-quote-bg: #3a2b21;
 	--hbv-quote-mark: var(--hbv-ocre-400);
 	--hbv-info-bg: #1d3a47;

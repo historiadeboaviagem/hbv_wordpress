@@ -29,12 +29,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endif; ?>
 			<div>
 				<p class="hbv-brand__title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-				<?php if ( get_bloginfo( 'description' ) ) : ?>
+				<?php if ( ! is_front_page() && get_bloginfo( 'description' ) ) : ?>
 					<p class="hbv-brand__tagline"><?php bloginfo( 'description' ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>
-		<?php get_search_form(); ?>
+		<?php if ( ! is_front_page() ) : ?>
+			<?php get_search_form(); ?>
+		<?php endif; ?>
 		<?php hbv_theme_toggle(); ?>
 	</div>
 
