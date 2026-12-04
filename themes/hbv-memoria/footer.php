@@ -32,8 +32,8 @@ $contact     = get_page_by_path( 'fale-conosco' );
 
 		<div class="hbv-footer__bar">
 			<p>
-				&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>.
-				<?php esc_html_e( 'Textos e imagens protegidos por direitos autorais.', 'hbv' ); ?>
+				&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> —
+				<?php esc_html_e( 'Pesquisa e curadoria: Eliel Rafael da Silva Júnior. Textos e imagens protegidos por direitos autorais.', 'hbv' ); ?>
 			</p>
 			<?php
 			if ( has_nav_menu( 'footer' ) ) {

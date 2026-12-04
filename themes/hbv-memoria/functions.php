@@ -316,6 +316,118 @@ add_filter(
 );
 
 /**
+ * Remove imagem duplicada no início do corpo quando o template já exibe a imagem destacada.
+ *
+ * @param string $content Conteúdo HTML do post.
+ * @return string
+ */
+function hbv_strip_duplicate_lead_image( $content ) {
+	if ( is_admin() || ! is_singular() || ! in_the_loop() || ! is_main_query() || ! has_post_thumbnail() ) {
+		return $content;
+	}
+	$thumb_id  = (int) get_post_thumbnail_id();
+	$thumb_src = wp_get_attachment_url( $thumb_id );
+	if ( ! $thumb_id || ! $thumb_src ) {
+		return $content;
+	}
+	$stem = pathinfo( wp_parse_url( $thumb_src, PHP_URL_PATH ), PATHINFO_FILENAME );
+	$stem = preg_replace( '/-\d+x\d+$/', '', (string) $stem );
+	if ( '' === $stem ) {
+		return $content;
+	}
+
+	// Procura a primeira tag de imagem (ou link/figura envolvendo-a) nos primeiros 2500 caracteres.
+	$head = substr( $content, 0, 2500 );
+	$tail = substr( $content, 2500 );
+
+	$pattern = '/(?:<figure\b[^>]*>.*?<\/figure>|<p\b[^>]*>\s*(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*<\/a>)?\s*<\/p>|(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*<\/a>)?)/is';
+	$removed = false;
+	$head    = preg_replace_callback(
+		$pattern,
+		static function ( $m ) use ( $thumb_id, $stem, &$removed ) {
+			if ( $removed ) {
+				return $m[0];
+			}
+			$block = $m[0];
+			if ( false !== stripos( $block, 'wp-image-' . $thumb_id ) || false !== stripos( $block, $stem ) ) {
+				$removed = true;
+				return '';
+			}
+			return $block;
+		},
+		$head,
+		1
+	);
+
+	return $removed ? ( $head . $tail ) : $content;
+}
+add_filter( 'the_content', 'hbv_strip_duplicate_lead_image', 12 );
+
+/**
+ * Fallback acessível de texto alternativo (alt) para imagens destacadas sem alt cadastrado.
+ *
+ * @param array   $attr       Atributos HTML da imagem.
+ * @param WP_Post $attachment Anexo.
+ * @return array
+ */
+function hbv_fallback_attachment_alt( $attr, $attachment ) {
+	if ( ! is_admin() && isset( $attr['alt'] ) && '' === trim( (string) $attr['alt'] ) && empty( $attr['aria-hidden'] ) ) {
+		$caption = wp_get_attachment_caption( $attachment->ID );
+		$title   = $caption ? $caption : get_the_title( $attachment->ID );
+		if ( ! $title ) {
+			$title = get_the_title();
+		}
+		if ( $title ) {
+			$attr['alt'] = wp_strip_all_tags( $title );
+		}
+	}
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'hbv_fallback_attachment_alt', 10, 2 );
+
+/**
+ * Preenche alt vazio em imagens editoriais do corpo usando legenda, título do anexo ou do registro.
+ *
+ * @param string $content Conteúdo HTML do post.
+ * @return string
+ */
+function hbv_fallback_content_img_alt( $content ) {
+	if ( is_admin() || false === stripos( $content, '<img' ) ) {
+		return $content;
+	}
+	$post_title = wp_strip_all_tags( get_the_title() );
+	return preg_replace_callback(
+		'/<img\b[^>]*>/i',
+		static function ( $m ) use ( $post_title ) {
+			$tag = $m[0];
+			if ( preg_match( '/\balt\s*=\s*"([^"]+)"/i', $tag ) || preg_match( "/\balt\s*=\s*'([^']+)'/i", $tag ) ) {
+				return $tag;
+			}
+			$alt = '';
+			if ( preg_match( '/\bwp-image-(\d+)\b/', $tag, $id_match ) ) {
+				$att_id  = (int) $id_match[1];
+				$caption = wp_get_attachment_caption( $att_id );
+				$alt     = $caption ? $caption : get_the_title( $att_id );
+			}
+			if ( '' === trim( (string) $alt ) && $post_title ) {
+				/* translators: %s: título do artigo ou registro */
+				$alt = sprintf( __( 'Imagem ilustrativa de %s', 'hbv' ), $post_title );
+			}
+			if ( '' === trim( (string) $alt ) ) {
+				return $tag;
+			}
+			$safe = esc_attr( wp_strip_all_tags( $alt ) );
+			if ( preg_match( '/\balt\s*=\s*(?:""|\'\')/i', $tag ) ) {
+				return preg_replace( '/\balt\s*=\s*(?:""|\'\')/i', 'alt="' . $safe . '"', $tag, 1 );
+			}
+			return preg_replace( '/<img\b/i', '<img alt="' . $safe . '"', $tag, 1 );
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'hbv_fallback_content_img_alt', 20 );
+
+/**
  * Classes de corpo úteis.
  *
  * @param string[] $classes Classes.

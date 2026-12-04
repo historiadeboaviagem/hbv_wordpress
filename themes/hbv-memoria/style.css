@@ -404,9 +404,15 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 .hbv-badge--periodo { background: var(--hbv-quote-bg); }
 
 /* ---------- Texto corrido (artigos históricos) ---------- */
-.hbv-prose { max-width: var(--hbv-prose); font-size: var(--hbv-fs-md); }
+.hbv-prose { max-width: var(--hbv-prose); font-size: var(--hbv-fs-md); overflow-wrap: anywhere; hyphens: auto; }
 .hbv-prose > * + * { margin-top: var(--hbv-space-4); }
 .hbv-prose p { margin: 0; }
+@media (max-width: 47.999rem) {
+	.hbv-prose,
+	.hbv-prose p,
+	.hbv-prose li,
+	.hbv-prose blockquote { text-align: start !important; hyphens: none; }
+}
 .hbv-prose h2 { margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-4); border-top: var(--hbv-border-w) solid var(--hbv-border); }
 .hbv-prose h3 { margin-top: var(--hbv-space-6); }
 .hbv-prose ul, .hbv-prose ol { padding-left: 1.4rem; }
@@ -428,6 +434,8 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 .hbv-prose blockquote,
 .wp-block-quote {
 	position: relative;
+	clear: both;
+	overflow-wrap: anywhere;
 	margin: var(--hbv-space-5) 0;
 	padding: var(--hbv-space-4) var(--hbv-space-5) var(--hbv-space-4) var(--hbv-space-6);
 	background: var(--hbv-quote-bg);
@@ -552,7 +560,7 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 }
 
 /* ---------- Fontes e bibliografia ---------- */
-.hbv-fontes { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: 3px double var(--hbv-border); }
+.hbv-fontes { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: 3px double var(--hbv-border); overflow-wrap: anywhere; }
 .hbv-fontes h2 { font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
 .hbv-fontes ol { padding-left: 1.4rem; font-size: var(--hbv-fs-sm); }
 .hbv-fontes li + li { margin-top: var(--hbv-space-2); }
