@@ -320,6 +320,7 @@ function hbv_core_enviar_301( $destino, $caminho ) {
 
 /**
  * Redireciona endereços antigos: posts convertidos e arquivos de categoria.
+ * Roda antes de redirect_canonical (prioridade 10).
  */
 function hbv_core_redirecionar_antigos() {
 	/**
@@ -337,14 +338,21 @@ function hbv_core_redirecionar_antigos() {
 
 	$e_404       = is_404();
 	$e_categoria = is_category();
-	if ( ! $e_404 && ! $e_categoria ) {
+	// Anexo com o mesmo nome de um endereço antigo: sem isto o WordPress
+	// entrega a página do anexo ou redireciona para o arquivo.
+	$e_anexo = is_attachment();
+	if ( ! $e_404 && ! $e_categoria && ! $e_anexo ) {
 		return;
 	}
 
 	$caminho = hbv_core_caminho_da_requisicao();
 
-	if ( $e_404 ) {
+	if ( $e_404 || $e_anexo ) {
 		hbv_core_enviar_301( hbv_core_resolver_caminho( $caminho ), $caminho );
+	}
+
+	if ( $e_anexo ) {
+		return;
 	}
 
 	$slug = hbv_core_slug_categoria_antiga( $caminho );
