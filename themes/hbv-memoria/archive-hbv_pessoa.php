@@ -33,24 +33,26 @@ $letters = range( 'A', 'Z' );
 		</header>
 
 		<?php if ( $groups ) : ?>
-			<nav aria-label="<?php esc_attr_e( 'Índice alfabético', 'hbv' ); ?>">
-				<ul class="hbv-az">
-					<?php foreach ( $letters as $l ) : ?>
-						<li>
-							<?php if ( isset( $groups[ $l ] ) ) : ?>
-								<a href="#letra-<?php echo esc_attr( $l ); ?>"><?php echo esc_html( $l ); ?></a>
-							<?php else : ?>
-								<span aria-hidden="true"><?php echo esc_html( $l ); ?></span>
-							<?php endif; ?>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</nav>
+			<div class="hbv-index-bar">
+				<div class="hbv-filter">
+					<label for="hbv-filtro-pessoas"><?php esc_html_e( 'Filtrar por nome ou ocupação', 'hbv' ); ?></label>
+					<input type="search" id="hbv-filtro-pessoas" data-hbv-filter="#hbv-pessoas" autocomplete="off" />
+					<p class="hbv-filter__count" id="hbv-filtro-pessoas-count" aria-live="polite"></p>
+				</div>
 
-			<div class="hbv-filter">
-				<label for="hbv-filtro-pessoas"><?php esc_html_e( 'Filtrar por nome ou ocupação', 'hbv' ); ?></label>
-				<input type="search" id="hbv-filtro-pessoas" data-hbv-filter="#hbv-pessoas" autocomplete="off" />
-				<p class="hbv-filter__count" id="hbv-filtro-pessoas-count" aria-live="polite"></p>
+				<nav aria-label="<?php esc_attr_e( 'Índice alfabético', 'hbv' ); ?>">
+					<ul class="hbv-az">
+						<?php foreach ( $letters as $l ) : ?>
+							<li>
+								<?php if ( isset( $groups[ $l ] ) ) : ?>
+									<a href="#letra-<?php echo esc_attr( $l ); ?>"><?php echo esc_html( $l ); ?></a>
+								<?php else : ?>
+									<span aria-hidden="true"><?php echo esc_html( $l ); ?></span>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
 			</div>
 
 			<div id="hbv-pessoas">
