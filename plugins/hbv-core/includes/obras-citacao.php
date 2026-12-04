@@ -397,7 +397,7 @@ function hbv_obra_carregar_editor() {
 		'hbv-citar-obra',
 		$url,
 		array( 'wp-rich-text', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ),
-		'1',
+		hbv_core_asset_version( 'assets/citar-obra.js' ),
 		true
 	);
 }

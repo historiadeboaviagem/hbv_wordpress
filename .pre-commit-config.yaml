@@ -34,6 +34,12 @@ repos:
         language: system
         files: \.php$
         entry: bash -c 'for f in "$@"; do php -l "$f" >/dev/null || exit 1; done' --
+      - id: versao-dos-assets
+        name: versão dos arquivos CSS e JavaScript
+        language: system
+        pass_filenames: false
+        always_run: true
+        entry: php tools/verificar-versao-assets.php
       - id: sintaxe-completa
         name: sintaxe de todo o PHP e do JavaScript do tema
         stages: [pre-push]

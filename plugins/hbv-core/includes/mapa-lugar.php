@@ -37,13 +37,13 @@ function hbv_mapa_lugar_enqueue( $hook ) {
 	}
 
 	$base = plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/vendor/leaflet/';
-	wp_enqueue_style( 'hbv-leaflet', $base . 'leaflet.css', array(), '1.9.4' );
-	wp_enqueue_script( 'hbv-leaflet', $base . 'leaflet.js', array(), '1.9.4', true );
+	wp_enqueue_style( 'hbv-leaflet', $base . 'leaflet.css', array(), hbv_core_asset_version( 'assets/vendor/leaflet/leaflet.css' ) );
+	wp_enqueue_script( 'hbv-leaflet', $base . 'leaflet.js', array(), hbv_core_asset_version( 'assets/vendor/leaflet/leaflet.js' ), true );
 	wp_enqueue_script(
 		'hbv-mapa-lugar',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/mapa-lugar.js',
 		array( 'hbv-leaflet' ),
-		'4',
+		hbv_core_asset_version( 'assets/mapa-lugar.js' ),
 		true
 	);
 }
@@ -169,13 +169,13 @@ function hbv_mapa_publico_enqueue() {
 	}
 
 	$base = plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/vendor/leaflet/';
-	wp_enqueue_style( 'hbv-leaflet', $base . 'leaflet.css', array(), '1.9.4' );
-	wp_enqueue_script( 'hbv-leaflet', $base . 'leaflet.js', array(), '1.9.4', true );
+	wp_enqueue_style( 'hbv-leaflet', $base . 'leaflet.css', array(), hbv_core_asset_version( 'assets/vendor/leaflet/leaflet.css' ) );
+	wp_enqueue_script( 'hbv-leaflet', $base . 'leaflet.js', array(), hbv_core_asset_version( 'assets/vendor/leaflet/leaflet.js' ), true );
 	wp_enqueue_script(
 		'hbv-mapa-publico',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/mapa-publico.js',
 		array( 'hbv-leaflet' ),
-		'3',
+		hbv_core_asset_version( 'assets/mapa-publico.js' ),
 		true
 	);
 }

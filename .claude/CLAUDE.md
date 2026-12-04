@@ -17,6 +17,8 @@ Não há suíte de testes automatizados.
 ## Armadilhas
 - A raiz do repositório vai para `wp-content/` do site (`public_html/wp-content/`). **Não criar na raiz arquivo nem pasta que exista em `wp-content/` numa instalação do WordPress**: `index.php`, `uploads/`, `upgrade/`, `languages/`, `mu-plugins/`, `.htaccess`, `object-cache.php`, `advanced-cache.php`, `debug.log`. Também não colocar aqui nada do núcleo (`wp-admin/`, `wp-includes/`, `wp-config.php`).
 - Pasta nova fora de `plugins/hbv-core/` e `themes/hbv-memoria/` precisa de um `.htaccess` com `Require all denied`, porque a raiz inteira é copiada para `wp-content/`.
+- CSS e JavaScript usam `hbv_asset_version()` (tema) ou `hbv_core_asset_version()` (plugin) como versão no `wp_enqueue_*`: com número fixo o navegador fica com o arquivo antigo por dias. O `pre-commit` confere.
+- Tudo em `wp-content/` que não esteja versionado nem no `.gitignore` é apagado pelo deploy.
 - O tema chama funções do plugin: mudar a assinatura quebra o tema. Sem o plugin, `inc/compat-fallbacks.php` só substitui `hbv_post_type_defs()`, `hbv_cpts()`, `hbv_fields_for()` e `hbv_month_names()`. Qualquer outra, como `hbv_seed_terms()`, só pode ser chamada com guarda (`function_exists` ou `hbv_core_active()`).
 - A pasta do tema é `hbv-memoria`: renomear desativa o tema nos sites e perde os ajustes do Personalizador.
 

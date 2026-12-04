@@ -5,6 +5,13 @@ themes/*
 uploads/
 upgrade/
 debug.log
+# Itens do wp-content que existem só no servidor: sem estas linhas o deploy os apaga.
+/languages/
+/mu-plugins/
+/index.php
+/.htaccess
+/object-cache.php
+/advanced-cache.php
 wp-config.php
 .env
 *:Zone.Identifier

@@ -349,7 +349,7 @@ function hbv_norma_carregar_editor() {
 		'hbv-citar-norma',
 		$url,
 		array( 'wp-rich-text', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ),
-		'1',
+		hbv_core_asset_version( 'assets/citar-norma.js' ),
 		true
 	);
 }

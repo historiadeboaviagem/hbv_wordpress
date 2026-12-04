@@ -24,6 +24,19 @@ define( 'HBV_CORE_FILE', __FILE__ );
 define( 'HBV_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
 /**
+ * Versão de um arquivo estático do plugin, usada no "?ver=" da URL.
+ *
+ * Inclui a data de modificação, para o navegador não ficar com o arquivo antigo.
+ *
+ * @param string $relativo Caminho relativo à pasta do plugin.
+ * @return string
+ */
+function hbv_core_asset_version( $relativo ) {
+	$arquivo = HBV_CORE_DIR . $relativo;
+	return is_readable( $arquivo ) ? HBV_CORE_VERSION . '.' . filemtime( $arquivo ) : HBV_CORE_VERSION;
+}
+
+/**
  * Carrega o modelo de conteúdo.
  *
  * Roda em after_setup_theme, depois do functions.php do tema, por causa da
