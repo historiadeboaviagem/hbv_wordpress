@@ -13,6 +13,8 @@ repos:
       - id: detect-private-key
       - id: check-yaml
       - id: check-json
+      - id: no-commit-to-branch
+        args: [--branch, main]
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
@@ -21,6 +23,12 @@ repos:
 
   - repo: local
     hooks:
+      - id: sincronizar-remoto
+        name: sincronizar com remoto (origin/main)
+        language: system
+        pass_filenames: false
+        always_run: true
+        entry: bash -c 'git fetch origin --prune && if ! git merge-base --is-ancestor origin/main HEAD; then echo "Branch desatualizada em relacao a origin/main. Sincronize antes de commitar." >&2; exit 1; fi'
       - id: php-sintaxe
         name: sintaxe do PHP (php -l)
         language: system
