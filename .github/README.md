@@ -23,14 +23,12 @@ gitleaks git .    # segredos no histórico inteiro; o hook de commit só olha o 
 Não há testes automatizados: mudança de comportamento se confere no WordPress local, olhando o `wp-content/debug.log`.
 
 ## Implantar
-**O deploy ainda não foi testado. Não conecte este repositório a um site com conteúdo.**
-
-A intenção é o deploy por Git da Hostinger, com destino em `public_html/wp-content/`, de modo que o resultado seja `wp-content/plugins/hbv-core/` e `wp-content/themes/hbv-memoria/`. A documentação dela não diz se o deploy apaga o que não está no repositório. Antes do primeiro uso, o teste é numa instalação descartável, com backup (ver o [plano](../docs/superpowers/plans/2026-11-30-repositorio-unico.md), tarefa 6).
+O deploy automático por Git da Hostinger está configurado corretamente: o que entra na `main` é implantado em `wp-content/`, resultando em `wp-content/plugins/hbv-core/` e `wp-content/themes/hbv-memoria/`. O site que recebe o deploy deve receber o DNS e passar a ser o ambiente de produção; a partir daí, todo merge na `main` publica em produção.
 
 Como a raiz do repositório vai para `wp-content/`, não há na raiz nenhum arquivo ou pasta que exista nessa pasta numa instalação do WordPress (`index.php`, `uploads/`, `upgrade/`, `languages/`, `mu-plugins/`, `.htaccess`, `object-cache.php`, `advanced-cache.php`, `debug.log`). `.github/`, `.claude/`, `.agents/`, `.impeccable/`, `docs/` e `tools/` têm um `.htaccess` que nega o acesso.
 
 ## Fluxo de trabalho
-A `main` é a branch de integração e não aceita commits diretos: todo trabalho sai de uma branch curta e entra exclusivamente por PR no repositório remoto. Antes de commitar, sincronize local e remoto (`git fetch origin --prune` e mantenha a branch atualizada com `origin/main`). Toda branch mergeada com sucesso deve ser removida do remoto e do local. Não há branches de ambiente enquanto o deploy não estiver configurado.
+A `main` é a branch de integração e não aceita commits diretos: todo trabalho sai de uma branch curta e entra exclusivamente por PR no repositório remoto. Antes de commitar, sincronize local e remoto (`git fetch origin --prune` e mantenha a branch atualizada com `origin/main`). Toda branch mergeada com sucesso deve ser removida do remoto e do local. Não há branches de ambiente: o deploy sai da própria `main`.
 
 ## Licença
 GPL 2.0 ou posterior ([LICENSE](../LICENSE)).

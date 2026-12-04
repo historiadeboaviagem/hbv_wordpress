@@ -24,4 +24,4 @@ Não há suíte de testes automatizados.
 - **Nenhum commit direto na `main`:** toda mudança sai de uma branch curta a partir da `main` e volta exclusivamente por PR no repositório remoto.
 - **Sincronizar antes de commitar:** antes de qualquer commit, executar `git fetch origin --prune` e garantir que a branch está atualizada com `origin/main` (também verificado pelo hook `sincronizar-remoto` no `pre-commit`).
 - **Limpeza pós-merge:** toda branch mergeada com sucesso na `main` deve ser removida automaticamente no remoto e apagada localmente (`git branch -d <branch>` após atualizar a `main`).
-- Ainda não há branch de ambiente: o deploy não foi configurado.
+- Não há branch de ambiente: o deploy automático da Hostinger está configurado e sai da `main`. O site que o recebe deve virar produção com o apontamento do DNS: tratar todo merge na `main` como publicação.
