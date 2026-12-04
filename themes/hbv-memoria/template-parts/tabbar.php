@@ -146,7 +146,8 @@ if ( get_privacy_policy_url() ) {
 		<span class="hbv-sheet__title" id="hbv-sheet-title"><?php esc_html_e( 'Navegação', 'hbv' ); ?></span>
 		<button type="button" class="hbv-sheet__close" data-hbv-sheet-close><?php esc_html_e( 'Fechar', 'hbv' ); ?></button>
 	</div>
-	<?php if ( $quick_indexes ) : ?>
+	<?php /* Atalhos só sem menu principal: com ele, repetiriam itens de "Seções". */ ?>
+	<?php if ( $quick_indexes && ! $sections ) : ?>
 		<h2><?php esc_html_e( 'Índices do acervo', 'hbv' ); ?></h2>
 		<ul class="hbv-sheet__quick">
 			<?php foreach ( $quick_indexes as $qi ) : ?>

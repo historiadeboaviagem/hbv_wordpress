@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Mudado
+- Painel "Menu" do celular: os atalhos "Índices do acervo" só aparecem quando não há menu principal
+  atribuído; com menu, repetiam os itens de "Seções".
+
 ### Corrigido
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
   incluir a data de modificação do arquivo.
