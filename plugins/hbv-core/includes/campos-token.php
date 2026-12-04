@@ -45,7 +45,7 @@ function hbv_campos_token_enqueue() {
 		'hbv-campos-token',
 		plugin_dir_url( HBV_CORE_DIR . 'hbv-core.php' ) . 'assets/campos-token.js',
 		array( 'wp-element', 'wp-components' ),
-		'1',
+		hbv_core_asset_version( 'assets/campos-token.js' ),
 		true
 	);
 	wp_localize_script(

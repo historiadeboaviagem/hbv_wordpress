@@ -3,6 +3,12 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões em
 [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Corrigido
+- CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
+  incluir a data de modificação do arquivo.
+
 ## [1.3.0] - 2026-11-30
 
 Aprovado no canvas de design de 11/11/2026.

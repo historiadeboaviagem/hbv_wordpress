@@ -161,7 +161,7 @@ function hbv_lugar_carregar_editor() {
 		'hbv-citar-local',
 		$url,
 		array( 'wp-rich-text', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-api-fetch', 'wp-i18n' ),
-		'1',
+		hbv_core_asset_version( 'assets/citar-local.js' ),
 		true
 	);
 }

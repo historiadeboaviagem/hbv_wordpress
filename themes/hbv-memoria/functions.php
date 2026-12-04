@@ -116,16 +116,29 @@ function hbv_widgets_init() {
 add_action( 'widgets_init', 'hbv_widgets_init' );
 
 /**
+ * Versão de um arquivo estático do tema, usada no "?ver=" da URL.
+ *
+ * Inclui a data de modificação do arquivo: a hospedagem manda o navegador guardar
+ * CSS e JavaScript por dias, e sem isto um arquivo alterado continua com a URL antiga.
+ *
+ * @param string $arquivo Caminho completo do arquivo.
+ * @return string
+ */
+function hbv_asset_version( $arquivo ) {
+	return is_readable( $arquivo ) ? HBV_VERSION . '.' . filemtime( $arquivo ) : HBV_VERSION;
+}
+
+/**
  * Estilos e scripts. Evitar fontes e scripts de terceiros (LGPD e desempenho).
  */
 function hbv_enqueue() {
-	wp_enqueue_style( 'hbv-tokens', HBV_URI . '/assets/css/tokens.css', array(), HBV_VERSION );
-	wp_enqueue_style( 'hbv-style', get_stylesheet_uri(), array( 'hbv-tokens' ), HBV_VERSION );
+	wp_enqueue_style( 'hbv-tokens', HBV_URI . '/assets/css/tokens.css', array(), hbv_asset_version( HBV_DIR . '/assets/css/tokens.css' ) );
+	wp_enqueue_style( 'hbv-style', get_stylesheet_uri(), array( 'hbv-tokens' ), hbv_asset_version( get_stylesheet_directory() . '/style.css' ) );
 	wp_enqueue_script(
 		'hbv-main',
 		HBV_URI . '/assets/js/main.js',
 		array(),
-		HBV_VERSION,
+		hbv_asset_version( HBV_DIR . '/assets/js/main.js' ),
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',

@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Corrigido
+- CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
+  incluir a data de modificação do arquivo.
 - Endereços antigos que coincidem com o nome de um anexo voltam a levar ao conteúdo atual. Antes, o
   WordPress entregava a página do anexo ou redirecionava para o arquivo.
 

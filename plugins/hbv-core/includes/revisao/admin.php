@@ -225,7 +225,7 @@ function hbv_revisao_estilos( $hook ) {
 	if ( false === strpos( (string) $hook, 'hbv-revisao' ) ) {
 		return;
 	}
-	wp_enqueue_style( 'hbv-revisao', plugins_url( 'assets/admin-revisao.css', HBV_CORE_FILE ), array(), HBV_CORE_VERSION );
+	wp_enqueue_style( 'hbv-revisao', plugins_url( 'assets/admin-revisao.css', HBV_CORE_FILE ), array(), hbv_core_asset_version( 'assets/admin-revisao.css' ) );
 }
 add_action( 'admin_enqueue_scripts', 'hbv_revisao_estilos' );
 
