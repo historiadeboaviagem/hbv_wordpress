@@ -140,7 +140,12 @@ if ( get_privacy_policy_url() ) {
 </nav>
 
 <?php /* O painel vem depois da barra para o Tab a partir de "Menu" entrar nele. */ ?>
+<div class="hbv-sheet-backdrop" id="hbv-sheet-backdrop" hidden></div>
 <div class="hbv-sheet" id="hbv-sheet" role="region" aria-label="<?php esc_attr_e( 'Menu de seções', 'hbv' ); ?>" hidden>
+	<div class="hbv-sheet__head">
+		<span class="hbv-sheet__title"><?php esc_html_e( 'Navegação', 'hbv' ); ?></span>
+		<button type="button" class="hbv-sheet__close" data-hbv-sheet-close><?php esc_html_e( 'Fechar', 'hbv' ); ?></button>
+	</div>
 	<?php if ( $quick_indexes ) : ?>
 		<h2><?php esc_html_e( 'Índices do acervo', 'hbv' ); ?></h2>
 		<ul class="hbv-sheet__quick">

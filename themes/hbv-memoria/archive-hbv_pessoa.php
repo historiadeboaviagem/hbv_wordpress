@@ -47,7 +47,7 @@ $letters = range( 'A', 'Z' );
 								<?php if ( isset( $groups[ $l ] ) ) : ?>
 									<a href="#letra-<?php echo esc_attr( $l ); ?>"><?php echo esc_html( $l ); ?></a>
 								<?php else : ?>
-									<span aria-hidden="true"><?php echo esc_html( $l ); ?></span>
+									<span aria-disabled="true"><?php echo esc_html( $l ); ?></span>
 								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>

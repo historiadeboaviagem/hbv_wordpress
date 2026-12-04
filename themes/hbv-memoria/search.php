@@ -68,7 +68,14 @@ get_header();
 						while ( have_posts() ) :
 							the_post();
 							echo '<li>';
-							get_template_part( 'template-parts/card', null, array( 'variant' => 'hbv_pessoa' === get_post_type() ? 'pessoa' : 'default' ) );
+							get_template_part(
+								'template-parts/card',
+								null,
+								array(
+									'variant' => 'hbv_pessoa' === get_post_type() ? 'pessoa' : 'default',
+									'heading' => 'h2',
+								)
+							);
 							echo '</li>';
 						endwhile;
 						?>
