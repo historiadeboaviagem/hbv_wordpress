@@ -96,9 +96,14 @@
 	}
 
 	if ( sheet && sheetBtn ) {
+		var getFocusable = function () {
+			return Array.prototype.slice.call( sheet.querySelectorAll( 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])' ) )
+				.filter( function ( el ) { return el.offsetParent !== null; } );
+		};
 		var closeSheet = function ( returnFocus ) {
 			sheet.hidden = true;
 			if ( sheetBackdrop ) { sheetBackdrop.hidden = true; }
+			doc.body.style.overflow = '';
 			sheetBtn.setAttribute( 'aria-expanded', 'false' );
 			if ( returnFocus ) { sheetBtn.focus(); }
 		};
@@ -107,7 +112,27 @@
 			var open = sheet.hidden;
 			sheet.hidden = ! open;
 			if ( sheetBackdrop ) { sheetBackdrop.hidden = ! open; }
+			doc.body.style.overflow = open ? 'hidden' : '';
 			sheetBtn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			if ( open ) {
+				var closeControl = sheet.querySelector( '[data-hbv-sheet-close]' );
+				if ( closeControl ) { closeControl.focus(); }
+			}
+		} );
+
+		sheet.addEventListener( 'keydown', function ( e ) {
+			if ( e.key !== 'Tab' || sheet.hidden ) { return; }
+			var focusable = getFocusable();
+			if ( ! focusable.length ) { return; }
+			var first = focusable[ 0 ];
+			var last = focusable[ focusable.length - 1 ];
+			if ( e.shiftKey && doc.activeElement === first ) {
+				e.preventDefault();
+				last.focus();
+			} else if ( ! e.shiftKey && doc.activeElement === last ) {
+				e.preventDefault();
+				first.focus();
+			}
 		} );
 
 		if ( sheetBackdrop ) {
@@ -221,7 +246,7 @@
 	} );
 
 	/* ---------- Sumário automático em artigos históricos longos ---------- */
-	var articleProse = doc.querySelector( 'article .hbv-prose' );
+	var articleProse = doc.querySelector( 'article div.hbv-prose' );
 	if ( articleProse && ( doc.body.classList.contains( 'single' ) || doc.body.classList.contains( 'page' ) ) ) {
 		var headings = Array.prototype.slice.call( articleProse.querySelectorAll( 'h2, h3' ) ).filter( function ( h ) {
 			return h.textContent.trim().length > 0;
