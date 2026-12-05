@@ -32,6 +32,11 @@ function hbv_autoria_add_fields() {
 		<input type="text" name="hbv_nome_citacao" id="hbv_nome_citacao" />
 		<p class="description"><?php esc_html_e( 'Como o nome aparece nas referências, no formato SOBRENOME, Nome. Ex.: Franco, Gerarda Alves.', 'hbv' ); ?></p>
 	</div>
+	<div class="form-field">
+		<label for="hbv_autor_biografia"><?php esc_html_e( 'Biografia no acervo', 'hbv' ); ?></label>
+		<input type="text" name="hbv_autor_biografia" id="hbv_autor_biografia" />
+		<p class="description"><?php esc_html_e( 'Endereço ou ID da biografia do autor, se houver. A ficha das obras passa a ligar o nome a ela.', 'hbv' ); ?></p>
+	</div>
 	<?php
 }
 add_action( 'hbv_autoria_add_form_fields', 'hbv_autoria_add_fields' );
@@ -43,6 +48,7 @@ add_action( 'hbv_autoria_add_form_fields', 'hbv_autoria_add_fields' );
  */
 function hbv_autoria_edit_fields( $term ) {
 	$valor = get_term_meta( $term->term_id, 'hbv_nome_citacao', true );
+	$bio = hbv_autor_biografia( $term->term_id );
 	wp_nonce_field( 'hbv_autoria_meta', 'hbv_autoria_nonce' );
 	?>
 	<tr class="form-field">
@@ -50,6 +56,13 @@ function hbv_autoria_edit_fields( $term ) {
 		<td>
 			<input type="text" name="hbv_nome_citacao" id="hbv_nome_citacao" class="regular-text" value="<?php echo esc_attr( $valor ); ?>" />
 			<p class="description"><?php esc_html_e( 'Como o nome aparece nas referências, no formato SOBRENOME, Nome. Ex.: Franco, Gerarda Alves.', 'hbv' ); ?></p>
+		</td>
+	</tr>
+	<tr class="form-field">
+		<th scope="row"><label for="hbv_autor_biografia"><?php esc_html_e( 'Biografia no acervo', 'hbv' ); ?></label></th>
+		<td>
+			<input type="text" name="hbv_autor_biografia" id="hbv_autor_biografia" class="regular-text" value="<?php echo esc_attr( $bio ? get_permalink( $bio ) : '' ); ?>" />
+			<p class="description"><?php esc_html_e( 'Endereço ou ID da biografia do autor, se houver. A ficha das obras passa a ligar o nome a ela.', 'hbv' ); ?><?php echo $bio ? ' ' . esc_html( get_the_title( $bio ) ) . '.' : ''; ?></p>
 		</td>
 	</tr>
 	<?php
@@ -74,6 +87,19 @@ function hbv_autoria_salvar_campo( $term_id ) {
 	} else {
 		delete_term_meta( $term_id, 'hbv_nome_citacao' );
 	}
+	if ( ! isset( $_POST['hbv_autor_biografia'] ) ) {
+		return;
+	}
+	$informado = trim( sanitize_text_field( wp_unslash( $_POST['hbv_autor_biografia'] ) ) );
+	if ( '' === $informado ) {
+		delete_term_meta( $term_id, 'hbv_pessoa' );
+		return;
+	}
+	$bio = ctype_digit( $informado ) ? (int) $informado : url_to_postid( $informado );
+	if ( $bio && 'hbv_pessoa' === get_post_type( $bio ) ) {
+		update_term_meta( $term_id, 'hbv_pessoa', $bio );
+	}
+	// Valor que não é de uma biografia: a ligação anterior fica como está.
 }
 add_action( 'created_hbv_autoria', 'hbv_autoria_salvar_campo' );
 add_action( 'edited_hbv_autoria', 'hbv_autoria_salvar_campo' );
@@ -168,6 +194,36 @@ function hbv_obra_autores( $obra_id ) {
  */
 function hbv_obra_autores_nomes( $obra_id ) {
 	return wp_list_pluck( hbv_obra_autores_termos( $obra_id ), 'name' );
+}
+
+/**
+ * Autores para a ficha da obra, com link quando o autor tem biografia publicada.
+ *
+ * @param int $obra_id ID da obra.
+ * @return string[] HTML já escapado.
+ */
+function hbv_obra_autores_links( $obra_id ) {
+	$itens = array();
+	foreach ( hbv_obra_autores_termos( $obra_id ) as $termo ) {
+		$bio = hbv_autor_biografia( $termo->term_id );
+		if ( $bio && 'publish' === get_post_status( $bio ) ) {
+			$itens[] = '<a href="' . esc_url( get_permalink( $bio ) ) . '">' . esc_html( $termo->name ) . '</a>';
+		} else {
+			$itens[] = esc_html( $termo->name );
+		}
+	}
+	return $itens;
+}
+
+/**
+ * Biografia ligada a um autor.
+ *
+ * @param int $term_id Termo de Autoria.
+ * @return int ID da biografia ou 0.
+ */
+function hbv_autor_biografia( $term_id ) {
+	$id = (int) get_term_meta( $term_id, 'hbv_pessoa', true );
+	return ( $id > 0 && 'hbv_pessoa' === get_post_type( $id ) ) ? $id : 0;
 }
 
 /**

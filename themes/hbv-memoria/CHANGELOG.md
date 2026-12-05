@@ -6,6 +6,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Estilo das seções "Citados neste texto" e "Citado em" (`.hbv-citados`).
+- Autoria da obra com link para a biografia do autor.
+
+### Adicionado
 - Bloco "Instituições fundadas em [mês]" na página inicial e no mês de "Datas e fatos"; só aparece
   quando há instituição com mês de fundação.
 - A ficha de instituição mostra a fundação completa ou parcial, com link para o fato apontado, e a

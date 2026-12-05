@@ -3,7 +3,7 @@
  * Plugin Name:       HBV Core — Acervo História de Boa Viagem
  * Plugin URI:        https://www.historiadeboaviagem.com.br/
  * Description:       Modelo de conteúdo do acervo (biografias, lugares, logradouros, datas e fatos, obras, instituições), taxonomias de tema, período e autoria e campos da ficha. Independente do tema: trocar de tema não esconde o conteúdo.
- * Version:           0.9.0
+ * Version:           0.10.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            História de Boa Viagem
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HBV_CORE_VERSION', '0.9.0' );
+define( 'HBV_CORE_VERSION', '0.10.0' );
 define( 'HBV_CORE_FILE', __FILE__ );
 define( 'HBV_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -67,7 +67,7 @@ function hbv_core_load() {
 	require_once HBV_CORE_DIR . 'includes/citacao-publica.php';
 	require_once HBV_CORE_DIR . 'includes/citacao-formatos.php';
 	require_once HBV_CORE_DIR . 'includes/obras-citacao.php';
-	require_once HBV_CORE_DIR . 'includes/lugares-citacao.php';
+	require_once HBV_CORE_DIR . 'includes/acervo-citacao.php';
 	require_once HBV_CORE_DIR . 'includes/meta.php';
 	require_once HBV_CORE_DIR . 'includes/instituicao.php';
 	require_once HBV_CORE_DIR . 'includes/campos-token.php';

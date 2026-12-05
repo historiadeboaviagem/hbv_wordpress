@@ -32,6 +32,13 @@ Os campos da ficha de cada tipo estão em `includes/meta.php` e aparecem na API 
   ano vêm do fato, e a instituição não se repete na lista de fundações do mês. Reinaugurações e
   festejos são fatos à parte, citados no texto.
 
+## Citação de itens do acervo
+
+`[hbv_pessoa]`, `[hbv_lugar]`, `[hbv_logradouro]`, `[hbv_fato]` e `[hbv_instituicao]` aceitam
+`id` e, opcionalmente, `texto`. Ao salvar o conteúdo, os IDs citados são indexados
+(`_<tipo>_citado`), o que gera "Citados neste texto" abaixo do conteúdo e "Citado em" na página
+citada (`includes/acervo-citacao.php`). Só itens publicados viram link e entram nas listas.
+
 ## Funções usadas pelo tema
 
 O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas quebra o tema:
@@ -40,6 +47,7 @@ O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas qu
 - `hbv_taxonomy_defs()`, `hbv_seed_terms()` — taxonomias e termos padrão
 - `hbv_fields_for( $post_type )`, `hbv_month_names()` — campos da ficha
 - `hbv_fundacao_texto( $id )`, `hbv_fundacao_fato( $id )` — fundação de instituições
+- `hbv_obra_autores_nomes( $id )`, `hbv_obra_autores_links( $id )` — autoria na ficha da obra
 
 ## Instalação e atualização
 

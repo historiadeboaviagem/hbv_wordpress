@@ -5,6 +5,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- Citação no texto de biografias, logradouros, datas e fatos e instituições (`[hbv_pessoa]`,
+  `[hbv_logradouro]`, `[hbv_fato]`, `[hbv_instituicao]`), com o atributo `texto`, que passa a
+  valer também em `[hbv_lugar]`.
+- Seção "Citados neste texto" abaixo do conteúdo que cita, e "Citado em" nas páginas citadas.
+- Campo "Biografia no acervo" no autor; a ficha da obra liga o nome à biografia publicada.
+
+### Mudado
+- O botão "Citar local" do editor virou "Citar do acervo", com escolha do tipo. O texto
+  selecionado vira o texto do link.
+- A lista "Citado em" tem limite de 200 itens.
+
 ### Mudado
 - Ficha de instituição: "Fundação ou inauguração" passa a ser data no formato dd/mm/aaaa, com
   campos de dia, mês e ano (preenchidos pela data completa ou, se incompleta, à mão) e o campo
