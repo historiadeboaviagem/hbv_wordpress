@@ -5,6 +5,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- Estilo para a marcação de citação que o plugin HBV Core 0.8.0 já gera (versão do tema 1.4.0),
+  só com tokens semânticos, nos temas claro e escuro:
+  - `.hbv-referencias`: seção Referências (ABNT, sem número, recuo deslocado e filete duplo, como
+    `.hbv-fontes`);
+  - página da norma jurídica: `.hbv-norma-citacao-completa`, `.hbv-norma-ementa` (fundo
+    informativo e §, como o Texto de lei) e `.hbv-norma-links` (alvos de 44 px);
+  - listas "Citada em" e "Citado em" (`.hbv-norma-citada-em`, `.hbv-obra-citada-em`,
+    `.hbv-lugar-citado-em`) em grade, com filete de destaque;
+  - Como citar: `.hbv-citar`, `.hbv-como-citar`, `.hbv-citar-formato`, `.hbv-citar-texto` e a
+    janela `.hbv-citar-dialog`, com botões "Copiar" e "Fechar" no estilo fantasma.
+- Impressão: o botão Citar, a janela e os botões "Copiar" ficam ocultos.
+- Demonstração dos novos componentes em `docs/hbv-memoria/design-system.html`.
+
+### Corrigido
+- `button.hbv-btn--ghost` (como o botão Citar) saía preenchido, porque `button.hbv-btn` vencia
+  `.hbv-btn--ghost` na especificidade. Links com a classe não mudam.
+
 ### Mudado
 - Painel "Menu" do celular: os atalhos "Índices do acervo" só aparecem quando não há menu principal
   atribuído; com menu, repetiam os itens de "Seções".
