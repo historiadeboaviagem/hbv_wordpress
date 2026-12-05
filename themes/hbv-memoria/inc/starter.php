@@ -163,8 +163,9 @@ function hbv_starter_page( $slug ) {
 	if ( ! isset( $pages[ $slug ] ) ) {
 		return 0;
 	}
+	// get_page_by_path() também devolve anexos; rascunho conta, para não duplicar a página.
 	$existing = get_page_by_path( $slug );
-	if ( $existing ) {
+	if ( $existing && 'page' === $existing->post_type ) {
 		return (int) $existing->ID;
 	}
 	$args = array(

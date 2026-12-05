@@ -12,8 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$timeline = get_page_by_path( 'linha-do-tempo' );
-$map_page = get_page_by_path( 'mapa' );
+$timeline = hbv_pagina_publicada( 'linha-do-tempo' );
+$map_page = hbv_pagina_publicada( 'mapa' );
 
 $items = array(
 	'inicio' => array(
@@ -110,7 +110,7 @@ $render_sheet_children = static function ( $parent_id, $depth = 2 ) use ( &$menu
 /* Links de apoio, como no rodapé. */
 $extra = array();
 foreach ( array( 'fale-conosco' => __( 'Fale conosco', 'hbv' ), 'direitos-autorais' => __( 'Direitos autorais', 'hbv' ) ) as $slug => $label ) {
-	$page = get_page_by_path( $slug );
+	$page = hbv_pagina_publicada( $slug );
 	if ( $page ) {
 		$extra[ get_permalink( $page ) ] = $label;
 	}

@@ -94,7 +94,7 @@ $section_label_attr = $real_count > 0
 	<?php endif; ?>
 
 	<?php
-	$contact_page = get_page_by_path( 'fale-conosco' );
+	$contact_page = hbv_pagina_publicada( 'fale-conosco' );
 	$form_args    = array(
 		'title_reply'          => __( 'Contribua com informações', 'hbv' ),
 		'title_reply_to'       => __( 'Responder a %s', 'hbv' ),

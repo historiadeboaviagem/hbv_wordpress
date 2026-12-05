@@ -13,7 +13,7 @@ get_header();
 
 $header_image = get_header_image();
 $hero_style   = $header_image ? ' style="background-image:url(' . esc_url( $header_image ) . ')"' : '';
-$contact      = get_page_by_path( 'fale-conosco' );
+$contact      = hbv_pagina_publicada( 'fale-conosco' );
 ?>
 
 <section class="hbv-hero"<?php echo $hero_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- URL escapada acima. ?>>
@@ -53,7 +53,7 @@ $contact      = get_page_by_path( 'fale-conosco' );
 
 		<?php
 		/* O acervo em números: cada card leva ao índice correspondente. */
-		$timeline_page = get_page_by_path( 'linha-do-tempo' );
+		$timeline_page = hbv_pagina_publicada( 'linha-do-tempo' );
 		$numbers       = array(
 			array(
 				'icon' => 'person',
@@ -148,7 +148,7 @@ $contact      = get_page_by_path( 'fale-conosco' );
 		/* Linha do tempo: sete momentos. */
 		$periodos = hbv_get_periodos();
 		if ( $periodos ) :
-			$timeline = get_page_by_path( 'linha-do-tempo' );
+			$timeline = hbv_pagina_publicada( 'linha-do-tempo' );
 			?>
 			<section class="hbv-section" aria-labelledby="tempo-title">
 				<div class="hbv-section__head">
