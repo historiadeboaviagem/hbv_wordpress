@@ -5,6 +5,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Mudado
+- Ficha de instituição: "Fundação ou inauguração" passa a ser data no formato dd/mm/aaaa, com
+  campos de dia, mês e ano (preenchidos pela data completa ou, se incompleta, à mão) e o campo
+  "Fato de fundação"; "Sites e redes sociais" aceita vários endereços, só válidos.
+
+### Removido
+- Campo "Horário de funcionamento" da ficha de instituição.
+
 ### Corrigido
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
   incluir a data de modificação do arquivo.
