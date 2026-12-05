@@ -337,20 +337,41 @@ function hbv_fields_for( $post_type ) {
 				'label' => 'Telefone',
 				'type'  => 'text',
 			),
-			'horario'   => array(
-				'help' => 'Horário de funcionamento, em texto livre. Ex.: seg. a sex., 8h às 17h.',
-				'label' => 'Horário de funcionamento',
-				'type'  => 'text',
-			),
 			'site'      => array(
-				'help' => 'Endereço do site ou da rede social oficial da instituição.',
-				'label' => 'Site ou rede social',
-				'type'  => 'url',
+				'help'  => 'Sites e redes sociais oficiais, um endereço por campo, começando por http:// ou https://. Endereços inválidos não são gravados.',
+				'label' => 'Sites e redes sociais',
+				'type'  => 'urls',
 			),
 			'fundacao'  => array(
-				'help' => 'Data ou ano de fundação ou inauguração, em texto livre.',
+				'help'  => 'Data completa de fundação ou inauguração (dd/mm/aaaa). Preenche dia, mês e ano. Se não souber o dia ou o mês, deixe em branco e preencha só o que souber.',
 				'label' => 'Fundação ou inauguração',
-				'type'  => 'text',
+				'type'  => 'data_br',
+			),
+			'fundacao_dia' => array(
+				'help'  => 'Dia da fundação, se souber.',
+				'label' => 'Fundação: dia',
+				'type'  => 'number',
+				'min'   => 1,
+				'max'   => 31,
+			),
+			'fundacao_mes' => array(
+				'help'    => 'Com o mês, a instituição aparece em "Datas e fatos" daquele mês.',
+				'label'   => 'Fundação: mês',
+				'type'    => 'select',
+				'options' => hbv_month_names(),
+			),
+			'fundacao_ano' => array(
+				'help'  => 'Ano da fundação, se souber.',
+				'label' => 'Fundação: ano',
+				'type'  => 'number',
+				'min'   => 1500,
+				'max'   => 2200,
+			),
+			'fato_fundacao' => array(
+				'help'      => 'Se já existe um fato sobre a fundação, escolha-o: a data passa a vir dele e a instituição não se repete em "Datas e fatos" do mês.',
+				'label'     => 'Fato de fundação',
+				'type'      => 'post',
+				'post_type' => 'hbv_fato',
 			),
 		),
 		'hbv_norma'        => hbv_norma_campos(),
@@ -396,6 +417,8 @@ function hbv_sanitize_field( $value, $field ) {
 			return absint( $value );
 		case 'url':
 			return esc_url_raw( (string) $value );
+		case 'urls':
+			return hbv_urls_sanitizar( $value );
 		case 'data_br':
 			return hbv_data_normalizar( $value );
 		case 'geojson':
@@ -524,6 +547,14 @@ function hbv_render_meta_box( $post ) {
 				echo '<input class="widefat hbv-mascara-data" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" title="Use o formato dd/mm/aaaa" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( hbv_data_para_br( $value ) ) . '" />';
 				hbv_mascara_data_script();
 				break;
+			case 'urls':
+				hbv_urls_campo( $name, $id, (string) $value );
+				$recusados = get_transient( 'hbv_urls_recusadas_' . $post->ID );
+				if ( $recusados ) {
+					echo '<p class="description" role="alert"><strong>Endereço inválido, não gravado:</strong> ' . esc_html( implode( ', ', (array) $recusados ) ) . '</p>';
+					delete_transient( 'hbv_urls_recusadas_' . $post->ID );
+				}
+				break;
 			case 'url':
 				echo '<input class="widefat" type="url" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 				break;
@@ -580,6 +611,17 @@ function hbv_save_meta( $post_id, $post ) {
 			continue;
 		}
 		$value = hbv_sanitize_field( wp_unslash( $_POST[ $name ] ), $field );
+		if ( 'urls' === $field['type'] ) {
+			$recusados = array();
+			foreach ( hbv_urls_lista( wp_unslash( $_POST[ $name ] ) ) as $url ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validado por hbv_url_valida().
+				if ( '' === hbv_url_valida( $url ) ) {
+					$recusados[] = sanitize_text_field( $url );
+				}
+			}
+			if ( $recusados ) {
+				set_transient( 'hbv_urls_recusadas_' . $post_id, $recusados, 10 * MINUTE_IN_SECONDS );
+			}
+		}
 		if ( 'post' === $field['type'] ) {
 			$legado = hbv_relacao_texto_legado( get_post_meta( $post_id, $name, true ) );
 			if ( '' !== $legado ) {
@@ -595,9 +637,11 @@ function hbv_save_meta( $post_id, $post ) {
 		if ( '' === $value || 0 === $value ) {
 			delete_post_meta( $post_id, $name );
 		} else {
-			update_post_meta( $post_id, $name, $value );
+			update_post_meta( $post_id, $name, wp_slash( $value ) );
 		}
 	}
+	// A data completa vale sobre o que estiver nos campos de dia, mês e ano.
+	hbv_fundacao_derivar( $post_id );
 }
 add_action( 'save_post', 'hbv_save_meta', 10, 2 );
 

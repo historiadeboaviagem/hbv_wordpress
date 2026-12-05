@@ -5,6 +5,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- Bloco "Instituições fundadas em [mês]" na página inicial e no mês de "Datas e fatos"; só aparece
+  quando há instituição com mês de fundação.
+- A ficha de instituição mostra a fundação completa ou parcial, com link para o fato apontado, e a
+  lista de sites.
+
 ### Mudado
 - Painel "Menu" do celular: os atalhos "Índices do acervo" só aparecem quando não há menu principal
   atribuído; com menu, repetiam os itens de "Seções".

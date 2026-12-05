@@ -92,6 +92,7 @@ while ( have_posts() ) {
 		<?php if ( $mes_ativo && hbv_core_active() ) : ?>
 			<?php get_template_part( 'template-parts/aniversarios', null, array( 'tipo' => 'nascimento', 'mes' => $mes_ativo ) ); ?>
 			<?php get_template_part( 'template-parts/aniversarios', null, array( 'tipo' => 'falecimento', 'mes' => $mes_ativo ) ); ?>
+			<?php get_template_part( 'template-parts/fundacoes', null, array( 'mes' => $mes_ativo ) ); ?>
 		<?php endif; ?>
 
 		<?php if ( $mes_info['bibliografia'] ) : ?>

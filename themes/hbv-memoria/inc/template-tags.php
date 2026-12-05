@@ -67,6 +67,12 @@ function hbv_format_field( $value, $field ) {
 				return '<a href="' . esc_url( get_permalink( $target ) ) . '">' . esc_html( get_the_title( $target ) ) . '</a>';
 			}
 			return '';
+		case 'urls':
+			$links = array();
+			foreach ( preg_split( '/[\r\n]+/', (string) $value, -1, PREG_SPLIT_NO_EMPTY ) as $url ) {
+				$links[] = hbv_format_field( $url, array( 'type' => 'url' ) );
+			}
+			return implode( '<br>', $links );
 		case 'textarea':
 			return nl2br( esc_html( $value ) );
 		case 'lista':
@@ -121,6 +127,26 @@ function hbv_ficha( $post_id = 0 ) {
 		// Texto original da lei só aparece quando a lei ainda não é uma norma publicada.
 		if ( 'lei_texto' === $key && ( $lei_id = (int) get_post_meta( $post_id, 'hbv_lei', true ) ) && 'publish' === get_post_status( $lei_id ) ) {
 			continue;
+		}
+		// A fundação pode vir da ficha (data completa ou parcial) ou do fato apontado.
+		if ( function_exists( 'hbv_fundacao_texto' ) && 'hbv_instituicao' === get_post_type( $post_id ) ) {
+			if ( 'fato_fundacao' === $key ) {
+				continue;
+			}
+			if ( 'fundacao' === $key ) {
+				$texto = hbv_fundacao_texto( $post_id );
+				$fato  = hbv_fundacao_fato( $post_id );
+				if ( $fato ) {
+					$link  = '<a href="' . esc_url( get_permalink( $fato ) ) . '">' . esc_html__( 'ver o fato', 'hbv' ) . '</a>';
+					$texto = '' !== $texto ? esc_html( $texto ) . ' (' . $link . ')' : $link;
+				} else {
+					$texto = esc_html( $texto );
+				}
+				if ( '' !== $texto ) {
+					$rows[] = array( $field['label'], $texto );
+				}
+				continue;
+			}
 		}
 		// Dia, mês e ano separados (ex.: nascimento_dia) servem às consultas
 		// ("Nasceram em…", "Hoje na história"); a ficha mostra o campo de texto.
@@ -537,4 +563,58 @@ function hbv_get_pessoas_por_data( $tipo, $mes, $dia = 0, $limit = 400 ) {
 	);
 
 	return $items;
+}
+
+/**
+ * Instituições fundadas em um mês, pela data da própria ficha. As que apontam um fato
+ * de fundação publicado ficam de fora, porque o fato já aparece na lista do mês.
+ *
+ * @param int $mes Mês, de 1 a 12.
+ * @return array Itens com dia, title, url e ano, em ordem de dia.
+ */
+function hbv_get_fundacoes_por_mes( $mes ) {
+	$mes = absint( $mes );
+	if ( $mes < 1 || $mes > 12 || ! function_exists( 'hbv_fundacao_fato' ) ) {
+		return array();
+	}
+	$q = new WP_Query(
+		array(
+			'post_type'              => 'hbv_instituicao',
+			'post_status'            => 'publish',
+			'posts_per_page'         => 200,
+			'orderby'                => 'title',
+			'order'                  => 'ASC',
+			'no_found_rows'          => true,
+			'ignore_sticky_posts'    => true,
+			'update_post_term_cache' => false,
+			'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- limitada por posts_per_page.
+				array(
+					'key'   => 'hbv_fundacao_mes',
+					'value' => $mes,
+					'type'  => 'NUMERIC',
+				),
+			),
+		)
+	);
+	$itens = array();
+	foreach ( $q->posts as $p ) {
+		if ( hbv_fundacao_fato( $p->ID ) ) {
+			continue;
+		}
+		$itens[] = array(
+			'dia'   => (int) get_post_meta( $p->ID, 'hbv_fundacao_dia', true ),
+			'title' => get_the_title( $p ),
+			'url'   => get_permalink( $p ),
+			'ano'   => (int) get_post_meta( $p->ID, 'hbv_fundacao_ano', true ),
+		);
+	}
+	// usort do PHP 7.4 não preserva a ordem de empate: o título desempata.
+	usort(
+		$itens,
+		static function ( $a, $b ) {
+			// Sem dia vai para o fim da lista.
+			return array( $a['dia'] ? $a['dia'] : 99, $a['title'] ) <=> array( $b['dia'] ? $b['dia'] : 99, $b['title'] );
+		}
+	);
+	return $itens;
 }

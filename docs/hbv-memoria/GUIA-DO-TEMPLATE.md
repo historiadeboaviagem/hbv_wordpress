@@ -22,7 +22,7 @@ Com WP-CLI, o mesmo sem usar o painel: `wp theme install hbv-memoria.zip --activ
 | Logradouro (`hbv_logradouro`) | `/logradouros/` | Tipo, homenageado (biografia ou texto), bairro, lei de denominação, nome anterior | |
 | Data e fato (`hbv_fato`) | `/datas-e-fatos/` | Dia, mês, ano, local | |
 | Obra ou documento (`hbv_obra`) | `/obras/` | Autor, ano, editora ou veículo, link | Tipo de obra |
-| Instituição (`hbv_instituicao`) | `/instituicoes/` | Rede, endereço, bairro, telefone, horário, site, fundação | Tipo de instituição |
+| Instituição (`hbv_instituicao`) | `/instituicoes/` | Rede, endereço, telefone, sites e redes sociais (vários), fundação (data completa, ou dia, mês e ano, ou fato de fundação; com mês, entra em "Instituições fundadas em") | Tipo de instituição |
 | Artigo (post) e Página | padrão do WordPress | Fontes e bibliografia | |
 
 Em todos os tipos, incluindo posts e páginas: taxonomia **Tema** (Cultura, Economia, Educação, Saúde, Turismo...) e **Período histórico** (os sete momentos, com ano inicial e final editáveis), além do campo **Fontes e bibliografia** (uma fonte por linha).

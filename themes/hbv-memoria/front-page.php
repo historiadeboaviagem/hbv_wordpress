@@ -220,6 +220,8 @@ $contact      = hbv_pagina_publicada( 'fale-conosco' );
 			</section>
 		<?php endif; ?>
 
+		<?php get_template_part( 'template-parts/fundacoes', null, array( 'mes' => $mes_atual ) ); ?>
+
 		<?php
 		/* Nasceram neste dia: até 6 biografias (dia e mês de hoje, no fuso do site). */
 		$hoje_dia = (int) wp_date( 'j' );
