@@ -51,8 +51,9 @@ Lugares e logradouros apontam para a norma no campo `hbv_lei`.
 
 ## Ficha de instituição
 
-- **Sites e redes sociais** (`hbv_site`): vários endereços, um por linha. Só são gravados os
-  que começam por `http://` ou `https://` e têm um domínio.
+Endereço, telefone, sites e redes sociais não são campos da ficha: o endereço é citado no texto
+(com `[hbv_logradouro]`) e os contatos ficam na seção "Contato".
+
 - **Fundação ou inauguração** (`hbv_fundacao`): data completa, digitada como dd/mm/aaaa. Ela
   preenche `hbv_fundacao_dia`, `hbv_fundacao_mes` e `hbv_fundacao_ano`. Sem a data completa,
   preencha só o que se souber.

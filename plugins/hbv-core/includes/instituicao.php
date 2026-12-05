@@ -1,6 +1,6 @@
 <?php
 /**
- * Ficha de instituição: sites (vários endereços) e data de fundação.
+ * Ficha de instituição: data de fundação.
  *
  * A fundação vem dos campos da própria ficha ou, quando a ficha aponta um fato de
  * fundação publicado, do fato. Assim cada data tem uma fonte só.
@@ -10,62 +10,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
-}
-
-/**
- * Separa um campo de endereços: aceita lista ou texto com um endereço por linha.
- *
- * @param mixed $valor Valor enviado ou gravado.
- * @return string[]
- */
-function hbv_urls_lista( $valor ) {
-	$itens = is_array( $valor ) ? $valor : preg_split( '/[\r\n]+/', (string) $valor );
-	return array_values( array_filter( array_map( 'trim', array_map( 'strval', $itens ) ), 'strlen' ) );
-}
-
-/**
- * Um endereço válido tem http ou https e um domínio com ponto, sem espaços.
- *
- * @param string $url Endereço.
- * @return string Endereço limpo, ou vazio se for inválido.
- */
-function hbv_url_valida( $url ) {
-	$url = trim( (string) $url );
-	if ( ! preg_match( '#^https?://[^\s/?\#]+\.[^\s/?\#.]{2,}(?:[/?\#]\S*)?$#iu', $url ) ) {
-		return '';
-	}
-	return esc_url_raw( $url, array( 'http', 'https' ) );
-}
-
-/**
- * Sanitiza o campo de endereços: só os válidos, sem repetição, um por linha.
- *
- * @param mixed $valor Valor enviado.
- * @return string
- */
-function hbv_urls_sanitizar( $valor ) {
-	$limpos = array_filter( array_map( 'hbv_url_valida', hbv_urls_lista( $valor ) ), 'strlen' );
-	return implode( "\n", array_unique( $limpos ) );
-}
-
-/**
- * Campo de endereços na caixa de edição: um por linha, com botão para acrescentar.
- *
- * @param string $name  Nome do campo.
- * @param string $id    ID do primeiro campo.
- * @param string $valor Valor gravado.
- */
-function hbv_urls_campo( $name, $id, $valor ) {
-	$itens = hbv_urls_lista( $valor );
-	if ( ! $itens ) {
-		$itens = array( '' );
-	}
-	echo '<div class="hbv-urls">';
-	foreach ( $itens as $i => $url ) {
-		echo '<input class="widefat" style="margin-bottom:4px" type="url" id="' . esc_attr( $i ? $id . '_' . $i : $id ) . '" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( $url ) . '" placeholder="https://" aria-label="' . esc_attr( 'Endereço ' . ( $i + 1 ) ) . '" />';
-	}
-	echo '<button type="button" class="button hbv-urls-mais">Adicionar endereço</button></div>';
-	echo '<script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".hbv-urls-mais");if(!b)return;var c=b.parentNode.querySelectorAll("input"),n=c[c.length-1].cloneNode();n.value="";n.removeAttribute("id");n.setAttribute("aria-label","Endereço "+(c.length+1));b.parentNode.insertBefore(n,b);n.focus();});</script>';
 }
 
 /**

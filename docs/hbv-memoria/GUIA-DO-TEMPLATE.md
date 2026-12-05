@@ -22,7 +22,7 @@ Com WP-CLI, o mesmo sem usar o painel: `wp theme install hbv-memoria.zip --activ
 | Logradouro (`hbv_logradouro`) | `/logradouros/` | Tipo (avenida, rua, travessa, beco, estrada), homenageado (biografia), homenageado em texto (só leitura), lugar (normalmente o bairro), lei de denominação (relação com uma norma), lei em texto original (só leitura), nome anterior, tipo de localização, localização no mapa | |
 | Data e fato (`hbv_fato`) | `/datas-e-fatos/` | Dia, mês, ano | |
 | Obra ou documento (`hbv_obra`) | `/obras/` | Tipo de referência (livro, artigo, reportagem, página, tese, documento, filme, entrevista), periódico, volume, instituição, ano, editora ou veículo, cidade, link, data de acesso, edição, ISBN, páginas, tiragem, estúdio, músicas | Tipo de obra, Autoria |
-| Instituição (`hbv_instituicao`) | `/instituicoes/` | Rede, endereço, telefone, sites e redes sociais (vários), fundação (data completa, ou dia, mês e ano, ou fato de fundação; com mês, entra em "Instituições fundadas em") | Tipo de instituição |
+| Instituição (`hbv_instituicao`) | `/instituicoes/` | Rede, fundação (data completa, ou dia, mês e ano, ou fato de fundação; com mês, entra em "Instituições fundadas em") | Tipo de instituição |
 | Norma jurídica (`hbv_norma`) | `/normas/<slug>/` (sem arquivo) | Esfera, tipo, número, ano, data de publicação, ementa, complemento, fonte (manual ou automática), código na fonte oficial, página oficial, PDF oficial, observação para revisão | nenhuma |
 | Artigo (post) e Página | padrão do WordPress | nenhum | |
 
