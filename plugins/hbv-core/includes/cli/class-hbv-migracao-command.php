@@ -4706,6 +4706,10 @@ class HBV_Migracao_Command extends WP_CLI_Command {
 				$limpo = esc_url_raw( $valor );
 				break;
 
+			case 'urls':
+				$limpo = hbv_urls_sanitizar( $valor );
+				break;
+
 			case 'textarea':
 				$limpo = sanitize_textarea_field( $valor );
 				break;

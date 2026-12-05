@@ -5,11 +5,23 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- Estilo das seções "Citados neste texto" e "Citado em" (`.hbv-citados`).
+- Autoria da obra com link para a biografia do autor.
+
+### Adicionado
+- Bloco "Instituições fundadas em [mês]" na página inicial e no mês de "Datas e fatos"; só aparece
+  quando há instituição com mês de fundação.
+- A ficha de instituição mostra a fundação completa ou parcial, com link para o fato apontado, e a
+  lista de sites.
+
 ### Mudado
 - Painel "Menu" do celular: os atalhos "Índices do acervo" só aparecem quando não há menu principal
   atribuído; com menu, repetiam os itens de "Seções".
 
 ### Corrigido
+- "Lei de denominação" e "Lei ou decreto" mostravam o nome da própria página quando o campo
+  guardava o texto da lei em vez de uma norma. Agora mostram o texto.
 - Uma imagem ou um rascunho com o endereço de uma página (por exemplo `mapa`) não cria mais botão
   nem link para ela, e a "Estrutura inicial HBV" não o toma pela página.
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a

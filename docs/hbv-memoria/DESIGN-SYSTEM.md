@@ -86,13 +86,14 @@ Contêiner de 72 rem com margem lateral fluida de 16 a 32 px. Duas colunas (cont
 | Momento histórico | `.hbv-momento` | Seções por período | Faixa de anos em selo escuro |
 | Cronologia | `.hbv-cronologia` | Lista de ano e fato | Ano em destaque à esquerda |
 | Fontes e bibliografia | `.hbv-fontes` | Fim de cada conteúdo | Lista numerada, filete duplo |
+| Citados neste texto e Citado em | `.hbv-citados`, `.hbv-citados__lista` | Abaixo do conteúdo que cita e na página citada (marcação do plugin) | Filete simples, título pequeno em caixa alta, grupos por tipo, links com 44 px de altura |
 | Índice A–Z | `.hbv-az`, `.hbv-letra`, `.hbv-index` | Biografias | Letras sem itens ficam inativas; filtro por texto |
 | Lista numerada | `.hbv-numlist` | Avenidas, ruas, travessas | Em colunas, com filtro |
 | Abas de mês | `.hbv-tabs` | Datas e fatos | Atual com `aria-current` |
 | Data e fato | `.hbv-fato`, `.hbv-dia` | Evento com dia e mês | Selo escuro com dia grande |
 | Data sem dia | `.hbv-dia--mes` | Fato que vale para o mês inteiro | Selo com "mês" no lugar do dia. O selo é `aria-hidden`; a linha de meta diz "Ao longo de janeiro" |
 | Abertura do mês | `.hbv-mes-abertura` + `.hbv-basicas` | Origem do nome do mês, no topo do arquivo do mês | Reaproveita o padrão "As informações básicas"; HTML passa por `wp_kses_post` |
-| Aniversários do mês | `.hbv-aniversarios`, `.hbv-aniv`, `.hbv-aniv__grupo`, `.hbv-aniv__dia`, `.hbv-aniv__nomes`, `.hbv-aniv__ano` | "Nasceram em" e "Morreram em" agrupados por dia | Lista de definição (dia = termo, nomes = descrição); uma coluna em telas pequenas e duas a partir de 40 rem; alvos de 44 px; seção vazia não aparece |
+| Aniversários do mês | `.hbv-aniversarios`, `.hbv-aniv`, `.hbv-aniv__grupo`, `.hbv-aniv__dia`, `.hbv-aniv__nomes`, `.hbv-aniv__ano` | "Nasceram em", "Morreram em" e "Instituições fundadas em" agrupados por dia | Lista de definição (dia = termo, nomes = descrição); uma coluna em telas pequenas e duas a partir de 40 rem; alvos de 44 px; seção vazia não aparece |
 | Nasceram neste dia | `.hbv-aniv__nomes--grid`, `.hbv-aniv__data` | Até seis biografias na home | Mesma lista dos aniversários, em grade |
 | Linha do tempo | `.hbv-timeline` | Sete períodos | Linha vertical e marcadores |
 | Compartilhar | `.hbv-share` | WhatsApp, Facebook, X, e-mail, copiar link | Links simples, sem scripts externos |

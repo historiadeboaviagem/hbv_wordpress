@@ -24,10 +24,11 @@ taxonomias, para que o tema não mostre normas nas listagens, na busca e na linh
 Os campos da ficha estão em `includes/meta.php` (`hbv_fields_for()`) e, para as normas, em
 `includes/normas.php` (`hbv_norma_campos()`). Todos aparecem na API REST como meta `hbv_<campo>`.
 
-Nenhuma ficha tem campo de fontes. As fontes são citadas no texto com os shortcodes `[hbv_obra]`,
-`[hbv_norma]` e `[hbv_lugar]`, inseridos pelos botões do editor. A seção **Referências** (ABNT) é
-montada a partir das obras e normas citadas, e as páginas citadas mostram "Citada em". A meta
-antiga `hbv_fontes` só existe no conteúdo migrado. Detalhes no
+Nenhuma ficha tem campo de fontes. As fontes são citadas no texto com os shortcodes `[hbv_obra]`
+e `[hbv_norma]`, inseridos pelos botões do editor. A seção **Referências** (ABNT) é montada a partir
+das obras e normas citadas, e as páginas citadas mostram "Citada em". Os demais itens do acervo têm
+shortcodes próprios (ver [Citação de itens do acervo](#citação-de-itens-do-acervo)). A meta antiga
+`hbv_fontes` só existe no conteúdo migrado. Detalhes no
 [guia do template](../../docs/hbv-memoria/GUIA-DO-TEMPLATE.md#2-modelo-de-conteúdo).
 
 ## Normas jurídicas
@@ -48,6 +49,29 @@ O tipo `hbv_norma` guarda leis, decretos, emendas e outras normas de qualquer es
 
 Lugares e logradouros apontam para a norma no campo `hbv_lei`.
 
+## Ficha de instituição
+
+- **Sites e redes sociais** (`hbv_site`): vários endereços, um por linha. Só são gravados os
+  que começam por `http://` ou `https://` e têm um domínio.
+- **Fundação ou inauguração** (`hbv_fundacao`): data completa, digitada como dd/mm/aaaa. Ela
+  preenche `hbv_fundacao_dia`, `hbv_fundacao_mes` e `hbv_fundacao_ano`. Sem a data completa,
+  preencha só o que se souber.
+- **Fato de fundação** (`hbv_fato_fundacao`): quando aponta um fato publicado, o dia, o mês e o
+  ano vêm do fato, e a instituição não se repete na lista de fundações do mês. Reinaugurações e
+  festejos são fatos à parte, citados no texto.
+
+## Citação de itens do acervo
+
+`[hbv_pessoa]`, `[hbv_lugar]`, `[hbv_logradouro]`, `[hbv_fato]` e `[hbv_instituicao]` aceitam
+`id` e, opcionalmente, `texto`. Ao salvar o conteúdo, os IDs citados são indexados
+(`_<tipo>_citado`), o que gera "Citados neste texto" abaixo do conteúdo e "Citado em" na página
+citada (`includes/acervo-citacao.php`). Só itens publicados viram link e entram nas listas.
+
+Quando um conteúdo cita outro por shortcode (inclusive `[hbv_obra]` e `[hbv_norma]`), o
+pingback antigo que ele deixou na página citada não é mais exibido
+(`includes/pingbacks-citacao.php`). A comparação usa o endereço atual e o `_hbv_caminho_antigo`
+do remetente. Nada é apagado do banco.
+
 ## Funções usadas pelo tema
 
 O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas quebra o tema:
@@ -55,6 +79,8 @@ O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas qu
 - `hbv_post_type_defs()`, `hbv_cpts()` — tipos de conteúdo
 - `hbv_taxonomy_defs()`, `hbv_seed_terms()` — taxonomias e termos padrão
 - `hbv_fields_for( $post_type )`, `hbv_month_names()` — campos da ficha
+- `hbv_fundacao_texto( $id )`, `hbv_fundacao_fato( $id )` — fundação de instituições
+- `hbv_obra_autores_nomes( $id )`, `hbv_obra_autores_links( $id )` — autoria na ficha da obra
 
 ## Instalação e atualização
 

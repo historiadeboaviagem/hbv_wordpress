@@ -22,7 +22,7 @@ Com WP-CLI, o mesmo sem usar o painel: `wp theme install hbv-memoria.zip --activ
 | Logradouro (`hbv_logradouro`) | `/logradouros/` | Tipo (avenida, rua, travessa, beco, estrada), homenageado (biografia), homenageado em texto (só leitura), lugar (normalmente o bairro), lei de denominação (relação com uma norma), lei em texto original (só leitura), nome anterior, tipo de localização, localização no mapa | |
 | Data e fato (`hbv_fato`) | `/datas-e-fatos/` | Dia, mês, ano | |
 | Obra ou documento (`hbv_obra`) | `/obras/` | Tipo de referência (livro, artigo, reportagem, página, tese, documento, filme, entrevista), periódico, volume, instituição, ano, editora ou veículo, cidade, link, data de acesso, edição, ISBN, páginas, tiragem, estúdio, músicas | Tipo de obra, Autoria |
-| Instituição (`hbv_instituicao`) | `/instituicoes/` | Rede, endereço, telefone, horário, site, fundação | Tipo de instituição |
+| Instituição (`hbv_instituicao`) | `/instituicoes/` | Rede, endereço, telefone, sites e redes sociais (vários), fundação (data completa, ou dia, mês e ano, ou fato de fundação; com mês, entra em "Instituições fundadas em") | Tipo de instituição |
 | Norma jurídica (`hbv_norma`) | `/normas/<slug>/` (sem arquivo) | Esfera, tipo, número, ano, data de publicação, ementa, complemento, fonte (manual ou automática), código na fonte oficial, página oficial, PDF oficial, observação para revisão | nenhuma |
 | Artigo (post) e Página | padrão do WordPress | nenhum | |
 
@@ -30,17 +30,17 @@ A lista exata, com rótulos e textos de ajuda, está em `hbv_fields_for()` (`inc
 
 **Tema e período.** As taxonomias **Tema** (Cultura, Economia, Educação, Saúde, Turismo...) e **Período histórico** (os sete momentos, com ano inicial e final editáveis) valem para posts, páginas e os seis tipos do acervo. As normas ficam de fora.
 
-**Autoria.** A taxonomia `hbv_autoria` (só em obras) é a fonte única de autor para citações, referências e ficha. Cada termo pode ligar a uma biografia (`hbv_pessoa`) e ter o nome em citações bibliográficas (SOBRENOME, Nome), e cada obra define a ordem dos autores (`includes/autoria.php`).
+**Autoria.** A taxonomia `hbv_autoria` (só em obras) é a fonte única de autor para citações, referências e ficha. Cada termo pode ligar a uma biografia (`hbv_pessoa`, campo "Biografia no acervo", e a ficha da obra passa a ligar o nome a ela) e ter o nome em citações bibliográficas (SOBRENOME, Nome), e cada obra define a ordem dos autores (`includes/autoria.php`).
 
-**Fontes.** Nenhuma ficha tem campo de fontes. As fontes são citadas no próprio texto, com os botões do editor que inserem shortcodes:
+**Fontes e citações.** Nenhuma ficha tem campo de fontes. As fontes e os itens do acervo são citados no próprio texto, com os botões do editor que inserem shortcodes (plugin HBV Core 0.10.0 ou superior):
 
 | Shortcode | Resultado no texto |
 |---|---|
 | `[hbv_obra id="123" pagina="34"]` | (SOBRENOME, 2002, p. 34) |
 | `[hbv_norma id="98352"]`, com `formato="extenso"` ou `formato="completo"` | Lei nº 414/1984, Lei nº 414, de 12 de dezembro de 1984, ou a forma completa com esfera e complemento |
-| `[hbv_lugar id="123"]` | Link para o lugar, com o nome dele |
+| `[hbv_pessoa id=""]`, `[hbv_lugar id=""]`, `[hbv_logradouro id=""]`, `[hbv_fato id=""]` e `[hbv_instituicao id=""]` | Link para o item, com o título dele ou com o atributo `texto` (botão "Citar do acervo") |
 
-Ao salvar, o plugin indexa as citações (metas `_hbv_obra_citada`, `_hbv_norma_citada` e `_hbv_lugar_citado`). Nos seis tipos do acervo, a seção **Referências** (ABNT, em ordem alfabética) é montada a partir das obras e normas publicadas citadas no texto, e a revisora pode ocultá-la na caixa "Referências" do editor. A página da obra, da norma e do lugar mostra a lista "Citada em" (ou "Citado em"). Todo conteúdo do acervo também ganha o botão **Citar**, com ABNT NBR 6023 e APA 7.
+Ao salvar, o plugin indexa as citações (metas `_hbv_obra_citada`, `_hbv_norma_citada` e `_<tipo>_citado`, como `_hbv_pessoa_citado`). Nos seis tipos do acervo, a seção **Referências** (ABNT, em ordem alfabética) é montada a partir das obras e normas publicadas citadas no texto, e a revisora pode ocultá-la na caixa "Referências" do editor. A página da obra e da norma mostra a lista "Citada em". Os itens do acervo geram a seção "Citados neste texto" abaixo do conteúdo que cita e a lista "Citado em" na página citada. O pingback antigo de quem já cita a página deixa de ser exibido. Todo conteúdo do acervo também ganha o botão **Citar**, com ABNT NBR 6023 e APA 7.
 
 A meta antiga `hbv_fontes` (uma fonte por linha) não é mais editada no painel. Ela só existe no conteúdo migrado, e o tema ainda a mostra em "Fontes e bibliografia" (`hbv_fontes()` em `inc/template-tags.php`) quando está preenchida, menos nos fatos.
 
@@ -96,7 +96,7 @@ O endereço `/datas-e-fatos/?hbv_mes=N` (N de 1 a 12; o antigo `/janeiro/` redir
 
 Padrões em "História de Boa Viagem" (botão + do editor): As informações básicas, Momento histórico, Citação com fonte, Texto de lei ou decreto, Imagem histórica com legenda, Cronologia, Nota do editor e Bibliografia. Há também estilos de bloco (Citação de fonte, Texto de lei, Imagem histórica, Nota do editor). O editor mostra o texto com o mesmo visual do site e a paleta do tema.
 
-Fluxo recomendado para um artigo: escolher o tipo, preencher a ficha, aplicar tema e período, escrever com os padrões e citar as fontes no texto com os botões de citar obra e norma (a seção Referências é montada sozinha).
+Fluxo recomendado para um artigo: escolher o tipo, preencher a ficha, aplicar tema e período, escrever com os padrões e citar as fontes no texto com os botões de citar obra e norma (a seção Referências é montada sozinha). Para biografias, lugares, logradouros, datas e fatos e instituições, use o botão "Citar do acervo" (ver a seção 2). O que virar citação sai das listas manuais de referência.
 
 ## 5. Mapa do menu principal
 
