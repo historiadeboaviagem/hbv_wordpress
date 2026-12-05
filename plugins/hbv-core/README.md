@@ -14,12 +14,40 @@ Requer WordPress 6.4+ e PHP 7.4+. Testado com WordPress 7.1 e PHP 8.3 (mesmas ve
 | `hbv_lugar` (Lugar, hierárquico) | `/lugares/` | Tipo de lugar (`hbv_tipo_lugar`) |
 | `hbv_logradouro` (Logradouro) | `/logradouros/` | |
 | `hbv_fato` (Data e fato) | `/datas-e-fatos/` | |
-| `hbv_obra` (Obra ou documento) | `/obras/` | Tipo de obra (`hbv_tipo_obra`) |
+| `hbv_obra` (Obra ou documento) | `/obras/` | Tipo de obra (`hbv_tipo_obra`), Autoria (`hbv_autoria`) |
 | `hbv_instituicao` (Instituição) | `/instituicoes/` | Tipo de instituição (`hbv_tipo_instituicao`) |
+| `hbv_norma` (Norma jurídica) | `/normas/<slug>/`, sem arquivo | |
 
-Em todos os tipos, inclusive posts e páginas: **Tema** (`hbv_tema`), **Período histórico**
-(`hbv_periodo`, com ano inicial e final) e o campo **Fontes e bibliografia** (`hbv_fontes`).
-Os campos da ficha de cada tipo estão em `includes/meta.php` e aparecem na API REST.
+Nos seis primeiros tipos e em posts e páginas: **Tema** (`hbv_tema`) e **Período histórico**
+(`hbv_periodo`, com ano inicial e final). O `hbv_norma` fica fora de `hbv_cpts()` e dessas
+taxonomias, para que o tema não mostre normas nas listagens, na busca e na linha do tempo.
+Os campos da ficha estão em `includes/meta.php` (`hbv_fields_for()`) e, para as normas, em
+`includes/normas.php` (`hbv_norma_campos()`). Todos aparecem na API REST como meta `hbv_<campo>`.
+
+Nenhuma ficha tem campo de fontes. As fontes são citadas no texto com os shortcodes `[hbv_obra]`
+e `[hbv_norma]`, inseridos pelos botões do editor. A seção **Referências** (ABNT) é montada a partir
+das obras e normas citadas, e as páginas citadas mostram "Citada em". Os demais itens do acervo têm
+shortcodes próprios (ver [Citação de itens do acervo](#citação-de-itens-do-acervo)). A meta antiga
+`hbv_fontes` só existe no conteúdo migrado. Detalhes no
+[guia do template](../../docs/hbv-memoria/GUIA-DO-TEMPLATE.md#2-modelo-de-conteúdo).
+
+## Normas jurídicas
+
+O tipo `hbv_norma` guarda leis, decretos, emendas e outras normas de qualquer esfera:
+
+- `includes/normas.php`: registro do tipo, campos (esfera, tipo, número, ano, data, ementa,
+  complemento, fonte, código e páginas oficiais, observação), chave de duplicidade
+  (`hbv_norma_chave`) e a regra que passa a norma de "automática" para "manual" quando a revisora
+  edita um campo vindo da fonte.
+- `includes/normas-importacao.php`: tela **Normas jurídicas > Buscar e importar**, que consulta o
+  site da Câmara Municipal de Boa Viagem (só leitura) e importa uma norma por vez, como rascunho.
+- `includes/normas-citacao.php`: shortcode `[hbv_norma id="" formato="curto|extenso|completo"]`,
+  índice de citações (`_hbv_norma_citada`), página pública da norma e a rota
+  `GET /wp-json/hbv/v1/normas?q=` (só para quem pode editar).
+- `includes/citacao-publica.php` e `includes/citacao-formatos.php`: botão Citar (ABNT NBR 6023 e
+  APA 7) e a seção Referências.
+
+Lugares e logradouros apontam para a norma no campo `hbv_lei`.
 
 ## Ficha de instituição
 
