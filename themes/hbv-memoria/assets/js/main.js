@@ -249,8 +249,8 @@
 	var articleProse = doc.querySelector( 'article div.hbv-prose' );
 	if ( articleProse && ( doc.body.classList.contains( 'single' ) || doc.body.classList.contains( 'page' ) ) ) {
 		var headings = Array.prototype.slice.call( articleProse.querySelectorAll( 'h2, h3' ) ).filter( function ( h ) {
-			// Os grupos de "Citados neste texto" não são seções do artigo.
-			return h.textContent.trim().length > 0 && ! h.matches( '.hbv-citados h3' );
+			// Os grupos de "Citados neste texto" e os títulos de janelas (botão Citar) não são seções do artigo.
+			return h.textContent.trim().length > 0 && ! h.matches( '.hbv-citados h3' ) && ! h.closest( 'dialog' );
 		} );
 		if ( headings.length >= 3 ) {
 			var words = ( articleProse.textContent || '' ).trim().split( /\s+/ ).filter( Boolean ).length;

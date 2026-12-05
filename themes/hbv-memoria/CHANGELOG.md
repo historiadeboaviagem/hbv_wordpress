@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Corrigido
+- O sumário "Neste artigo" não lista mais "Como citar esta página", que é o título da janela do
+  botão Citar (versão do tema 1.6.1).
+
 ### Adicionado
 - Estilo para a marcação de citação que o plugin HBV Core 0.8.0 já gera (versão do tema 1.6.0),
   só com tokens semânticos, nos temas claro e escuro:
