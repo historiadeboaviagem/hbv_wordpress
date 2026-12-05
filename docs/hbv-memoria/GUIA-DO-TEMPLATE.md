@@ -67,6 +67,20 @@ O endereço `/datas-e-fatos/?hbv_mes=N` (N de 1 a 12; o antigo `/janeiro/` redir
 
 Padrões em "História de Boa Viagem" (botão + do editor): As informações básicas, Momento histórico, Citação com fonte, Texto de lei ou decreto, Imagem histórica com legenda, Cronologia, Nota do editor e Bibliografia. Há também estilos de bloco (Citação de fonte, Texto de lei, Imagem histórica, Nota do editor). O editor mostra o texto com o mesmo visual do site e a paleta do tema.
 
+### Citações no texto (plugin HBV Core 0.10.0 ou superior)
+
+| Item | Shortcode | No texto aparece |
+| --- | --- | --- |
+| Obra ou documento | `[hbv_obra id="" pagina=""]` | (SOBRENOME, ano, p. n), e a obra entra em "Referências" |
+| Norma jurídica | `[hbv_norma id="" formato=""]` | Lei nº ..., e a norma entra em "Referências" |
+| Biografia | `[hbv_pessoa id="" texto=""]` | Link com o título ou com o texto informado |
+| Lugar | `[hbv_lugar id="" texto=""]` | Idem |
+| Logradouro | `[hbv_logradouro id="" texto=""]` | Idem |
+| Data e fato | `[hbv_fato id="" texto=""]` | Idem |
+| Instituição | `[hbv_instituicao id="" texto=""]` | Idem |
+
+No editor, use o botão "Citar do acervo" para os cinco últimos. Eles montam a seção "Citados neste texto" abaixo do conteúdo e a lista "Citado em" na página citada. O que virar citação sai das listas manuais de referência.
+
 Fluxo recomendado para um artigo: escolher o tipo, preencher a ficha, aplicar tema e período, escrever com os padrões, listar as fontes no campo próprio.
 
 ## 5. Mapa do menu principal

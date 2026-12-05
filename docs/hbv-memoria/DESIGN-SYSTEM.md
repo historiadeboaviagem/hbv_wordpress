@@ -86,6 +86,7 @@ Contêiner de 72 rem com margem lateral fluida de 16 a 32 px. Duas colunas (cont
 | Momento histórico | `.hbv-momento` | Seções por período | Faixa de anos em selo escuro |
 | Cronologia | `.hbv-cronologia` | Lista de ano e fato | Ano em destaque à esquerda |
 | Fontes e bibliografia | `.hbv-fontes` | Fim de cada conteúdo | Lista numerada, filete duplo |
+| Citados neste texto e Citado em | `.hbv-citados`, `.hbv-citados__lista` | Abaixo do conteúdo que cita e na página citada (marcação do plugin) | Filete simples, título pequeno em caixa alta, grupos por tipo, links com 44 px de altura |
 | Índice A–Z | `.hbv-az`, `.hbv-letra`, `.hbv-index` | Biografias | Letras sem itens ficam inativas; filtro por texto |
 | Lista numerada | `.hbv-numlist` | Avenidas, ruas, travessas | Em colunas, com filtro |
 | Abas de mês | `.hbv-tabs` | Datas e fatos | Atual com `aria-current` |

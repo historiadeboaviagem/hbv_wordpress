@@ -3,7 +3,7 @@ Theme Name: História de Boa Viagem — Memória
 Theme URI: https://www.historiadeboaviagem.com.br/
 Author: História de Boa Viagem
 Description: Tema clássico para o acervo histórico do Município de Boa Viagem (CE). Inclui design system (tokens, componentes), templates para os tipos de conteúdo do plugin HBV Core (biografias, lugares, logradouros, datas e fatos, obras, instituições), taxonomias de tema e período, padrões de bloco para citações e fontes, e templates de índice alfabético, calendário de fatos e linha do tempo.
-Version: 1.4.0
+Version: 1.5.0
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -567,6 +567,14 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 .hbv-fontes h2 { font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
 .hbv-fontes ol { padding-left: 1.4rem; font-size: var(--hbv-fs-sm); }
 .hbv-fontes li + li { margin-top: var(--hbv-space-2); }
+
+/* Citados neste texto e Citado em */
+.hbv-citados { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: var(--hbv-border-w) solid var(--hbv-border); overflow-wrap: anywhere; }
+.hbv-citados h2 { margin-top: 0; font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
+.hbv-citados h3 { margin: var(--hbv-space-4) 0 var(--hbv-space-1); font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+.hbv-citados__lista { list-style: none; margin: 0; padding: 0; font-size: var(--hbv-fs-sm); }
+.hbv-citados__lista li { margin: 0; }
+.hbv-citados__lista a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* ---------- Cartões e grades ---------- */
 .hbv-grid { display: grid; gap: var(--hbv-space-5); grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); margin: 0; padding: 0; list-style: none; }

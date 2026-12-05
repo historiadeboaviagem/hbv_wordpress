@@ -112,9 +112,11 @@ function hbv_ficha( $post_id = 0 ) {
 	$rows    = array();
 
 	if ( 'hbv_obra' === get_post_type( $post_id ) && function_exists( 'hbv_obra_autores_nomes' ) ) {
-		$autores = hbv_obra_autores_nomes( $post_id );
+		$autores = function_exists( 'hbv_obra_autores_links' )
+			? hbv_obra_autores_links( $post_id ) // Já escapado, com link para a biografia.
+			: array_map( 'esc_html', hbv_obra_autores_nomes( $post_id ) );
 		if ( $autores ) {
-			$rows[] = array( __( 'Autoria', 'hbv' ), esc_html( implode( ', ', $autores ) ) );
+			$rows[] = array( __( 'Autoria', 'hbv' ), implode( ', ', $autores ) );
 		}
 	}
 
