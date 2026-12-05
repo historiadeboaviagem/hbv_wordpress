@@ -515,6 +515,10 @@ function hbv_render_meta_box( $post ) {
 			case 'post':
 			case 'lista':
 				echo hbv_campo_token_html( $key, $f, $post->ID, $value ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup montado com escape em hbv_campo_token_html().
+				$legado = 'post' === $f['type'] ? hbv_relacao_texto_legado( $value ) : '';
+				if ( '' !== $legado ) {
+					echo '<p class="description">Texto gravado antes: <strong>' . esc_html( $legado ) . '</strong>. Ele continua na ficha até você escolher um registro.</p>';
+				}
 				break;
 			case 'data_br':
 				echo '<input class="widefat hbv-mascara-data" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" title="Use o formato dd/mm/aaaa" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( hbv_data_para_br( $value ) ) . '" />';
@@ -541,6 +545,18 @@ function hbv_render_meta_box( $post ) {
 }
 
 /**
+ * Texto antigo guardado em um campo de relação (a migração gravou, por exemplo,
+ * o nome da lei no lugar do ID da norma).
+ *
+ * @param mixed $valor Valor gravado.
+ * @return string O texto, ou vazio se o valor for um ID ou não houver valor.
+ */
+function hbv_relacao_texto_legado( $valor ) {
+	$valor = is_string( $valor ) ? trim( $valor ) : '';
+	return ( '' === $valor || ctype_digit( $valor ) ) ? '' : $valor;
+}
+
+/**
  * Salva os campos.
  *
  * @param int     $post_id ID.
@@ -557,12 +573,25 @@ function hbv_save_meta( $post_id, $post ) {
 		return;
 	}
 
-	foreach ( hbv_fields_for( $post->post_type ) as $key => $field ) {
+	$fields = hbv_fields_for( $post->post_type );
+	foreach ( $fields as $key => $field ) {
 		$name = 'hbv_' . $key;
 		if ( ! isset( $_POST[ $name ] ) ) {
 			continue;
 		}
 		$value = hbv_sanitize_field( wp_unslash( $_POST[ $name ] ), $field );
+		if ( 'post' === $field['type'] ) {
+			$legado = hbv_relacao_texto_legado( get_post_meta( $post_id, $name, true ) );
+			if ( '' !== $legado ) {
+				if ( ! $value ) {
+					continue; // Nada escolhido: o texto antigo não pode ser apagado.
+				}
+				// Registro escolhido: o texto antigo vai para o campo de consulta, se houver.
+				if ( isset( $fields[ $key . '_texto' ] ) && '' === (string) get_post_meta( $post_id, $name . '_texto', true ) ) {
+					update_post_meta( $post_id, $name . '_texto', wp_slash( $legado ) );
+				}
+			}
+		}
 		if ( '' === $value || 0 === $value ) {
 			delete_post_meta( $post_id, $name );
 		} else {

@@ -10,6 +10,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   atribuído; com menu, repetiam os itens de "Seções".
 
 ### Corrigido
+- "Lei de denominação" e "Lei ou decreto" mostravam o nome da própria página quando o campo
+  guardava o texto da lei em vez de uma norma. Agora mostram o texto.
 - Uma imagem ou um rascunho com o endereço de uma página (por exemplo `mapa`) não cria mais botão
   nem link para ela, e a "Estrutura inicial HBV" não o toma pela página.
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
