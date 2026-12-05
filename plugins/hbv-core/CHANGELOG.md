@@ -5,9 +5,36 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Mudado
+- Um pingback deixa de ser exibido quando o remetente já cita a página por shortcode, porque
+  passa a aparecer em "Citado em". Nada é apagado do banco.
+
+### Adicionado
+- Citação no texto de biografias, logradouros, datas e fatos e instituições (`[hbv_pessoa]`,
+  `[hbv_logradouro]`, `[hbv_fato]`, `[hbv_instituicao]`), com o atributo `texto`, que passa a
+  valer também em `[hbv_lugar]`.
+- Seção "Citados neste texto" abaixo do conteúdo que cita, e "Citado em" nas páginas citadas.
+- Campo "Biografia no acervo" no autor; a ficha da obra liga o nome à biografia publicada.
+
+### Mudado
+- O botão "Citar local" do editor virou "Citar do acervo", com escolha do tipo. O texto
+  selecionado vira o texto do link.
+- A lista "Citado em" tem limite de 200 itens.
+
+### Mudado
+- Ficha de instituição: "Fundação ou inauguração" passa a ser data no formato dd/mm/aaaa, com
+  campos de dia, mês e ano (preenchidos pela data completa ou, se incompleta, à mão) e o campo
+  "Fato de fundação"; "Sites e redes sociais" aceita vários endereços, só válidos.
+
+### Removido
+- Campo "Horário de funcionamento" da ficha de instituição.
+
 ### Corrigido
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
   incluir a data de modificação do arquivo.
+- Salvar um lugar ou logradouro não apaga mais o texto da lei que a migração gravou no campo de
+  norma. A tela de edição mostra o texto; ao escolher uma norma, ele é guardado no campo
+  "texto original".
 - Endereços antigos que coincidem com o nome de um anexo voltam a levar ao conteúdo atual. Antes, o
   WordPress entregava a página do anexo ou redirecionava para o arquivo.
 

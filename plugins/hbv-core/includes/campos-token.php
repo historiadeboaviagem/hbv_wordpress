@@ -77,7 +77,7 @@ function hbv_campos_token_rotas() {
 			),
 			'callback'            => static function ( WP_REST_Request $req ) {
 				$tipo = $req->get_param( 'tipo' );
-				if ( ! in_array( $tipo, hbv_campos_token_tipos(), true ) && ! in_array( $tipo, array( 'hbv_pessoa', 'hbv_lugar', 'hbv_norma' ), true ) ) {
+				if ( ! in_array( $tipo, hbv_campos_token_tipos(), true ) && ! in_array( $tipo, array( 'hbv_pessoa', 'hbv_lugar', 'hbv_norma', 'hbv_fato' ), true ) ) {
 					return new WP_Error( 'hbv_tipo', 'Tipo inválido.', array( 'status' => 400 ) );
 				}
 				$itens = get_posts(

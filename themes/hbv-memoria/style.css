@@ -3,7 +3,7 @@ Theme Name: História de Boa Viagem — Memória
 Theme URI: https://www.historiadeboaviagem.com.br/
 Author: História de Boa Viagem
 Description: Tema clássico para o acervo histórico do Município de Boa Viagem (CE). Inclui design system (tokens, componentes), templates para os tipos de conteúdo do plugin HBV Core (biografias, lugares, logradouros, datas e fatos, obras, instituições), taxonomias de tema e período, padrões de bloco para citações e fontes, e templates de índice alfabético, calendário de fatos e linha do tempo.
-Version: 1.4.0
+Version: 1.6.0
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -570,6 +570,19 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 .hbv-fontes ol { padding-left: 1.4rem; font-size: var(--hbv-fs-sm); }
 .hbv-fontes li + li { margin-top: var(--hbv-space-2); }
 
+/* Citados neste texto e Citado em */
+.hbv-citados { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: var(--hbv-border-w) solid var(--hbv-border); overflow-wrap: anywhere; }
+/* Dentro do texto, sem o filete e o recuo que .hbv-prose dá a títulos e listas. */
+.hbv-prose .hbv-citados h2,
+.hbv-citados h2 { margin: 0 0 var(--hbv-space-3); padding-top: 0; border-top: 0; font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
+.hbv-prose .hbv-citados h3,
+.hbv-citados h3 { margin: var(--hbv-space-4) 0 var(--hbv-space-1); font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+.hbv-prose .hbv-citados__lista,
+.hbv-citados__lista { list-style: none; margin: 0; padding: 0; font-size: var(--hbv-fs-sm); }
+.hbv-prose .hbv-citados__lista li,
+.hbv-citados__lista li { margin: 0; }
+.hbv-citados__lista a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
 /* ---------- Citações do acervo (marcação do plugin HBV Core) ---------- */
 /* Referências: ABNT em ordem alfabética, sem número, com recuo deslocado. */
 .hbv-referencias { margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: 3px double var(--hbv-border); overflow-wrap: anywhere; }
@@ -595,21 +608,17 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 .hbv-norma-links { margin: 0 0 var(--hbv-space-5); font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
 .hbv-norma-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 
-/* Listas "Citada em" / "Citado em" nas páginas de obra, norma e lugar. */
+/* Listas "Citada em" nas páginas de obra e de norma. */
 .hbv-prose .hbv-norma-citada-em,
 .hbv-prose .hbv-obra-citada-em,
-.hbv-prose .hbv-lugar-citado-em,
 .hbv-norma-citada-em,
-.hbv-obra-citada-em,
-.hbv-lugar-citado-em { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--hbv-space-2) var(--hbv-space-4); margin: 0; padding: 0; list-style: none; }
+.hbv-obra-citada-em { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--hbv-space-2) var(--hbv-space-4); margin: 0; padding: 0; list-style: none; }
 .hbv-prose .hbv-norma-citada-em li,
 .hbv-prose .hbv-obra-citada-em li,
-.hbv-prose .hbv-lugar-citado-em li,
 .hbv-norma-citada-em li,
-.hbv-obra-citada-em li,
-.hbv-lugar-citado-em li { margin: 0; min-width: 0; }.hbv-norma-citada-em a,
-.hbv-obra-citada-em a,
-.hbv-lugar-citado-em a { display: flex; align-items: center; min-height: 2.75rem; padding: var(--hbv-space-2) var(--hbv-space-3); border-left: 3px solid var(--hbv-accent); background: var(--hbv-surface-alt); border-radius: 0 var(--hbv-radius-sm) var(--hbv-radius-sm) 0; overflow-wrap: anywhere; }
+.hbv-obra-citada-em li { margin: 0; min-width: 0; }
+.hbv-norma-citada-em a,
+.hbv-obra-citada-em a { display: flex; align-items: center; min-height: 2.75rem; padding: var(--hbv-space-2) var(--hbv-space-3); border-left: 3px solid var(--hbv-accent); background: var(--hbv-surface-alt); border-radius: 0 var(--hbv-radius-sm) var(--hbv-radius-sm) 0; overflow-wrap: anywhere; }
 
 /* Como citar: seção da norma, botão Citar e janela com os formatos. */
 .hbv-citar { margin-top: var(--hbv-space-6); }

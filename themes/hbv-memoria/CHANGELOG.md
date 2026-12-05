@@ -6,28 +6,35 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Adicionado
-- Estilo para a marcação de citação que o plugin HBV Core 0.8.0 já gera (versão do tema 1.4.0),
+- Estilo para a marcação de citação que o plugin HBV Core 0.8.0 já gera (versão do tema 1.6.0),
   só com tokens semânticos, nos temas claro e escuro:
   - `.hbv-referencias`: seção Referências (ABNT, sem número, recuo deslocado e filete duplo, como
     `.hbv-fontes`);
   - página da norma jurídica: `.hbv-norma-citacao-completa`, `.hbv-norma-ementa` (fundo
     informativo e §, como o Texto de lei) e `.hbv-norma-links` (alvos de 44 px);
-  - listas "Citada em" e "Citado em" (`.hbv-norma-citada-em`, `.hbv-obra-citada-em`,
-    `.hbv-lugar-citado-em`) em grade, com filete de destaque;
+  - listas "Citada em" (`.hbv-norma-citada-em`, `.hbv-obra-citada-em`) em grade, com filete de destaque;
   - Como citar: `.hbv-citar`, `.hbv-como-citar`, `.hbv-citar-formato`, `.hbv-citar-texto` e a
     janela `.hbv-citar-dialog`, com botões "Copiar" e "Fechar" no estilo fantasma.
 - Impressão: o botão Citar, a janela e os botões "Copiar" ficam ocultos.
 - Demonstração dos novos componentes em `docs/hbv-memoria/design-system.html`.
-
-### Corrigido
-- `button.hbv-btn--ghost` (como o botão Citar) saía preenchido, porque `button.hbv-btn` vencia
-  `.hbv-btn--ghost` na especificidade. Links com a classe não mudam.
+- Estilo das seções "Citados neste texto" e "Citado em" (`.hbv-citados`).
+- Autoria da obra com link para a biografia do autor.
+- Bloco "Instituições fundadas em [mês]" na página inicial e no mês de "Datas e fatos"; só aparece
+  quando há instituição com mês de fundação.
+- A ficha de instituição mostra a fundação completa ou parcial, com link para o fato apontado, e a
+  lista de sites.
 
 ### Mudado
 - Painel "Menu" do celular: os atalhos "Índices do acervo" só aparecem quando não há menu principal
   atribuído; com menu, repetiam os itens de "Seções".
 
 ### Corrigido
+- `button.hbv-btn--ghost` (como o botão Citar) saía preenchido, porque `button.hbv-btn` vencia
+  `.hbv-btn--ghost` na especificidade. Links com a classe não mudam.
+- Em "Citados neste texto" e "Citado em", o título e a lista não herdam mais o filete e o recuo
+  do texto.
+- "Lei de denominação" e "Lei ou decreto" mostravam o nome da própria página quando o campo
+  guardava o texto da lei em vez de uma norma. Agora mostram o texto.
 - Uma imagem ou um rascunho com o endereço de uma página (por exemplo `mapa`) não cria mais botão
   nem link para ela, e a "Estrutura inicial HBV" não o toma pela página.
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a

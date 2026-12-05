@@ -21,6 +21,29 @@ Em todos os tipos, inclusive posts e páginas: **Tema** (`hbv_tema`), **Período
 (`hbv_periodo`, com ano inicial e final) e o campo **Fontes e bibliografia** (`hbv_fontes`).
 Os campos da ficha de cada tipo estão em `includes/meta.php` e aparecem na API REST.
 
+## Ficha de instituição
+
+- **Sites e redes sociais** (`hbv_site`): vários endereços, um por linha. Só são gravados os
+  que começam por `http://` ou `https://` e têm um domínio.
+- **Fundação ou inauguração** (`hbv_fundacao`): data completa, digitada como dd/mm/aaaa. Ela
+  preenche `hbv_fundacao_dia`, `hbv_fundacao_mes` e `hbv_fundacao_ano`. Sem a data completa,
+  preencha só o que se souber.
+- **Fato de fundação** (`hbv_fato_fundacao`): quando aponta um fato publicado, o dia, o mês e o
+  ano vêm do fato, e a instituição não se repete na lista de fundações do mês. Reinaugurações e
+  festejos são fatos à parte, citados no texto.
+
+## Citação de itens do acervo
+
+`[hbv_pessoa]`, `[hbv_lugar]`, `[hbv_logradouro]`, `[hbv_fato]` e `[hbv_instituicao]` aceitam
+`id` e, opcionalmente, `texto`. Ao salvar o conteúdo, os IDs citados são indexados
+(`_<tipo>_citado`), o que gera "Citados neste texto" abaixo do conteúdo e "Citado em" na página
+citada (`includes/acervo-citacao.php`). Só itens publicados viram link e entram nas listas.
+
+Quando um conteúdo cita outro por shortcode (inclusive `[hbv_obra]` e `[hbv_norma]`), o
+pingback antigo que ele deixou na página citada não é mais exibido
+(`includes/pingbacks-citacao.php`). A comparação usa o endereço atual e o `_hbv_caminho_antigo`
+do remetente. Nada é apagado do banco.
+
 ## Funções usadas pelo tema
 
 O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas quebra o tema:
@@ -28,6 +51,8 @@ O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas qu
 - `hbv_post_type_defs()`, `hbv_cpts()` — tipos de conteúdo
 - `hbv_taxonomy_defs()`, `hbv_seed_terms()` — taxonomias e termos padrão
 - `hbv_fields_for( $post_type )`, `hbv_month_names()` — campos da ficha
+- `hbv_fundacao_texto( $id )`, `hbv_fundacao_fato( $id )` — fundação de instituições
+- `hbv_obra_autores_nomes( $id )`, `hbv_obra_autores_links( $id )` — autoria na ficha da obra
 
 ## Instalação e atualização
 
