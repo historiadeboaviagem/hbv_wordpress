@@ -39,6 +39,11 @@ Os campos da ficha de cada tipo estão em `includes/meta.php` e aparecem na API 
 (`_<tipo>_citado`), o que gera "Citados neste texto" abaixo do conteúdo e "Citado em" na página
 citada (`includes/acervo-citacao.php`). Só itens publicados viram link e entram nas listas.
 
+Quando um conteúdo cita outro por shortcode (inclusive `[hbv_obra]` e `[hbv_norma]`), o
+pingback antigo que ele deixou na página citada não é mais exibido
+(`includes/pingbacks-citacao.php`). A comparação usa o endereço atual e o `_hbv_caminho_antigo`
+do remetente. Nada é apagado do banco.
+
 ## Funções usadas pelo tema
 
 O tema `hbv-memoria` (1.1.0+) chama estas funções; mudar a assinatura delas quebra o tema:
