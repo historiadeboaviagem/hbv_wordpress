@@ -327,21 +327,6 @@ function hbv_fields_for( $post_type ) {
 					'mista'   => 'Mista',
 				),
 			),
-			'endereco'  => array(
-				'help' => 'Rua, número e referência para encontrar a instituição.',
-				'label' => 'Endereço',
-				'type'  => 'text',
-			),
-			'telefone'  => array(
-				'help' => 'Telefone para contato, com DDD. Ex.: (88) 3000-0000.',
-				'label' => 'Telefone',
-				'type'  => 'text',
-			),
-			'site'      => array(
-				'help'  => 'Sites e redes sociais oficiais, um endereço por campo, começando por http:// ou https://. Endereços inválidos não são gravados.',
-				'label' => 'Sites e redes sociais',
-				'type'  => 'urls',
-			),
 			'fundacao'  => array(
 				'help'  => 'Data completa de fundação ou inauguração (dd/mm/aaaa). Preenche dia, mês e ano. Se não souber o dia ou o mês, deixe em branco e preencha só o que souber.',
 				'label' => 'Fundação ou inauguração',
@@ -417,8 +402,6 @@ function hbv_sanitize_field( $value, $field ) {
 			return absint( $value );
 		case 'url':
 			return esc_url_raw( (string) $value );
-		case 'urls':
-			return hbv_urls_sanitizar( $value );
 		case 'data_br':
 			return hbv_data_normalizar( $value );
 		case 'geojson':
@@ -547,14 +530,6 @@ function hbv_render_meta_box( $post ) {
 				echo '<input class="widefat hbv-mascara-data" type="text" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" pattern="\d{2}/\d{2}/\d{4}" title="Use o formato dd/mm/aaaa" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( hbv_data_para_br( $value ) ) . '" />';
 				hbv_mascara_data_script();
 				break;
-			case 'urls':
-				hbv_urls_campo( $name, $id, (string) $value );
-				$recusados = get_transient( 'hbv_urls_recusadas_' . $post->ID );
-				if ( $recusados ) {
-					echo '<p class="description" role="alert"><strong>Endereço inválido, não gravado:</strong> ' . esc_html( implode( ', ', (array) $recusados ) ) . '</p>';
-					delete_transient( 'hbv_urls_recusadas_' . $post->ID );
-				}
-				break;
 			case 'url':
 				echo '<input class="widefat" type="url" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 				break;
@@ -611,17 +586,6 @@ function hbv_save_meta( $post_id, $post ) {
 			continue;
 		}
 		$value = hbv_sanitize_field( wp_unslash( $_POST[ $name ] ), $field );
-		if ( 'urls' === $field['type'] ) {
-			$recusados = array();
-			foreach ( hbv_urls_lista( wp_unslash( $_POST[ $name ] ) ) as $url ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validado por hbv_url_valida().
-				if ( '' === hbv_url_valida( $url ) ) {
-					$recusados[] = sanitize_text_field( $url );
-				}
-			}
-			if ( $recusados ) {
-				set_transient( 'hbv_urls_recusadas_' . $post_id, $recusados, 10 * MINUTE_IN_SECONDS );
-			}
-		}
 		if ( 'post' === $field['type'] ) {
 			$legado = hbv_relacao_texto_legado( get_post_meta( $post_id, $name, true ) );
 			if ( '' !== $legado ) {

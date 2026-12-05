@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Removido
+- Campos "Endereço", "Telefone" e "Sites e redes sociais" da ficha de instituição. O endereço é
+  citado no texto e os contatos ficam na seção "Contato". Metadados já gravados não são apagados.
+
 ### Mudado
 - Um pingback deixa de ser exibido quando o remetente já cita a página por shortcode, porque
   passa a aparecer em "Citado em". Nada é apagado do banco.
