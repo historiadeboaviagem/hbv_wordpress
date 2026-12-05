@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Mudado
+- Um pingback deixa de ser exibido quando o remetente já cita a página por shortcode, porque
+  passa a aparecer em "Citado em". Nada é apagado do banco.
+
 ### Adicionado
 - Citação no texto de biografias, logradouros, datas e fatos e instituições (`[hbv_pessoa]`,
   `[hbv_logradouro]`, `[hbv_fato]`, `[hbv_instituicao]`), com o atributo `texto`, que passa a
