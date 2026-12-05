@@ -10,6 +10,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   atribuído; com menu, repetiam os itens de "Seções".
 
 ### Corrigido
+- Uma imagem ou um rascunho com o endereço de uma página (por exemplo `mapa`) não cria mais botão
+  nem link para ela, e a "Estrutura inicial HBV" não o toma pela página.
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
   incluir a data de modificação do arquivo.
 

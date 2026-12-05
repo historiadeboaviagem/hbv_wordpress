@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $has_widgets = is_active_sidebar( 'footer-1' ) || is_active_sidebar( 'footer-2' ) || is_active_sidebar( 'footer-3' );
-$rights      = get_page_by_path( 'direitos-autorais' );
-$contact     = get_page_by_path( 'fale-conosco' );
+$rights      = hbv_pagina_publicada( 'direitos-autorais' );
+$contact     = hbv_pagina_publicada( 'fale-conosco' );
 ?>
 
 <footer class="hbv-footer" role="contentinfo">

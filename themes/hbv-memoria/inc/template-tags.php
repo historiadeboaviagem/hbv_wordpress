@@ -10,6 +10,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Página publicada pelo endereço. get_page_by_path() também devolve anexos
+ * e rascunhos, que não devem virar botão nem link.
+ *
+ * @param string $caminho Endereço da página.
+ * @return WP_Post|null
+ */
+function hbv_pagina_publicada( $caminho ) {
+	$pagina = get_page_by_path( $caminho );
+	if ( $pagina && 'page' === $pagina->post_type && 'publish' === $pagina->post_status ) {
+		return $pagina;
+	}
+	return null;
+}
+
+/**
  * Rótulo do tipo de conteúdo ("Biografia", "Lugar", "Artigo"...).
  *
  * @param int|WP_Post|null $post Conteúdo.
