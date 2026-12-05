@@ -8,6 +8,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ### Corrigido
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
   incluir a data de modificação do arquivo.
+- Salvar um lugar ou logradouro não apaga mais o texto da lei que a migração gravou no campo de
+  norma. A tela de edição mostra o texto; ao escolher uma norma, ele é guardado no campo
+  "texto original".
 - Endereços antigos que coincidem com o nome de um anexo voltam a levar ao conteúdo atual. Antes, o
   WordPress entregava a página do anexo ou redirecionava para o arquivo.
 

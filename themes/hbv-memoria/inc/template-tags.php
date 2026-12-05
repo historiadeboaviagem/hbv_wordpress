@@ -54,6 +54,14 @@ function hbv_format_field( $value, $field ) {
 			$label = preg_replace( '#^https?://(www\.)?#', '', (string) $value );
 			return '<a href="' . esc_url( $value ) . '" rel="noopener">' . esc_html( rtrim( $label, '/' ) ) . '</a>';
 		case 'post':
+			// Texto antigo, ainda sem registro escolhido: mostra o próprio texto.
+			if ( is_string( $value ) && ! ctype_digit( trim( $value ) ) ) {
+				return esc_html( $value );
+			}
+			// get_post( 0 ) devolveria o conteúdo atual.
+			if ( (int) $value <= 0 ) {
+				return '';
+			}
 			$target = get_post( (int) $value );
 			if ( $target && 'publish' === $target->post_status ) {
 				return '<a href="' . esc_url( get_permalink( $target ) ) . '">' . esc_html( get_the_title( $target ) ) . '</a>';
