@@ -85,8 +85,12 @@ Contêiner de 72 rem com margem lateral fluida de 16 a 32 px. Duas colunas (cont
 | Nota do editor | `.is-style-hbv-nota` | Esclarecimentos e convites | Fundo informativo |
 | Momento histórico | `.hbv-momento` | Seções por período | Faixa de anos em selo escuro |
 | Cronologia | `.hbv-cronologia` | Lista de ano e fato | Ano em destaque à esquerda |
-| Fontes e bibliografia | `.hbv-fontes` | Fim de cada conteúdo | Lista numerada, filete duplo |
+| Fontes e bibliografia | `.hbv-fontes` | Fim do conteúdo migrado que tem a meta antiga `hbv_fontes` | Lista numerada, filete duplo |
+| Referências | `.hbv-referencias` | Fim dos conteúdos do acervo; montada pelo plugin com as obras e normas citadas no texto | ABNT em ordem alfabética, sem número, recuo deslocado, filete duplo |
+| Norma jurídica | `.hbv-norma-citacao-completa`, `.hbv-norma-ementa`, `.hbv-norma-links` | Topo da página de uma norma (marcação do plugin) | Citação completa em fonte de título; ementa em fundo informativo com §, como o Texto de lei; links oficiais com alvos de 44 px |
+| Citada em | `.hbv-norma-citada-em`, `.hbv-obra-citada-em` | Páginas de norma e de obra: onde o item é citado | Grade de links com filete de destaque à esquerda e alvo de 44 px; o h2 que a precede segue o padrão do texto |
 | Citados neste texto e Citado em | `.hbv-citados`, `.hbv-citados__lista` | Abaixo do conteúdo que cita e na página citada (marcação do plugin) | Filete simples, título pequeno em caixa alta, grupos por tipo, links com 44 px de altura |
+| Como citar | `.hbv-citar`, `.hbv-citar-dialog`, `.hbv-como-citar`, `.hbv-citar-formato`, `.hbv-citar-texto` | Botão Citar e janela (todo o acervo); seção "Como citar esta norma" | Rótulo do formato em caixa alta; "Copiar" e "Fechar" em botão fantasma de 44 px; janela `<dialog>` com fundo `--hbv-surface` e véu `--hbv-chrome-bg`; tudo some na impressão |
 | Índice A–Z | `.hbv-az`, `.hbv-letra`, `.hbv-index` | Biografias | Letras sem itens ficam inativas; filtro por texto |
 | Lista numerada | `.hbv-numlist` | Avenidas, ruas, travessas | Em colunas, com filtro |
 | Abas de mês | `.hbv-tabs` | Datas e fatos | Atual com `aria-current` |

@@ -3,7 +3,7 @@ Theme Name: História de Boa Viagem — Memória
 Theme URI: https://www.historiadeboaviagem.com.br/
 Author: História de Boa Viagem
 Description: Tema clássico para o acervo histórico do Município de Boa Viagem (CE). Inclui design system (tokens, componentes), templates para os tipos de conteúdo do plugin HBV Core (biografias, lugares, logradouros, datas e fatos, obras, instituições), taxonomias de tema e período, padrões de bloco para citações e fontes, e templates de índice alfabético, calendário de fatos e linha do tempo.
-Version: 1.5.0
+Version: 1.6.0
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
@@ -148,11 +148,13 @@ input[type="submit"] {
 .hbv-btn:hover,
 .wp-block-button__link:hover,
 input[type="submit"]:hover { background: var(--hbv-accent-hover); border-color: var(--hbv-accent-hover); color: var(--hbv-on-accent); }
-.hbv-btn--ghost {
+.hbv-btn--ghost,
+button.hbv-btn--ghost {
 	background: transparent;
 	color: var(--hbv-accent);
 }
-.hbv-btn--ghost:hover { background: var(--hbv-surface-alt); color: var(--hbv-accent-hover); }
+.hbv-btn--ghost:hover,
+button.hbv-btn--ghost:hover { background: var(--hbv-surface-alt); color: var(--hbv-accent-hover); }
 
 label { font-weight: 600; font-size: var(--hbv-fs-sm); }
 
@@ -570,11 +572,94 @@ a.hbv-badge:hover { background: var(--hbv-accent); color: var(--hbv-on-accent); 
 
 /* Citados neste texto e Citado em */
 .hbv-citados { max-width: var(--hbv-prose); margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: var(--hbv-border-w) solid var(--hbv-border); overflow-wrap: anywhere; }
-.hbv-citados h2 { margin-top: 0; font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
+/* Dentro do texto, sem o filete e o recuo que .hbv-prose dá a títulos e listas. */
+.hbv-prose .hbv-citados h2,
+.hbv-citados h2 { margin: 0 0 var(--hbv-space-3); padding-top: 0; border-top: 0; font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
+.hbv-prose .hbv-citados h3,
 .hbv-citados h3 { margin: var(--hbv-space-4) 0 var(--hbv-space-1); font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+.hbv-prose .hbv-citados__lista,
 .hbv-citados__lista { list-style: none; margin: 0; padding: 0; font-size: var(--hbv-fs-sm); }
+.hbv-prose .hbv-citados__lista li,
 .hbv-citados__lista li { margin: 0; }
 .hbv-citados__lista a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* ---------- Citações do acervo (marcação do plugin HBV Core) ---------- */
+/* Referências: ABNT em ordem alfabética, sem número, com recuo deslocado. */
+.hbv-referencias { margin-top: var(--hbv-space-7); padding-top: var(--hbv-space-5); border-top: 3px double var(--hbv-border); overflow-wrap: anywhere; }
+.hbv-prose .hbv-referencias h2,
+.hbv-referencias h2 { margin: 0 0 var(--hbv-space-3); padding-top: 0; border-top: 0; font-size: var(--hbv-fs-lg); font-family: var(--hbv-font-body); text-transform: uppercase; letter-spacing: var(--hbv-tracking-label); color: var(--hbv-text-muted); }
+.hbv-prose .hbv-referencias ul,
+.hbv-referencias ul { margin: 0; padding: 0; list-style: none; font-size: var(--hbv-fs-sm); }
+.hbv-referencias li { padding-left: var(--hbv-space-5); text-indent: calc(-1 * var(--hbv-space-5)); }
+.hbv-referencias li + li { margin-top: var(--hbv-space-2); }
+
+/* Página da norma jurídica: citação completa, ementa e links oficiais. */
+.hbv-norma-citacao-completa { margin: 0 0 var(--hbv-space-4); font-family: var(--hbv-font-display); font-size: var(--hbv-fs-xl); line-height: var(--hbv-lh-snug); color: var(--hbv-text); }
+.hbv-norma-ementa {
+	position: relative;
+	margin: 0 0 var(--hbv-space-4);
+	padding: var(--hbv-space-4) var(--hbv-space-5) var(--hbv-space-4) calc(var(--hbv-space-5) + 1.75rem);
+	background: var(--hbv-info-bg);
+	border-radius: var(--hbv-radius-sm);
+	font-family: var(--hbv-font-body);
+	font-size: var(--hbv-fs-sm);
+}
+.hbv-norma-ementa::before { content: "§"; position: absolute; left: var(--hbv-space-4); top: var(--hbv-space-3); font-family: var(--hbv-font-display); font-size: var(--hbv-fs-2xl); line-height: 1; color: var(--hbv-link); }
+.hbv-norma-links { margin: 0 0 var(--hbv-space-5); font-size: var(--hbv-fs-sm); color: var(--hbv-text-muted); }
+.hbv-norma-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+/* Listas "Citada em" nas páginas de obra e de norma. */
+.hbv-prose .hbv-norma-citada-em,
+.hbv-prose .hbv-obra-citada-em,
+.hbv-norma-citada-em,
+.hbv-obra-citada-em { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--hbv-space-2) var(--hbv-space-4); margin: 0; padding: 0; list-style: none; }
+.hbv-prose .hbv-norma-citada-em li,
+.hbv-prose .hbv-obra-citada-em li,
+.hbv-norma-citada-em li,
+.hbv-obra-citada-em li { margin: 0; min-width: 0; }
+.hbv-norma-citada-em a,
+.hbv-obra-citada-em a { display: flex; align-items: center; min-height: 2.75rem; padding: var(--hbv-space-2) var(--hbv-space-3); border-left: 3px solid var(--hbv-accent); background: var(--hbv-surface-alt); border-radius: 0 var(--hbv-radius-sm) var(--hbv-radius-sm) 0; overflow-wrap: anywhere; }
+
+/* Como citar: seção da norma, botão Citar e janela com os formatos. */
+.hbv-citar { margin-top: var(--hbv-space-6); }
+.hbv-como-citar { margin-top: var(--hbv-space-6); padding: var(--hbv-space-4) var(--hbv-space-5); background: var(--hbv-surface-alt); border-radius: var(--hbv-radius-sm); }
+.hbv-prose .hbv-como-citar h2,
+.hbv-prose .hbv-citar-dialog h2,
+.hbv-como-citar h2,
+.hbv-citar-dialog h2 { margin: 0 0 var(--hbv-space-2); padding-top: 0; border-top: 0; font-size: var(--hbv-fs-lg); }
+.hbv-citar-formato { margin-top: var(--hbv-space-4); }
+.hbv-citar-formato strong { display: block; font-size: var(--hbv-fs-xs); letter-spacing: var(--hbv-tracking-label); text-transform: uppercase; color: var(--hbv-text-muted); }
+.hbv-prose .hbv-citar-texto,
+.hbv-citar-texto { margin: var(--hbv-space-1) 0 var(--hbv-space-2); font-size: var(--hbv-fs-sm); overflow-wrap: anywhere; }
+.hbv-citar-formato button,
+.hbv-citar-dialog button:not(.hbv-btn) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.4rem 1rem;
+	border: var(--hbv-border-w) solid var(--hbv-accent);
+	border-radius: var(--hbv-radius-md);
+	background: transparent;
+	color: var(--hbv-accent);
+	font: 600 var(--hbv-fs-sm)/1.2 var(--hbv-font-body);
+	cursor: pointer;
+	transition: background var(--hbv-dur-1) var(--hbv-ease);
+}
+.hbv-citar-formato button:hover,
+.hbv-citar-dialog button:not(.hbv-btn):hover { background: var(--hbv-bg); color: var(--hbv-accent-hover); }
+.hbv-citar-dialog {
+	width: min(40rem, calc(100vw - 2 * var(--hbv-gutter)));
+	max-height: 85vh;
+	overflow: auto;
+	padding: var(--hbv-space-5);
+	background: var(--hbv-surface);
+	color: var(--hbv-text);
+	border: var(--hbv-border-w) solid var(--hbv-border);
+	border-radius: var(--hbv-radius-md);
+	box-shadow: var(--hbv-shadow-2);
+}
+.hbv-citar-dialog::backdrop { background: var(--hbv-chrome-bg); opacity: 0.6; }
+.hbv-citar-dialog .description { font-size: var(--hbv-fs-xs); color: var(--hbv-text-muted); }
 
 /* ---------- Cartões e grades ---------- */
 .hbv-grid { display: grid; gap: var(--hbv-space-5); grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); margin: 0; padding: 0; list-style: none; }
@@ -1010,7 +1095,8 @@ a.page-numbers:hover { background: var(--hbv-surface-alt); }
 @media print {
 	body { background: #fff; color: #000; font-size: 11pt; }
 	.hbv-navbar, .hbv-header .hbv-search, .hbv-footer, .hbv-sidebar, .hbv-share, .hbv-totop, .hbv-tabbar, .hbv-sheet, .hbv-theme,
-	.hbv-postnav, .hbv-comments, .hbv-breadcrumbs, .hbv-skip { display: none !important; }
+	.hbv-postnav, .hbv-comments, .hbv-breadcrumbs, .hbv-skip, .hbv-citar, .hbv-citar-formato button { display: none !important; }
+	.hbv-como-citar, .hbv-norma-ementa { background: none; }
 	.hbv-layout--sidebar { display: block; }
 	.hbv-prose { max-width: none; }
 	a { color: #000; text-decoration: underline; }
