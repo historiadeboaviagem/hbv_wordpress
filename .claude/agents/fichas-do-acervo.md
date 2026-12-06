@@ -43,3 +43,4 @@ Dia, mês e ano separados; deixe em branco o que não se sabe. Datas por extenso
 - 5 de dezembro de 2026: não há campo para padroeiro, dia da festa ou paróquia; ficam no texto.
 - 5 de dezembro de 2026: endereço antigo de rua pode redirecionar para uma foto em vez do logradouro. Confira o destino e registre para a etapa de logradouros.
 - 6 de dezembro de 2026: informação da ficha que aparece no texto (por exemplo rede privada nas capelas) pode ser proposta para preenchimento; indicação de fato de fundação no texto gera proposta de nova ficha em Datas e fatos, criada só com o sim do Renato. Nada é inventado: só o que o texto informa.
+- 6 de dezembro de 2026, fundação: só preencha com data que o texto dê como fundação ou inauguração. "Início da década de 1980" não preenche campo. Primeira atividade com ano exato (por exemplo a primeira missa, em 1986) vira fato à parte, proposto e criado só com o sim do Renato.
