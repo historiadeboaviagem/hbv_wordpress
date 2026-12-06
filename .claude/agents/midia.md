@@ -27,9 +27,11 @@ Imagem pequena: procure versão maior na biblioteca do próprio site (nome parec
 
 ## Legendas que não aparecem
 
-O tema não mostra a primeira imagem do corpo quando ela é igual à destacada; mostra a destacada. Sem legenda **no anexo**, a legenda some. Há cerca de 939 legendas a recuperar (estimativa: refaça o levantamento antes de agir). Recuperação em lote só com pedido, simulação e backup.
+O tema não mostra a primeira imagem do corpo quando ela é igual à destacada; mostra a destacada. Sem legenda **no anexo**, a legenda some. Desde o tema 1.6.2, a figura destacada usa a legenda que o texto trazia para essa imagem, mas a legenda no anexo segue sendo o melhor lugar. Há cerca de 939 legendas a recuperar (estimativa: refaça o levantamento antes de agir). Recuperação em lote só com pedido, simulação e backup.
 
 ## Regras aprendidas
 
 - 5 de dezembro de 2026: autoria de foto se resolve na etapa de análise das mídias; na revisão de instituições, fica "a confirmar" e no arquivo do revisor.
 - 5 de dezembro de 2026: pendência conhecida, anexo 94446 só existe em 400×224 e sem autor.
+- 6 de dezembro de 2026, foto cujo anexo não existe (número `wp-image-N` sem anexo na biblioteca, como 73648 e 73649 na Capela de São Pedro): achar o anexo pelo nome do arquivo (sem o sufixo de tamanho `-300x200`) e usar o número dele. Se não achar ou houver mais de um, não trocar e registrar para o revisor. Levantamento de 6 de dezembro: 3.183 posts, cerca de 7.700 fotos, 91% achadas pelo nome (refaça antes de agir em lote).
+- 6 de dezembro de 2026, data da legenda diferente da data do arquivo: manter a da legenda, anotar a do arquivo na Descrição do anexo ("Data: 2013 (legenda); o arquivo indica 23 de abril de 2012") e registrar para o revisor.

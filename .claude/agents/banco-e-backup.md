@@ -39,3 +39,4 @@ Excluir pingbacks do banco só com pedido explícito, depois de exportar os come
 ## Regras aprendidas
 
 - 5 de dezembro de 2026: a migração deixou `_hbv_migracao` repetido em muitos posts e contagens de termos erradas; limpar só com pedido e dump.
+- 6 de dezembro de 2026, pingbacks: o filtro do plugin só os esconde na exibição e não apaga nada; o backup de um post não guarda comentários, mas o dump do banco guarda. Apagar só com pedido do Renato e exportando antes os comentários e seus metadados.

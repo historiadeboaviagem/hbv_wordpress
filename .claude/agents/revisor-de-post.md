@@ -67,4 +67,6 @@ Ordem usada no piloto: abertura e citações do acervo; foto; relações (instit
 
 - 6 de dezembro de 2026: fonte que é página do próprio site usa `formato="fonte"` (ver `regras-comuns.md`, Citações no texto); conferir se o trecho está na página citada.
 - 5 de dezembro de 2026, piloto (post 54738): o bloco de citação do tema desenha uma aspa; texto citado que já começa com aspas as mostra repetidas.
-- 5 de dezembro de 2026, observado no post 10737 (Capela de São Pedro, Poço da Pedra), ainda não revisado: a seção de estrutura usa o nome de outra capela. Conferir nomes copiados entre fichas parecidas.
+- 5 de dezembro de 2026, observado no post 10737 (Capela de São Pedro, Poço da Pedra), ainda não revisado: a seção de estrutura usa o nome de outra capela. Fica no arquivo do revisor; o agente não procura cópias entre fichas (decisão do Renato em 6 de dezembro de 2026).
+- 6 de dezembro de 2026, pingbacks que o post envia: o agente não altera nem apaga pingbacks (o filtro do plugin só os esconde na exibição). No relatório, lista as páginas citadas que passam a mostrar o post em "Citado em". Apagar só com pedido do Renato, exportando os comentários antes (o backup do post não guarda comentários).
+- 6 de dezembro de 2026: fonte externa sem ficha de obra e fonte que é página do próprio site: ver `regras-comuns.md`. A conferência depois de gravar é feita só contra o texto antigo do mesmo post.
