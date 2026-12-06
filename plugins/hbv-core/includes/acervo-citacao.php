@@ -207,7 +207,7 @@ function hbv_acervo_lista_html( $posts, $classe ) {
  * @return string
  */
 function hbv_acervo_citados_conteudo( $conteudo ) {
-	if ( ! is_singular() || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
+	if ( doing_filter( 'get_the_excerpt' ) || ! is_singular() || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
 		return $conteudo;
 	}
 	$grupos = hbv_acervo_citados( get_the_ID() );
@@ -230,7 +230,7 @@ add_filter( 'the_content', 'hbv_acervo_citados_conteudo', 24 );
  * @return string
  */
 function hbv_acervo_citado_em_conteudo( $conteudo ) {
-	if ( ! is_singular( array_keys( hbv_acervo_citaveis() ) ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
+	if ( doing_filter( 'get_the_excerpt' ) || ! is_singular( array_keys( hbv_acervo_citaveis() ) ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
 		return $conteudo;
 	}
 	$citadoras = hbv_acervo_citado_em( get_the_ID() );

@@ -291,7 +291,7 @@ function hbv_obra_citada_em( $obra_id ) {
  * @return string
  */
 function hbv_obra_conteudo( $conteudo ) {
-	if ( ! is_singular( 'hbv_obra' ) || ! in_the_loop() || ! is_main_query() ) {
+	if ( doing_filter( 'get_the_excerpt' ) || ! is_singular( 'hbv_obra' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $conteudo;
 	}
 	$id    = get_the_ID();

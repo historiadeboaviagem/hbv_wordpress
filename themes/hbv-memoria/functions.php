@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HBV_VERSION', '1.6.1' );
+define( 'HBV_VERSION', '1.6.2' );
 define( 'HBV_DIR', get_template_directory() );
 define( 'HBV_URI', get_template_directory_uri() );
 
@@ -329,6 +329,45 @@ add_filter(
 );
 
 /**
+ * Legenda da imagem do início do corpo que o tema removeu por ser a imagem destacada.
+ * Sem argumento, devolve a legenda guardada; com texto, guarda.
+ *
+ * @param string|null $set Legenda a guardar.
+ * @return string
+ */
+function hbv_lead_image_caption( $set = null ) {
+	static $caption = '';
+	if ( null !== $set ) {
+		$caption = (string) $set;
+	}
+	return $caption;
+}
+
+/**
+ * Legenda da imagem destacada: a do anexo ou, se vazia, a que o texto trazia para a mesma imagem.
+ * Chamar depois de montar o conteúdo (hbv_content_with_lead_caption).
+ *
+ * @return string
+ */
+function hbv_featured_caption() {
+	$caption = (string) get_the_post_thumbnail_caption();
+	return '' !== $caption ? $caption : hbv_lead_image_caption();
+}
+
+/**
+ * Monta o conteúdo do post antes da imagem destacada, para que a legenda da imagem removida
+ * do corpo já esteja disponível quando o template desenhar a figura.
+ *
+ * @return string HTML do conteúdo.
+ */
+function hbv_content_with_lead_caption() {
+	hbv_lead_image_caption( '' );
+	ob_start();
+	the_content();
+	return (string) ob_get_clean();
+}
+
+/**
  * Remove imagem duplicada no início do corpo quando o template já exibe a imagem destacada.
  *
  * @param string $content Conteúdo HTML do post.
@@ -364,6 +403,9 @@ function hbv_strip_duplicate_lead_image( $content ) {
 			$block = $m[0];
 			if ( false !== stripos( $block, 'wp-image-' . $thumb_id ) || false !== stripos( $block, $stem ) ) {
 				$removed = true;
+				if ( preg_match( '/<figcaption\b[^>]*>(.*?)<\/figcaption>/is', $block, $cap ) ) {
+					hbv_lead_image_caption( trim( wp_strip_all_tags( $cap[1] ) ) );
+				}
 				return '';
 			}
 			return $block;

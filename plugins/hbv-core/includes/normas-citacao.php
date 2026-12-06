@@ -183,7 +183,7 @@ function hbv_norma_citada_em( $norma_id ) {
  * @return string
  */
 function hbv_norma_conteudo( $conteudo ) {
-	if ( ! is_singular( hbv_norma_slug() ) || ! in_the_loop() || ! is_main_query() ) {
+	if ( doing_filter( 'get_the_excerpt' ) || ! is_singular( hbv_norma_slug() ) || ! in_the_loop() || ! is_main_query() ) {
 		return $conteudo;
 	}
 	$id = get_the_ID();

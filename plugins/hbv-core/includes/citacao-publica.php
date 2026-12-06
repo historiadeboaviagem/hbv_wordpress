@@ -135,7 +135,8 @@ function hbv_referencias_html( $id ) {
  * @return string
  */
 function hbv_citacao_conteudo( $conteudo ) {
-	if ( ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+	// Não acrescenta nada quando o texto é montado para um resumo (cartões de "Veja também", listas).
+	if ( doing_filter( 'get_the_excerpt' ) || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
 		return $conteudo;
 	}
 	$id    = get_the_ID();
