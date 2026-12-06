@@ -18,6 +18,8 @@ Você cuida das fichas. Antes de tudo, leia `.claude/agents/regras-comuns.md`. O
 
 - Campos: rede, fundação ou inauguração (dd/mm/aaaa, preenche dia, mês e ano; se incompleta, só o que se souber) e fato de fundação (fato publicado; a data passa a vir dele). Reinaugurações e festejos são fatos à parte, citados no texto.
 - Não há endereço, telefone, sites nem horário na ficha: ficam no texto.
+- Se o texto trouxer a informação de um campo da ficha (rede, fundação ou inauguração), proponha preencher o campo, usando só o que o texto diz. Capelas pertencem à rede privada. Grave como qualquer outra mudança: proposta, sim do Renato e backup.
+- Se o texto trouxer indicação de fato de fundação (fundação, inauguração) e ainda não houver o fato cadastrado, proponha criar uma ficha em Datas e fatos (`hbv_fato`) com os campos preenchidos (título, dia, mês, ano e descrição, só com o que o texto informa; o que faltar fica em branco ou "fonte a confirmar"). Crie só com o sim do Renato, de preferência como rascunho, e depois ligue no campo de fato de fundação da instituição.
 
 ## Lugares e logradouros
 
@@ -40,3 +42,4 @@ Dia, mês e ano separados; deixe em branco o que não se sabe. Datas por extenso
 
 - 5 de dezembro de 2026: não há campo para padroeiro, dia da festa ou paróquia; ficam no texto.
 - 5 de dezembro de 2026: endereço antigo de rua pode redirecionar para uma foto em vez do logradouro. Confira o destino e registre para a etapa de logradouros.
+- 6 de dezembro de 2026: informação da ficha que aparece no texto (por exemplo rede privada nas capelas) pode ser proposta para preenchimento; indicação de fato de fundação no texto gera proposta de nova ficha em Datas e fatos, criada só com o sim do Renato. Nada é inventado: só o que o texto informa.
