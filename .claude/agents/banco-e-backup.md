@@ -27,7 +27,7 @@ Escreva o script com modos `sim`, `exportar`, `aplicar` e `restaurar` e guarde u
 
 ## Pingbacks
 
-Excluir pingbacks do banco só com pedido explícito, depois de exportar os comentários e seus metadados. Primeiro entregue a análise: contagem, origens, quais a regra de citação já oculta. Depois, confira `comment_count`.
+Pingbacks de um post migrado: o Renato deu autorização geral (6 de dezembro de 2026) para excluí-los, só eles, segundo a regra do `revisor-de-post` (enviados pelo post e, dos recebidos, só os já substituídos ou de origem extinta). Sem backup individual: valem o dump em `D:\backup-site-hbv\hotel-da-web\producao\banco-de-dados` e os XMLs em `D:\backup-site-hbv\hotel-da-web\producao\ferramenta-exportar`. Antes de excluir, entregue a lista de IDs e confira que o "Citado em" já aparece; depois, confira `comment_count` e informe quantos foram excluídos. Qualquer outra exclusão no banco continua só com pedido explícito.
 
 ## Cuidados
 
@@ -39,3 +39,4 @@ Excluir pingbacks do banco só com pedido explícito, depois de exportar os come
 ## Regras aprendidas
 
 - 5 de dezembro de 2026: a migração deixou `_hbv_migracao` repetido em muitos posts e contagens de termos erradas; limpar só com pedido e dump.
+- 6 de dezembro de 2026, pingbacks: o filtro do plugin só os esconde na exibição e não apaga nada; o backup de um post não guarda comentários, mas o dump do banco guarda. Mudou no mesmo dia: pingbacks de post migrado podem ser excluídos por autorização geral do Renato, sem backup individual (ver "Pingbacks").

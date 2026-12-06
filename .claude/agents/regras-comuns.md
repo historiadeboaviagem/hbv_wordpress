@@ -71,3 +71,7 @@ Pendência em ficha de obra, autor, data e fato ou logradouro que **não influen
 ## Regras aprendidas
 
 Acrescente aqui o que vale para todos, com data e origem.
+
+- 6 de dezembro de 2026, fonte externa sem ficha de obra (por exemplo uma página da Wikipédia citada no texto): não cadastrar como obra nem alterar o trecho. Registrar no arquivo do revisor, com as alternativas (linha de fonte dentro do bloco de citação, seção "Fontes externas" ou um shortcode novo), e seguir.
+- 6 de dezembro de 2026, fonte que é página do próprio site: `formato="fonte"` (ver "Citações no texto"). Antes de trocar, conferir se o trecho está na página citada; se não estiver, registrar para o revisor.
+- 6 de dezembro de 2026, conferência depois de gravar: compare o texto salvo (Hostinger) apenas com o texto antigo do mesmo post, guardado no backup, para ver que nada se perdeu nem mudou sem querer. Divergência vai para o revisor. Não compare com outras fichas para achar cópia ou nome esquecido.
