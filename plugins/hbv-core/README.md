@@ -64,7 +64,9 @@ Endereço, telefone, sites e redes sociais não são campos da ficha: o endereç
 ## Citação de itens do acervo
 
 `[hbv_pessoa]`, `[hbv_lugar]`, `[hbv_logradouro]`, `[hbv_fato]` e `[hbv_instituicao]` aceitam
-`id` e, opcionalmente, `texto`. Ao salvar o conteúdo, os IDs citados são indexados
+`id` e, opcionalmente, `texto` (link com o nome) ou `formato="fonte"`, que mostra
+"(SOBRENOME, ano)" de quem assina a página citada (ano da publicação) e coloca a página na seção
+Referências, como obras e normas. Ao salvar o conteúdo, os IDs citados são indexados
 (`_<tipo>_citado`), o que gera "Citados neste texto" abaixo do conteúdo e "Citado em" na página
 citada (`includes/acervo-citacao.php`). Só itens publicados viram link e entram nas listas.
 

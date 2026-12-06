@@ -59,6 +59,7 @@ foreach ( $ids as $id ) {
 
 - `[hbv_obra id="" pagina=""]` e `[hbv_norma id="" formato="curto|extenso|completo"]` geram a seção Referências.
 - `[hbv_pessoa]`, `[hbv_lugar]`, `[hbv_logradouro]`, `[hbv_fato]` e `[hbv_instituicao]` aceitam `id` e `texto`. Geram "Citados neste texto" e "Citado em".
+- **Fonte que é página do próprio site:** use `formato="fonte"` (por exemplo `[hbv_pessoa id="52376" formato="fonte"]`). Mostra "(SOBRENOME, ano)", com o sobrenome de quem assina a página e o ano de publicação dela, e a página entra em Referências. Não digite autor, ano, endereço nem data de acesso à mão. Antes de trocar, confira se o trecho citado está mesmo na página citada: se estiver, siga; se não estiver, não troque e registre no arquivo do revisor. Se o ano da página não bater com o que o texto traz, registre também.
 - Destino em rascunho aparece só como texto, sem link. Item citado sem ficha pode virar ficha em rascunho, com pedido do Renato.
 
 ## Arquivo do revisor

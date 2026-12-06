@@ -1,6 +1,9 @@
 /**
- * Botão "Citar do acervo" no editor de blocos: escolhe o tipo, busca pelo nome e
- * insere o shortcode no ponto do cursor. O texto selecionado vira o texto do link.
+ * Botões de citar itens do acervo no editor de blocos: um para cada tipo (biografia, lugar,
+ * logradouro, data e fato, instituição), no mesmo padrão de "Citar obra" e "Citar norma".
+ * Busca pelo nome e insere o shortcode no ponto do cursor. O formato "Link com o nome" usa o
+ * texto selecionado como texto do link; o formato "Fonte" insere (SOBRENOME, ano) e leva a
+ * página para a seção Referências.
  *
  * Sem JSX e sem etapa de build.
  *
@@ -24,22 +27,31 @@
 	var Spinner = wp.components.Spinner;
 
 	var TIPOS = [
-		{ value: 'hbv_pessoa', label: __('Biografia', 'hbv') },
-		{ value: 'hbv_lugar', label: __('Lugar', 'hbv') },
-		{ value: 'hbv_logradouro', label: __('Logradouro', 'hbv') },
-		{ value: 'hbv_fato', label: __('Data e fato', 'hbv') },
-		{ value: 'hbv_instituicao', label: __('Instituição', 'hbv') }
+		{ value: 'hbv_pessoa', curto: 'pessoa', titulo: __('Citar biografia', 'hbv'), icone: 'admin-users' },
+		{ value: 'hbv_lugar', curto: 'lugar', titulo: __('Citar lugar', 'hbv'), icone: 'location' },
+		{ value: 'hbv_logradouro', curto: 'logradouro', titulo: __('Citar logradouro', 'hbv'), icone: 'location-alt' },
+		{ value: 'hbv_fato', curto: 'fato', titulo: __('Citar data e fato', 'hbv'), icone: 'calendar-alt' },
+		{ value: 'hbv_instituicao', curto: 'instituicao', titulo: __('Citar instituição', 'hbv'), icone: 'building' }
+	];
+
+	var FORMATOS = [
+		{ value: 'nome', label: __('Link com o nome', 'hbv') },
+		{ value: 'fonte', label: __('Fonte: (SOBRENOME, ano)', 'hbv') }
 	];
 
 	// Aspas e colchetes quebrariam o shortcode.
-	function montarCodigo(tipo, id, texto) {
+	function montarCodigo(tipo, id, texto, formato) {
+		if (formato === 'fonte') {
+			return '[' + tipo + ' id="' + id + '" formato="fonte"]';
+		}
 		var limpo = texto.replace(/["\[\]]/g, '').trim();
 		return '[' + tipo + ' id="' + id + '"' + (limpo ? ' texto="' + limpo + '"' : '') + ']';
 	}
 
 	function Painel(props) {
-		var estadoTipo = useState('hbv_pessoa');
-		var tipo = estadoTipo[0], setTipo = estadoTipo[1];
+		var tipo = props.tipo;
+		var estadoFormato = useState('nome');
+		var formato = estadoFormato[0], setFormato = estadoFormato[1];
 		var estadoTexto = useState(props.selecionado);
 		var texto = estadoTexto[0], setTexto = estadoTexto[1];
 		var busca = useState(props.selecionado);
@@ -66,14 +78,6 @@
 		}, [tipo, q]);
 
 		var children = [
-			el(SelectControl, {
-				key: 'tipo',
-				label: __('Tipo', 'hbv'),
-				value: tipo,
-				options: TIPOS,
-				onChange: setTipo,
-				__nextHasNoMarginBottom: true
-			}),
 			el(TextControl, {
 				key: 'busca',
 				label: __('Buscar pelo nome', 'hbv'),
@@ -81,15 +85,29 @@
 				onChange: setQ,
 				__nextHasNoMarginBottom: true
 			}),
-			el(TextControl, {
+			el(SelectControl, {
+				key: 'formato',
+				label: __('Formato', 'hbv'),
+				value: formato,
+				options: FORMATOS,
+				onChange: setFormato,
+				__nextHasNoMarginBottom: true
+			})
+		];
+
+		if (formato === 'nome') {
+			children.push(el(TextControl, {
 				key: 'texto',
 				label: __('Texto do link (opcional)', 'hbv'),
 				help: __('Em branco, aparece o título do item.', 'hbv'),
 				value: texto,
 				onChange: setTexto,
 				__nextHasNoMarginBottom: true
-			})
-		];
+			}));
+		} else {
+			children.push(el('p', { key: 'ajuda-fonte', className: 'description' },
+				__('Aparece (SOBRENOME, ano), de quem assina a página citada, com link. A página entra em Referências.', 'hbv')));
+		}
 
 		if (loading) {
 			children.push(el(Spinner, { key: 'sp' }));
@@ -101,7 +119,7 @@
 			children.push(el(Button, {
 				key: item.id,
 				variant: 'secondary',
-				onClick: function () { props.onInserir(montarCodigo(tipo, item.id, texto)); },
+				onClick: function () { props.onInserir(montarCodigo(tipo, item.id, texto, formato)); },
 				style: { display: 'block', width: '100%', textAlign: 'left', margin: '6px 0', whiteSpace: 'normal', height: 'auto', minHeight: '44px' }
 			}, item.titulo + (item.status !== 'publish' ? ' · ' + __('rascunho', 'hbv') : '')));
 		});
@@ -109,33 +127,38 @@
 		return el(Fragment, null, children);
 	}
 
-	function BotaoCitarAcervo(props) {
-		var aberto = useState(false);
-		var open = aberto[0], setOpen = aberto[1];
+	function criarBotao(def) {
+		return function (props) {
+			var aberto = useState(false);
+			var open = aberto[0], setOpen = aberto[1];
 
-		return el(Fragment, null,
-			el(RichTextToolbarButton, {
-				icon: 'admin-links',
-				title: __('Citar do acervo', 'hbv'),
-				onClick: function () { setOpen(true); }
-			}),
-			open && el(Modal, {
-				title: __('Citar do acervo', 'hbv'),
-				onRequestClose: function () { setOpen(false); }
-			}, el(Painel, {
-				selecionado: wp.richText.getTextContent(wp.richText.slice(props.value)),
-				onInserir: function (codigo) {
-					props.onChange(wp.richText.insert(props.value, codigo));
-					setOpen(false);
-				}
-			}))
-		);
+			return el(Fragment, null,
+				el(RichTextToolbarButton, {
+					icon: def.icone,
+					title: def.titulo,
+					onClick: function () { setOpen(true); }
+				}),
+				open && el(Modal, {
+					title: def.titulo,
+					onRequestClose: function () { setOpen(false); }
+				}, el(Painel, {
+					tipo: def.value,
+					selecionado: wp.richText.getTextContent(wp.richText.slice(props.value)),
+					onInserir: function (codigo) {
+						props.onChange(wp.richText.insert(props.value, codigo));
+						setOpen(false);
+					}
+				}))
+			);
+		};
 	}
 
-	wp.richText.registerFormatType('hbv/citar-acervo', {
-		title: __('Citar do acervo', 'hbv'),
-		tagName: 'span',
-		className: 'hbv-citar-acervo',
-		edit: BotaoCitarAcervo
+	TIPOS.forEach(function (def) {
+		wp.richText.registerFormatType('hbv/citar-' + def.curto, {
+			title: def.titulo,
+			tagName: 'span',
+			className: 'hbv-citar-' + def.curto,
+			edit: criarBotao(def)
+		});
 	});
 })(window.wp);
