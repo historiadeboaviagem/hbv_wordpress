@@ -6,6 +6,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## [Não lançado]
 
 ### Corrigido
+- A legenda da foto que o tema tira do corpo por ser a imagem destacada não some mais: quando o
+  anexo não tem legenda, a figura destacada usa a que o texto trazia (versão do tema 1.6.2).
 - O sumário "Neste artigo" não lista mais "Como citar esta página", que é o título da janela do
   botão Citar (versão do tema 1.6.1).
 

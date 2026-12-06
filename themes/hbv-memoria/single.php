@@ -27,11 +27,16 @@ get_header();
 							<?php hbv_posted_on(); ?>
 						</header>
 
+						<?php
+						/* O corpo é montado antes: assim a legenda de uma foto removida dele (por ser a destacada) chega à figura. */
+						$hbv_corpo   = hbv_content_with_lead_caption();
+						$hbv_legenda = hbv_featured_caption();
+						?>
 						<?php if ( has_post_thumbnail() ) : ?>
 							<figure class="hbv-prose">
 								<?php the_post_thumbnail( 'large' ); ?>
-								<?php if ( get_the_post_thumbnail_caption() ) : ?>
-									<figcaption><?php echo esc_html( get_the_post_thumbnail_caption() ); ?></figcaption>
+								<?php if ( '' !== $hbv_legenda ) : ?>
+									<figcaption><?php echo esc_html( $hbv_legenda ); ?></figcaption>
 								<?php endif; ?>
 							</figure>
 						<?php endif; ?>
@@ -40,7 +45,7 @@ get_header();
 
 						<div class="hbv-prose">
 							<?php
-							the_content();
+							echo $hbv_corpo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- saída de the_content(), já filtrada.
 							wp_link_pages();
 							?>
 						</div>

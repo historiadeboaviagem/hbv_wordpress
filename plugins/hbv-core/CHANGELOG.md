@@ -34,6 +34,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Campo "Horário de funcionamento" da ficha de instituição.
 
 ### Corrigido
+- O resumo dos cartões ("Veja também", listas) trazia o texto da janela do botão Citar, as
+  referências e as seções "Citados neste texto" e "Citado em". Esses acréscimos não entram mais
+  quando o texto é montado para um resumo (versão do plugin 0.12.1).
 - CSS e JavaScript alterados chegam ao navegador sem esperar o cache vencer: o `?ver=` passa a
   incluir a data de modificação do arquivo.
 - Salvar um lugar ou logradouro não apaga mais o texto da lei que a migração gravou no campo de
