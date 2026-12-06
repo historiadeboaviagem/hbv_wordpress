@@ -130,7 +130,12 @@ function hbv_apa_ponto( $trecho ) {
  * @return string
  */
 function hbv_post_apa( $id ) {
-	return HBV_SITE_NOME . '. (' . get_the_date( 'Y', $id ) . '). ' . rtrim( get_the_title( $id ), '.' ) . '. ' . get_permalink( $id );
+	$autor = hbv_autor_da_pagina( $id );
+	if ( ! $autor ) {
+		return HBV_SITE_NOME . '. (' . get_the_date( 'Y', $id ) . '). ' . rtrim( get_the_title( $id ), '.' ) . '. ' . get_permalink( $id );
+	}
+	$entrada = hbv_apa_autor( $autor['sobrenome'] . ( '' !== $autor['prenomes'] ? ', ' . $autor['prenomes'] : '' ) );
+	return $entrada . ' (' . get_the_date( 'Y', $id ) . '). ' . rtrim( get_the_title( $id ), '.' ) . '. ' . HBV_SITE_NOME . '. ' . get_permalink( $id );
 }
 
 /**

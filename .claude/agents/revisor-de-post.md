@@ -65,5 +65,6 @@ Ordem usada no piloto: abertura e citações do acervo; foto; relações (instit
 
 ## Regras aprendidas
 
+- 6 de dezembro de 2026: fonte que é página do próprio site usa `formato="fonte"` (ver `regras-comuns.md`, Citações no texto); conferir se o trecho está na página citada.
 - 5 de dezembro de 2026, piloto (post 54738): o bloco de citação do tema desenha uma aspa; texto citado que já começa com aspas as mostra repetidas.
 - 5 de dezembro de 2026, observado no post 10737 (Capela de São Pedro, Poço da Pedra), ainda não revisado: a seção de estrutura usa o nome de outra capela. Conferir nomes copiados entre fichas parecidas.

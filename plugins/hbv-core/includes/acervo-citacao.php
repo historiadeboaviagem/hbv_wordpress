@@ -6,8 +6,10 @@
  *
  * Uso no texto:  [hbv_pessoa id="123"]                     -> link com o título da biografia
  *                [hbv_logradouro id="45" texto="Rua tal"]  -> link com o texto informado
+ *                [hbv_pessoa id="123" formato="fonte"]     -> (SOBRENOME, ano), de quem assina a página
  *
- * Vale o mesmo para [hbv_lugar], [hbv_fato] e [hbv_instituicao].
+ * Vale o mesmo para [hbv_lugar], [hbv_fato] e [hbv_instituicao]. O formato "fonte" segue o
+ * padrão de obras e normas: a página citada entra na seção Referências.
  *
  * @package hbv-core
  */
@@ -57,8 +59,9 @@ function hbv_acervo_meta_citado( $tipo ) {
 function hbv_acervo_shortcode( $atts, $conteudo, $tag ) {
 	$a     = shortcode_atts(
 		array(
-			'id'    => 0,
-			'texto' => '',
+			'id'      => 0,
+			'texto'   => '',
+			'formato' => 'nome',
 		),
 		$atts,
 		$tag
@@ -67,6 +70,9 @@ function hbv_acervo_shortcode( $atts, $conteudo, $tag ) {
 	$texto = trim( (string) $a['texto'] );
 	if ( ! $id || get_post_type( $id ) !== $tag ) {
 		return esc_html( $texto ); // A frase não fica com buraco se o ID estiver errado.
+	}
+	if ( 'fonte' === sanitize_key( $a['formato'] ) ) {
+		$texto = hbv_pagina_citacao_fonte( $id ); // O formato fonte ignora o atributo texto.
 	}
 	if ( '' === $texto ) {
 		$texto = get_the_title( $id );
@@ -111,13 +117,23 @@ function hbv_acervo_indexar_citacoes( $post_id, $post ) {
 	}
 	$tipos   = array_keys( hbv_acervo_citaveis() );
 	$citados = array_fill_keys( $tipos, array() );
-	if ( preg_match_all( '/\[(' . implode( '|', $tipos ) . ')\b[^\]]*?\bid=["\']?(\d+)/', (string) $post->post_content, $m, PREG_SET_ORDER ) ) {
+	$fontes  = array(); // Páginas citadas com formato="fonte": entram nas Referências.
+	if ( preg_match_all( '/\[(' . implode( '|', $tipos ) . ')\b([^\]]*)\]/', (string) $post->post_content, $m, PREG_SET_ORDER ) ) {
 		foreach ( $m as $achado ) {
-			$id = (int) $achado[2];
-			if ( $id !== (int) $post_id ) {
-				$citados[ $achado[1] ][ $id ] = $id;
+			$atts = shortcode_parse_atts( $achado[2] );
+			$id   = is_array( $atts ) && isset( $atts['id'] ) ? (int) $atts['id'] : 0;
+			if ( ! $id || $id === (int) $post_id ) {
+				continue;
+			}
+			$citados[ $achado[1] ][ $id ] = $id;
+			if ( isset( $atts['formato'] ) && 'fonte' === sanitize_key( $atts['formato'] ) ) {
+				$fontes[ $id ] = $id;
 			}
 		}
+	}
+	delete_post_meta( $post_id, '_hbv_fonte_citada' );
+	foreach ( $fontes as $fonte_id ) {
+		add_post_meta( $post_id, '_hbv_fonte_citada', $fonte_id, false );
 	}
 	foreach ( $citados as $tipo => $ids ) {
 		$meta = hbv_acervo_meta_citado( $tipo );

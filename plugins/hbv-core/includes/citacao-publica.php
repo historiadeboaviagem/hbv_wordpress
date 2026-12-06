@@ -79,7 +79,54 @@ function hbv_norma_abnt( $id ) {
 }
 
 /**
+ * Autor de uma página do site: a pessoa que a assina (autor do post), pelo nome de exibição,
+ * que é o que a página mostra. O último nome é o sobrenome; sufixos de parentesco ficam junto
+ * dele ("Silva Júnior").
+ *
+ * @param int $id ID do post.
+ * @return array sobrenome (em maiúsculas) e prenomes; vazio se não houver autor com nome.
+ */
+function hbv_autor_da_pagina( $id ) {
+	$user = get_userdata( (int) get_post_field( 'post_author', $id ) );
+	if ( ! $user ) {
+		return array();
+	}
+	$nome = trim( (string) $user->display_name );
+	if ( '' === $nome || false !== strpos( $nome, '@' ) ) {
+		return array();
+	}
+	$partes = preg_split( '/\s+/u', $nome );
+	if ( count( $partes ) < 2 ) {
+		return array(
+			'sobrenome' => mb_strtoupper( $nome, 'UTF-8' ),
+			'prenomes'  => '',
+		);
+	}
+	$sobrenome = array_pop( $partes );
+	if ( count( $partes ) > 1 && in_array( mb_strtolower( $sobrenome, 'UTF-8' ), array( 'júnior', 'junior', 'filho', 'neto', 'sobrinho', 'segundo' ), true ) ) {
+		$sobrenome = array_pop( $partes ) . ' ' . $sobrenome;
+	}
+	return array(
+		'sobrenome' => mb_strtoupper( $sobrenome, 'UTF-8' ),
+		'prenomes'  => implode( ' ', $partes ),
+	);
+}
+
+/**
+ * Citação no texto de uma página do próprio site como fonte: (SOBRENOME, ano).
+ * O ano é o da publicação da página. Sem autor com nome, usa o nome do site.
+ *
+ * @param int $id ID do post citado.
+ * @return string
+ */
+function hbv_pagina_citacao_fonte( $id ) {
+	$autor = hbv_autor_da_pagina( $id );
+	return '(' . ( $autor ? $autor['sobrenome'] : HBV_SITE_AUTOR ) . ', ' . get_the_date( 'Y', $id ) . ')';
+}
+
+/**
  * Referência ABNT de uma página do acervo.
+ * Ex.: SILVA JÚNIOR, Eliel Rafael da. Título. História de Boa Viagem, 2000. Disponível em: ...
  *
  * @param int $id ID do post.
  * @return string
@@ -87,7 +134,9 @@ function hbv_norma_abnt( $id ) {
 function hbv_post_abnt( $id ) {
 	$titulo = rtrim( get_the_title( $id ), '.' );
 	$ano    = get_the_date( 'Y', $id );
-	return HBV_SITE_AUTOR . '. ' . $titulo . '. ' . HBV_SITE_NOME . ', ' . $ano . '. Disponível em: ' . get_permalink( $id ) . '. Acesso em: ' . hbv_abnt_data_acesso() . '.';
+	$autor  = hbv_autor_da_pagina( $id );
+	$entrada = $autor ? $autor['sobrenome'] . ( '' !== $autor['prenomes'] ? ', ' . $autor['prenomes'] : '' ) : HBV_SITE_AUTOR;
+	return $entrada . '. ' . $titulo . '. ' . HBV_SITE_NOME . ', ' . $ano . '. Disponível em: ' . get_permalink( $id ) . '. Acesso em: ' . hbv_abnt_data_acesso() . '.';
 }
 
 /**
@@ -115,6 +164,16 @@ function hbv_referencias_html( $id ) {
 		}
 		$chave = hbv_obra_sobrenome( $obra_id ) . '|' . str_pad( (string) get_post_meta( $obra_id, 'hbv_ano', true ), 4, '0', STR_PAD_LEFT ) . '|' . mb_strtoupper( get_the_title( $obra_id ), 'UTF-8' );
 		$linhas[ $chave ] = hbv_obra_abnt( $obra_id );
+	}
+
+	// Páginas do próprio site citadas como fonte: chave = sobrenome | ano | título.
+	foreach ( array_unique( array_map( 'intval', (array) get_post_meta( $id, '_hbv_fonte_citada', false ) ) ) as $pagina_id ) {
+		if ( 'publish' !== get_post_status( $pagina_id ) ) {
+			continue;
+		}
+		$autor            = hbv_autor_da_pagina( $pagina_id );
+		$chave            = ( $autor ? $autor['sobrenome'] : HBV_SITE_AUTOR ) . '|' . get_the_date( 'Y', $pagina_id ) . '|' . mb_strtoupper( get_the_title( $pagina_id ), 'UTF-8' );
+		$linhas[ $chave ] = hbv_post_abnt( $pagina_id );
 	}
 
 	if ( ! $linhas ) {

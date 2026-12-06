@@ -5,6 +5,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- Formato `fonte` nas citações de biografia, lugar, logradouro, data e fato e instituição:
+  `[hbv_pessoa id="123" formato="fonte"]` mostra "(SOBRENOME, ano)" com link, no mesmo padrão de
+  `[hbv_obra]` e `[hbv_norma]`. O sobrenome é de quem assina a página e o ano é o da publicação.
+  A página citada entra na seção Referências (ABNT) quando está publicada; em rascunho aparece só
+  o texto, sem link. Meta nova `_hbv_fonte_citada` (versão do plugin 0.13.0).
+- Editor: um botão de citar para cada tipo ("Citar biografia", "Citar lugar", "Citar logradouro",
+  "Citar data e fato" e "Citar instituição"), com a escolha entre link com o nome e fonte. Substituem
+  o botão único "Citar do acervo".
+
+### Mudado
+- O botão "Citar" das páginas passa a usar como autor a pessoa que assina a página (ABNT e APA), e
+  não mais "História de Boa Viagem". Sem autor com nome, continua o nome do site.
+
 ### Removido
 - Campos "Endereço", "Telefone" e "Sites e redes sociais" da ficha de instituição. O endereço é
   citado no texto e os contatos ficam na seção "Contato". Metadados já gravados não são apagados.
