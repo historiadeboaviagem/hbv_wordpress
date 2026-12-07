@@ -26,4 +26,32 @@ Não há suíte de testes automatizados.
 - **Nenhum commit direto na `main`:** toda mudança sai de uma branch curta a partir da `main` e volta exclusivamente por PR no repositório remoto.
 - **Sincronizar antes de commitar:** antes de qualquer commit, executar `git fetch origin --prune` e garantir que a branch está atualizada com `origin/main` (também verificado pelo hook `sincronizar-remoto` no `pre-commit`).
 - **Limpeza pós-merge:** toda branch mergeada com sucesso na `main` deve ser removida automaticamente no remoto e apagada localmente (`git branch -d <branch>` após atualizar a `main`).
-- Não há branch de ambiente: o deploy automático da Hostinger está configurado e sai da `main`. O site que o recebe deve virar produção com o apontamento do DNS: tratar todo merge na `main` como publicação.
+- Não há branch de ambiente: o deploy automático da Hostinger está configurado e sai da `main`. O site que o recebe é a produção (historiadeboaviagem.com.br): todo merge na `main` é publicação.
+
+## Hospedagem
+Vale para qualquer agente de IA, de qualquer fornecedor, em qualquer máquina.
+
+**Onde fica**
+- `docs/hospedagem/README.md`: procedimentos que podem ser públicos (versionado).
+- `docs/hospedagem/local/<perfil>.md`: dados específicos de acesso, servidor, plano, calendário e pendências (**não versionado**).
+- `docs/hospedagem/modelo-perfil.md`: modelo para criar um perfil que ainda não existe na máquina.
+
+**Qual perfil**
+- Há dois: `admin-tecnico` (código, servidor, deploy, banco) e `editor-chefe` (conteúdo e painel).
+- O perfil da máquina está em `docs/hospedagem/local/perfil-ativo` (uma linha, só o nome). Se o arquivo não existir, **pergunte**; não deduza pelo usuário do sistema, pelo Git ou pelo nome da máquina.
+
+**Quando consultar**
+- Antes de qualquer tarefa que envolva hPanel, SSH, WP-CLI no site, DNS, certificado, deploy, backup, `.htaccess`, links permanentes, indexação ou queda do site: ler o README e o perfil ativo.
+- O registro pode estar desatualizado: conferir no servidor ou no painel, em leitura, antes de agir sobre ele.
+
+**Como gravar**
+- Fato novo ou mudado: registrar na mesma tarefa, com a data. Específico vai para o perfil ativo; procedimento geral e não sensível vai para o README, por branch e PR.
+- **Editar só o perfil ativo.** O outro perfil só com pedido explícito para ele.
+- Separar o que foi conferido do que foi apenas informado; o que não se sabe fica como "a levantar", sem supor.
+
+**Nunca gravar**
+- Em nenhum arquivo, nem nos locais: senha, chave, token, código de recuperação, conteúdo de `wp-config.php` ou `.env`, nome de pessoa ou de máquina como identificação de perfil.
+- Em arquivo versionado: caminhos do servidor, IPs, contas, e-mails, IDs de cliente, vencimentos e falhas de segurança abertas.
+
+**Alterar a hospedagem**
+- Consultar é livre. **Nada na hospedagem é alterado sem pedido explícito para aquela alteração**, e com cópia antes. Registro em arquivo não é autorização.

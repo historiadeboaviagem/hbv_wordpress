@@ -23,7 +23,7 @@ gitleaks git .    # segredos no histórico inteiro; o hook de commit só olha o 
 Não há testes automatizados: mudança de comportamento se confere no WordPress local, olhando o `wp-content/debug.log`.
 
 ## Implantar
-O deploy automático por Git da Hostinger está configurado corretamente: o que entra na `main` é implantado em `wp-content/`, resultando em `wp-content/plugins/hbv-core/` e `wp-content/themes/hbv-memoria/`. O site que recebe o deploy deve receber o DNS e passar a ser o ambiente de produção; a partir daí, todo merge na `main` publica em produção.
+O deploy automático por Git da Hostinger está configurado corretamente: o que entra na `main` é implantado em `wp-content/`, resultando em `wp-content/plugins/hbv-core/` e `wp-content/themes/hbv-memoria/`. O site que recebe o deploy é a produção: todo merge na `main` publica. Ver [docs/hospedagem](../docs/hospedagem/README.md).
 
 Como a raiz do repositório vai para `wp-content/`, não há na raiz nenhum arquivo ou pasta que exista nessa pasta numa instalação do WordPress (`index.php`, `uploads/`, `upgrade/`, `languages/`, `mu-plugins/`, `.htaccess`, `object-cache.php`, `advanced-cache.php`, `debug.log`). `.github/`, `.claude/`, `.agents/`, `.impeccable/`, `docs/` e `tools/` têm um `.htaccess` que nega o acesso.
 

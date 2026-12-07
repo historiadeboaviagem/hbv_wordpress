@@ -16,5 +16,7 @@ wp-config.php
 .env
 *:Zone.Identifier
 .DS_Store
+# Perfis de hospedagem de cada máquina: nunca versionar.
+/docs/hospedagem/local/
 node_modules/
 vendor/

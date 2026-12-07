@@ -15,9 +15,9 @@ Leia este arquivo inteiro antes de começar. Valem junto com o `.claude/CLAUDE.m
 
 ## Ambientes
 
-- Site (homologação que vira produção com o DNS): `ssh hbv`, WP-CLI em `~/domains/knightly-plum-mosquito-41.hostingersite.com/public_html`, sem `--path`.
+- Site de produção: o atalho SSH e a pasta do WordPress estão no perfil local de hospedagem (`docs/hospedagem/local/`, regra no `.claude/CLAUDE.md`, "Hospedagem"). WP-CLI sem `--path`.
 - `wp db query` e `wp db export` falham no servidor (`proc_open` desativado). Consulte com um script PHP:
-  `ssh hbv 'cd ~/domains/knightly-plum-mosquito-41.hostingersite.com/public_html && wp eval-file -' < script.php`
+  `ssh <atalho> 'cd <pasta do WordPress> && wp eval-file -' < script.php`
 - Local: `hbv-local` no WSL, `./scripts/wp.sh`. O banco local difere do servidor (por exemplo em `hbv_lei` e `hbv_lei_texto`): não deduza o servidor pelo local.
 - Scripts e saídas temporárias ficam na pasta temporária da sessão, fora do repositório.
 
