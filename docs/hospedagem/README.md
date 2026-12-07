@@ -15,6 +15,8 @@ Situação registrada em 7 de dezembro de 2026. Confira antes de confiar: o pain
 
 Clone `historiadeboaviagem/hbv-operacao` ao lado deste repositório. O arquivo `perfil-ativo`, na raiz do clone e não versionado, contém só o nome do perfil daquela máquina. O acesso é por convite da conta dona. Perfil novo parte de [`modelo-perfil.md`](modelo-perfil.md).
 
+Os dois perfis têm os mesmos poderes: o conteúdo é decidido pelo `editor-chefe` e a parte técnica pelo `admin-tecnico`.
+
 ## Ambiente de produção
 
 - Hospedagem compartilhada na Hostinger, administrada pelo hPanel.

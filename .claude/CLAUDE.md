@@ -33,12 +33,17 @@ Vale para qualquer agente de IA, de qualquer fornecedor, em qualquer máquina.
 
 **Onde fica**
 - `docs/hospedagem/README.md`: procedimentos que podem ser públicos (versionado).
-- Repositório **privado** `historiadeboaviagem/hbv-operacao`, clonado ao lado deste (`../hbv-operacao`): `perfis/<perfil>.md` (acessos, servidor, plano, calendário e pendências) e `procedimentos/`. Ele não é implantado no site. Sem acesso ou sem o clone, **avise e pergunte**; não recrie os dados neste repositório.
+- Repositório **privado** `historiadeboaviagem/hbv-operacao`, clonado ao lado deste (`../hbv-operacao`): `perfis/<perfil>.md` (acessos, servidor, plano, calendário e pendências), `hospedagem/`, `ambiente-local/` e `decisoes/`. Ele não é implantado no site. Sem acesso ou sem o clone, **avise e pergunte**; não recrie os dados neste repositório.
 - `docs/hospedagem/modelo-perfil.md`: modelo para criar um perfil que ainda não existe na máquina.
 
 **Qual perfil**
 - Há dois: `admin-tecnico` (código, servidor, deploy, banco) e `editor-chefe` (conteúdo e painel).
 - O perfil da máquina está em `../hbv-operacao/perfil-ativo` (uma linha, só o nome). Se o arquivo não existir, **pergunte**; não deduza pelo usuário do sistema, pelo Git ou pelo nome da máquina.
+
+**Quem decide o quê**
+- Os dois perfis têm os mesmos poderes, com responsabilidades diferentes.
+- **Conteúdo** (incluir, excluir, alterar): decide o `editor-chefe`. Num pedido de conteúdo vindo do `admin-tecnico` que envolva decisão editorial, diga isso e pergunte se deve ser repassado.
+- **Parte técnica** (hospedagem, programação, estrutura do código, banco, deploy): decide o `admin-tecnico`. O mesmo vale no sentido inverso.
 
 **Quando consultar**
 - Antes de ler, atualizar o clone (`git -C ../hbv-operacao pull --ff-only`).
