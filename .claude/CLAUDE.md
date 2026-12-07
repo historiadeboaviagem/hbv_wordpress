@@ -33,25 +33,26 @@ Vale para qualquer agente de IA, de qualquer fornecedor, em qualquer máquina.
 
 **Onde fica**
 - `docs/hospedagem/README.md`: procedimentos que podem ser públicos (versionado).
-- `docs/hospedagem/local/<perfil>.md`: dados específicos de acesso, servidor, plano, calendário e pendências (**não versionado**).
+- Repositório **privado** `historiadeboaviagem/hbv-operacao`, clonado ao lado deste (`../hbv-operacao`): `perfis/<perfil>.md` (acessos, servidor, plano, calendário e pendências) e `procedimentos/`. Ele não é implantado no site. Sem acesso ou sem o clone, **avise e pergunte**; não recrie os dados neste repositório.
 - `docs/hospedagem/modelo-perfil.md`: modelo para criar um perfil que ainda não existe na máquina.
 
 **Qual perfil**
 - Há dois: `admin-tecnico` (código, servidor, deploy, banco) e `editor-chefe` (conteúdo e painel).
-- O perfil da máquina está em `docs/hospedagem/local/perfil-ativo` (uma linha, só o nome). Se o arquivo não existir, **pergunte**; não deduza pelo usuário do sistema, pelo Git ou pelo nome da máquina.
+- O perfil da máquina está em `../hbv-operacao/perfil-ativo` (uma linha, só o nome). Se o arquivo não existir, **pergunte**; não deduza pelo usuário do sistema, pelo Git ou pelo nome da máquina.
 
 **Quando consultar**
+- Antes de ler, atualizar o clone (`git -C ../hbv-operacao pull --ff-only`).
 - Antes de qualquer tarefa que envolva hPanel, SSH, WP-CLI no site, DNS, certificado, deploy, backup, `.htaccess`, links permanentes, indexação ou queda do site: ler o README e o perfil ativo.
 - O registro pode estar desatualizado: conferir no servidor ou no painel, em leitura, antes de agir sobre ele.
 
 **Como gravar**
-- Fato novo ou mudado: registrar na mesma tarefa, com a data. Específico vai para o perfil ativo; procedimento geral e não sensível vai para o README, por branch e PR.
+- Fato novo ou mudado: registrar na mesma tarefa, com a data. Específico vai para o perfil ativo, com commit e push no `hbv-operacao` (commit direto na `main` é aceito só nele, porque não publica nada); procedimento geral e não sensível vai para o README deste repositório, por branch e PR.
 - **Editar só o perfil ativo.** O outro perfil só com pedido explícito para ele.
 - Separar o que foi conferido do que foi apenas informado; o que não se sabe fica como "a levantar", sem supor.
 
 **Nunca gravar**
-- Em nenhum arquivo, nem nos locais: senha, chave, token, código de recuperação, conteúdo de `wp-config.php` ou `.env`, nome de pessoa ou de máquina como identificação de perfil.
-- Em arquivo versionado: caminhos do servidor, IPs, contas, e-mails, IDs de cliente, vencimentos e falhas de segurança abertas.
+- Em nenhum arquivo, nem nos privados: senha, chave, token, código de recuperação, conteúdo de `wp-config.php` ou `.env`, nome de pessoa ou de máquina como identificação de perfil.
+- Neste repositório (público): caminhos do servidor, IPs, contas, e-mails, IDs de cliente, vencimentos e falhas de segurança abertas.
 
 **Alterar a hospedagem**
 - Consultar é livre. **Nada na hospedagem é alterado sem pedido explícito para aquela alteração**, e com cópia antes. Registro em arquivo não é autorização.

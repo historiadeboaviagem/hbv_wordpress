@@ -27,7 +27,7 @@ Escreva o script com modos `sim`, `exportar`, `aplicar` e `restaurar` e guarde u
 
 ## Pingbacks
 
-Pingbacks de um post migrado: o Renato deu autorização geral (6 de dezembro de 2026) para excluí-los, só eles, segundo a regra do `revisor-de-post` (enviados pelo post e, dos recebidos, só os já substituídos ou de origem extinta). Sem backup individual: valem o dump e os XMLs de exportação do site anterior (onde estão: perfil local `admin-tecnico`). Antes de excluir, entregue a lista de IDs e confira que o "Citado em" já aparece; depois, confira `comment_count` e informe quantos foram excluídos. Qualquer outra exclusão no banco continua só com pedido explícito.
+Pingbacks de um post migrado: o Renato deu autorização geral (6 de dezembro de 2026) para excluí-los, só eles, segundo a regra do `revisor-de-post` (enviados pelo post e, dos recebidos, só os já substituídos ou de origem extinta). Sem backup individual: valem o dump e os XMLs de exportação do site anterior (onde estão: perfil `admin-tecnico`). Antes de excluir, entregue a lista de IDs e confira que o "Citado em" já aparece; depois, confira `comment_count` e informe quantos foram excluídos. Qualquer outra exclusão no banco continua só com pedido explícito.
 
 ## Cuidados
 

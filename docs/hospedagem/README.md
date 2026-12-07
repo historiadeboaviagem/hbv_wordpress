@@ -1,6 +1,6 @@
 # Hospedagem: consulta rápida
 
-Procedimentos do site historiadeboaviagem.com.br que podem ser públicos. **Este repositório é público.** Caminhos no servidor, acessos, endereços IP, contas, datas de vencimento e pendências de segurança ficam nos perfis locais (ver "Perfis"), nunca aqui.
+Procedimentos do site historiadeboaviagem.com.br que podem ser públicos. **Este repositório é público.** Caminhos no servidor, acessos, endereços IP, contas, datas de vencimento e pendências de segurança ficam no repositório privado de operação (ver "Perfis"), nunca aqui.
 
 Regra de consulta e gravação: [`.claude/CLAUDE.md`](../../.claude/CLAUDE.md), seção "Hospedagem".
 
@@ -8,12 +8,12 @@ Situação registrada em 7 de dezembro de 2026. Confira antes de confiar: o pain
 
 ## Perfis
 
-| Perfil | Para quem | Arquivo local |
+| Perfil | Para quem | Arquivo no repositório privado `hbv-operacao` |
 |---|---|---|
-| `admin-tecnico` | quem cuida de código, servidor, deploy e banco | `docs/hospedagem/local/admin-tecnico.md` |
-| `editor-chefe` | quem cuida do conteúdo e do painel do WordPress | `docs/hospedagem/local/editor-chefe.md` |
+| `admin-tecnico` | quem cuida de código, servidor, deploy e banco | `perfis/admin-tecnico.md` |
+| `editor-chefe` | quem cuida do conteúdo e do painel do WordPress | `perfis/editor-chefe.md` |
 
-A pasta `local/` não é versionada: cada máquina tem a sua, e ela não é sincronizada. Numa máquina nova, copie [`modelo-perfil.md`](modelo-perfil.md) para o arquivo do seu perfil. O arquivo `docs/hospedagem/local/perfil-ativo` contém só o nome do perfil daquela máquina.
+Clone `historiadeboaviagem/hbv-operacao` ao lado deste repositório. O arquivo `perfil-ativo`, na raiz do clone e não versionado, contém só o nome do perfil daquela máquina. O acesso é por convite da conta dona. Perfil novo parte de [`modelo-perfil.md`](modelo-perfil.md).
 
 ## Ambiente de produção
 
@@ -92,4 +92,4 @@ Opções não contratadas nem agendadas:
 4. Conferir o bloqueio do `/error_log` e o destino do deploy.
 5. Liberar a indexação e conferir o mapa do site.
 6. Testar página inicial, índices, uma ficha de cada tipo, busca, imagens, contato e login.
-7. Atualizar os perfis locais (as pastas do servidor podem mudar).
+7. Atualizar os perfis no `hbv-operacao` (as pastas do servidor podem mudar).

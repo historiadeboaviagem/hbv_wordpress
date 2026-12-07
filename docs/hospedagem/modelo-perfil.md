@@ -1,6 +1,6 @@
 # Perfil: `admin-tecnico` ou `editor-chefe`
 
-Copie para `docs/hospedagem/local/<perfil>.md` (pasta não versionada). **Nunca** escreva aqui senha, chave, token, código de recuperação ou conteúdo de `wp-config.php` e `.env`; anote só **onde** a pessoa os guarda ("gerenciador de senhas"). Não escreva nome de pessoa nem de máquina.
+Copie para `perfis/<perfil>.md` no repositório privado `hbv-operacao`. **Nunca** escreva aqui senha, chave, token, código de recuperação ou conteúdo de `wp-config.php` e `.env`; anote só **onde** a pessoa os guarda ("gerenciador de senhas"). Não escreva nome de pessoa nem de máquina.
 
 Atualizado em: AAAA-MM-DD
 

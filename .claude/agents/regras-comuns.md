@@ -15,7 +15,7 @@ Leia este arquivo inteiro antes de começar. Valem junto com o `.claude/CLAUDE.m
 
 ## Ambientes
 
-- Site de produção: o atalho SSH e a pasta do WordPress estão no perfil local de hospedagem (`docs/hospedagem/local/`, regra no `.claude/CLAUDE.md`, "Hospedagem"). WP-CLI sem `--path`.
+- Site de produção: o atalho SSH e a pasta do WordPress estão no perfil de hospedagem (repositório privado `hbv-operacao`, regra no `.claude/CLAUDE.md`, "Hospedagem"). WP-CLI sem `--path`.
 - `wp db query` e `wp db export` falham no servidor (`proc_open` desativado). Consulte com um script PHP:
   `ssh <atalho> 'cd <pasta do WordPress> && wp eval-file -' < script.php`
 - Local: `hbv-local` no WSL, `./scripts/wp.sh`. O banco local difere do servidor (por exemplo em `hbv_lei` e `hbv_lei_texto`): não deduza o servidor pelo local.
