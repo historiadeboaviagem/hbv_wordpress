@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./docs/ambiente-local/.env)",
+      "Read(./docs/ambiente-local/backups/**)"
+    ]
+  }
+}

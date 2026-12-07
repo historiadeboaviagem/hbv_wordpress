@@ -1,0 +1,109 @@
+# Ambiente local do site História de Boa Viagem.
+# Versões iguais às da produção (Hotel da Web): PHP 8.3 e MySQL 8.0.
+# Uso: veja README.md.
+
+name: hbv
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: ${DB_NAME}
+  WORDPRESS_DB_USER: ${DB_USER}
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+  WORDPRESS_TABLE_PREFIX: wp_
+  WORDPRESS_DEBUG: "1"
+  # As constantes abaixo impedem que o site local redirecione para a produção
+  # depois de restaurar o banco, e que rotinas agendadas (como o backup do
+  # UpdraftPlus) rodem aqui.
+  WORDPRESS_CONFIG_EXTRA: |
+    define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    define( 'WP_HOME', 'http://localhost:${WP_PORT:-8088}' );
+    define( 'WP_SITEURL', 'http://localhost:${WP_PORT:-8088}' );
+    define( 'DISABLE_WP_CRON', true );
+    define( 'WP_DEBUG_LOG', true );
+    define( 'WP_DEBUG_DISPLAY', false );
+    define( 'WP_MEMORY_LIMIT', '256M' );
+    define( 'AUTOMATIC_UPDATER_DISABLED', true );
+
+x-wp-volumes: &wp-volumes
+  - wp_html:/var/www/html
+  # Tema do projeto, editável direto no repositório.
+  - ${THEME_PATH:-../../themes/hbv-memoria}:/var/www/html/wp-content/themes/hbv-memoria
+  # Plugin do projeto (modelo de conteúdo), editável direto no repositório.
+  - ${PLUGIN_PATH:-../../plugins/hbv-core}:/var/www/html/wp-content/plugins/hbv-core
+  - ./php/hbv.ini:/usr/local/etc/php/conf.d/zz-hbv.ini:ro
+  - ${BACKUP_PATH:-${HOME}/hbv-local-backups}:/backups
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_allowed_packet=256M
+      # Local: senha nativa e sem TLS, para o cliente MariaDB do WP-CLI conectar
+      # (ele recusa o certificado autoassinado do MySQL).
+      - --default-authentication-plugin=mysql_native_password
+      - --skip-ssl
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:${WP_IMAGE_TAG:-php8.3-apache}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WP_PORT:-8088}:80"
+    environment: *wp-env
+    volumes: *wp-volumes
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PMA_PORT:-8089}:80"
+    environment:
+      PMA_HOST: db
+      UPLOAD_LIMIT: 512M
+
+  # WP-CLI sob demanda: ./scripts/wp.sh <comando>
+  wpcli:
+    image: wordpress:cli-php8.3
+    profiles: ["cli"]
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *wp-env
+      HOME: /tmp
+      WORDPRESS_DEBUG: "0"
+    volumes:
+      - wp_html:/var/www/html
+      - ${THEME_PATH:-../../themes/hbv-memoria}:/var/www/html/wp-content/themes/hbv-memoria
+      - ${PLUGIN_PATH:-../../plugins/hbv-core}:/var/www/html/wp-content/plugins/hbv-core
+      - ./php/hbv.ini:/usr/local/etc/php/conf.d/zz-hbv.ini:ro
+      - ./php/bin/mysql-local:/usr/local/bin/mysql:ro
+      - ./php/bin/mysql-local:/usr/local/bin/mariadb:ro
+      - ./php/bin/mysql-local:/usr/local/bin/mysqldump:ro
+      - ./php/bin/mysql-local:/usr/local/bin/mariadb-dump:ro
+      - ${BACKUP_PATH:-${HOME}/hbv-local-backups}:/backups
+
+volumes:
+  db_data:
+  wp_html:

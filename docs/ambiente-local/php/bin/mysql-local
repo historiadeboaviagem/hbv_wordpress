@@ -1,0 +1,12 @@
+#!/bin/sh
+# Invólucro do cliente MariaDB no contêiner do WP-CLI.
+# O MySQL local roda sem TLS (--skip-ssl) e o cliente MariaDB 11.8 exige TLS
+# por padrão; o WP-CLI não repassa opções na consulta de "SQL modes".
+# Mantém --no-defaults/--defaults-* como primeiro argumento, como o cliente exige.
+real="/usr/bin/$(basename "$0")"
+case "$1" in
+  --no-defaults|--defaults-file=*|--defaults-extra-file=*|--defaults-group-suffix=*)
+    first="$1"; shift
+    exec "$real" "$first" --skip-ssl "$@" ;;
+esac
+exec "$real" --skip-ssl "$@"

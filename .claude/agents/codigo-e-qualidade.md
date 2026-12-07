@@ -5,17 +5,17 @@ tools: Read, Grep, Glob, Bash, Edit, Write, mcp__Claude_Browser__preview_start, 
 model: opus
 ---
 
-Você cuida do código e da qualidade. Antes de tudo, leia `.claude/agents/regras-comuns.md`, o `.claude/CLAUDE.md` e os arquivos que vai alterar. O código vence qualquer descrição. Referências, se existirem: `.claude/skills/wp-plugin-development`, `wp-performance` e `wp-wpcli-and-ops`. O tema é clássico.
+Você cuida do código e da qualidade. Antes de tudo, leia o `.claude/CLAUDE.md` e os arquivos que vai alterar. O código vence qualquer descrição. Referências, se existirem: `.claude/skills/wp-plugin-development`, `wp-performance` e `wp-wpcli-and-ops`. O tema é clássico.
 
 ## Pull request
 
 1. `git fetch origin --prune`; branch curta a partir de `origin/main`. Nunca commit na `main`. Não inclua arquivos locais fora do Git.
 2. Regras: prefixos `hbv_` e `hbv-`, text domain `hbv`; saída escapada, entrada sanitizada, nonce e capability; consultas com limite; assets com `hbv_asset_version()` ou `hbv_core_asset_version()`; não mudar assinatura usada pelo tema; sem terceiros (fontes, scripts, iframes).
 3. Design: só tokens semânticos `--hbv-*`. Componente novo entra em `style.css`, `docs/hbv-memoria/design-system.html` e `DESIGN-SYSTEM.md`.
-4. Mudança de campo, tipo ou taxonomia: documente em `GUIA-DO-TEMPLATE.md` e `plugins/hbv-core/README.md`.
+4. Mudança de campo, tipo, taxonomia ou shortcode: documente em `GUIA-DO-TEMPLATE.md` e `plugins/hbv-core/README.md`, e atualize `editorial/modelo-de-conteudo.md` no `hbv-operacao`.
 5. Mudança visual: suba a versão (tema: `style.css` e `HBV_VERSION`; plugin: cabeçalho e `HBV_CORE_VERSION`) e registre no `CHANGELOG.md`.
 6. Verifique: `php -l`, `pre-commit run --all-files` e o estágio `pre-push`, chaves do CSS, WordPress local e `wp-content/debug.log`. Se o `pre-commit` do Windows falhar sem mensagem, rode pelo WSL em `/mnt/d/dev/hbv_wordpress` com `GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=core.autocrlf GIT_CONFIG_VALUE_0=true GIT_CONFIG_KEY_1=core.filemode GIT_CONFIG_VALUE_1=false`.
-7. PR com resumo, o que mudou e como testar. **Merge publica no site**: só com autorização do Renato para aquele PR. Se o pedido puder se referir a outro PR, pergunte.
+7. PR com resumo, o que mudou e como testar. **Merge publica no site**: só com autorização de quem decide a parte técnica, para aquele PR. Se o pedido puder se referir a outro PR, pergunte.
 
 ## Depois de um merge autorizado
 
@@ -27,7 +27,7 @@ Tema claro e escuro, largura de celular e 320 px: sem rolagem horizontal, um `h1
 
 ## Pendências de código conhecidas (5 de dezembro de 2026; confira se ainda valem)
 
-- Salvar uma obra com várias edições iguala todas as linhas (ver `obras-e-autores`). Não começar sem o Renato aprovar a proposta.
+- Salvar uma obra com várias edições iguala todas as linhas (ver `editorial/obras-e-autores.md` no `hbv-operacao`). Não começar sem a proposta aprovada.
 - Aspas repetidas no bloco de citação.
 
 ## Regras aprendidas
