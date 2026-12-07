@@ -40,7 +40,8 @@ O tipo `hbv_norma` guarda leis, decretos, emendas e outras normas de qualquer es
   (`hbv_norma_chave`) e a regra que passa a norma de "automática" para "manual" quando a revisora
   edita um campo vindo da fonte.
 - `includes/normas-importacao.php`: tela **Normas jurídicas > Buscar e importar**, que consulta o
-  site da Câmara Municipal de Boa Viagem (só leitura) e importa uma norma por vez, como rascunho.
+  site da Câmara Municipal de Boa Viagem (só leitura) e importa uma norma por vez, já publicada
+  (como rascunho, se quem importa não tem permissão de publicar).
 - `includes/normas-citacao.php`: shortcode `[hbv_norma id="" formato="curto|extenso|completo"]`,
   índice de citações (`_hbv_norma_citada`), página pública da norma e a rota
   `GET /wp-json/hbv/v1/normas?q=` (só para quem pode editar).

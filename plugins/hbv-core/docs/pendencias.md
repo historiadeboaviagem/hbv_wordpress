@@ -12,7 +12,7 @@
 Tudo abaixo foi feito só no localhost. Não rodar em homologação sem backup do banco antes e confirmação explícita.
 
 1. Publicar o código: branch `revisao-gerar`, commits após `05a9049` (mapa, lei, campos, filtros, ajuda, tokens, lei de logradouro, Lugar). Sem merge em `main` sem confirmação.
-2. Cadastrar normas das leis dos lugares: importar como rascunho com `hbv_norma_importar`, lista em `bibliografia/cadastra_leis_localhost.sh` (21 importadas no localhost; Lei 30/1959 não está na Câmara). Publicar as que forem conferidas.
+2. Cadastrar normas das leis dos lugares: importar com `hbv_norma_importar` (desde a versão 0.14.0 a norma já entra publicada), lista em `bibliografia/cadastra_leis_localhost.sh` (21 importadas no localhost; Lei 30/1959 não está na Câmara).
 3. Cadastrar normas das leis de denominação dos logradouros: `bibliografia/cadastra_leis_logradouros.sh` (28 no localhost, já publicadas). Lei 30/1959 continua sem norma.
 4. Ligar os logradouros às normas publicadas: `bibliografia/liga_lei_logradouros.sh` (no localhost: 320 ligados; 34 ficam só com texto). Rodar de novo depois de publicar outras normas.
 5. Lugares: mover o texto de `hbv_lei` para `hbv_lei_texto` nos 25 lugares que têm lei em texto (no localhost feito por SQL direto). Ligar `hbv_lei` às normas publicadas.

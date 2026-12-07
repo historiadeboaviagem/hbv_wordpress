@@ -35,7 +35,7 @@ Dia, mês e ano separados; deixe em branco o que não se sabe. Datas por extenso
 ## Normas
 
 - Esfera, tipo, número e ano formam a chave contra duplicidade.
-- Normas da Câmara Municipal entram uma por vez, como rascunho, em Normas jurídicas > Buscar e importar. Se não estiver lá, proponha o cadastro manual com os campos conhecidos.
+- Normas da Câmara Municipal entram uma por vez, já publicadas, em Normas jurídicas > Buscar e importar. Norma importada da Câmara não precisa ficar em rascunho (decisão do Renato, 7/12/2026). Se não estiver lá, proponha o cadastro manual com os campos conhecidos.
 - Editar um campo vindo da fonte muda a norma para "manual".
 
 ## Regras aprendidas
