@@ -16,6 +16,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
   o botão único "Citar do acervo".
 
 ### Mudado
+- A importação de normas da Câmara Municipal passa a publicar a norma, em vez de deixá-la como
+  rascunho. Quem não tem permissão de publicar continua importando como rascunho (versão do plugin 0.14.0).
 - O botão "Citar" das páginas passa a usar como autor a pessoa que assina a página (ABNT e APA), e
   não mais "História de Boa Viagem". Sem autor com nome, continua o nome do site.
 

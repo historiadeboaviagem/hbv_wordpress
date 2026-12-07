@@ -3,7 +3,7 @@
  * Busca e importação de normas da Câmara Municipal de Boa Viagem.
  *
  * O administrador busca por tipo, ano e número (um de cada vez) e importa a norma
- * escolhida como rascunho, com fonte automática. Nada é importado em lote.
+ * escolhida, já publicada, com fonte automática. Nada é importado em lote.
  * Usa a exportação e a página de detalhe públicas da Câmara; só faz leitura no site da Câmara.
  *
  * @package hbv-core
@@ -176,12 +176,25 @@ function hbv_norma_titulo( $tipo, $numero, $ano ) {
 }
 
 /**
- * Importa uma norma da Câmara como rascunho. Não importa se a chave já existir.
+ * Diz se quem está importando pode publicar normas. Sem essa permissão, a norma entra como rascunho.
+ *
+ * @return bool
+ */
+function hbv_norma_pode_publicar() {
+	if ( defined( 'WP_CLI' ) && WP_CLI ) {
+		return true;
+	}
+	$tipo = get_post_type_object( hbv_norma_slug() );
+	return $tipo && current_user_can( $tipo->cap->publish_posts );
+}
+
+/**
+ * Importa uma norma da Câmara e a publica, se quem importa pode publicar. Não importa se a chave já existir.
  *
  * @param string $codigo Código do tipo na Câmara.
  * @param string $numero Número.
  * @param int    $ano    Ano.
- * @return array|WP_Error status (criada|existe), id, e aviso opcional.
+ * @return array|WP_Error status (criada|existe), id, publicada (só em criada) e aviso opcional.
  */
 function hbv_norma_importar( $codigo, $numero, $ano ) {
 	$tipos = hbv_norma_tipos_camara();
@@ -247,11 +260,20 @@ function hbv_norma_importar( $codigo, $numero, $ano ) {
 	update_post_meta( $id, 'hbv_ultima_sincronizacao', current_time( 'Y-m-d H:i' ) );
 	hbv_norma_gravar_chave( $id, get_post( $id ) );
 
-	return array( 'status' => 'criada', 'id' => $id, 'aviso' => $aviso );
+	// Só publica depois de gravar os campos, para a página nunca aparecer vazia.
+	$publicada = false;
+	if ( hbv_norma_pode_publicar() ) {
+		$publicada = ! is_wp_error( wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ), true ) );
+		if ( ! $publicada ) {
+			$aviso = trim( $aviso . ' Não foi possível publicar; a norma ficou como rascunho.' );
+		}
+	}
+
+	return array( 'status' => 'criada', 'id' => $id, 'publicada' => $publicada, 'aviso' => $aviso );
 }
 
 /**
- * Trata o envio do botão "Importar como rascunho".
+ * Trata o envio do botão de importar.
  *
  * @return array|null Resultado para exibir, ou null se não houve envio.
  */
@@ -306,7 +328,7 @@ function hbv_norma_pagina_importar() {
 	}
 
 	echo '<div class="wrap"><h1>Buscar e importar normas</h1>';
-	echo '<p>Busque a norma na Câmara Municipal de Boa Viagem e importe como rascunho. Só a norma escolhida é importada.</p>';
+	echo '<p>Busque a norma na Câmara Municipal de Boa Viagem e importe. Só a norma escolhida é importada.</p>';
 
 	if ( $resultado_importacao ) {
 		if ( isset( $resultado_importacao['erro'] ) ) {
@@ -315,7 +337,8 @@ function hbv_norma_pagina_importar() {
 			echo '<div class="notice notice-warning"><p>Essa norma já estava cadastrada. ';
 			echo '<a href="' . esc_url( get_edit_post_link( $resultado_importacao['id'] ) ) . '">Abrir cadastro</a>.</p></div>';
 		} else {
-			echo '<div class="notice notice-success"><p>Norma importada como rascunho. ';
+			echo '<div class="notice notice-success"><p>';
+			echo empty( $resultado_importacao['publicada'] ) ? 'Norma importada como rascunho. ' : 'Norma importada e publicada. ';
 			echo '<a href="' . esc_url( get_edit_post_link( $resultado_importacao['id'] ) ) . '">Abrir cadastro</a>.';
 			if ( ! empty( $resultado_importacao['aviso'] ) ) {
 				echo ' ' . esc_html( $resultado_importacao['aviso'] );
@@ -365,7 +388,7 @@ function hbv_norma_pagina_importar() {
 					echo '<input type="hidden" name="tipo" value="' . esc_attr( $tipo ) . '">';
 					echo '<input type="hidden" name="ano" value="' . esc_attr( $item['ano'] ) . '">';
 					echo '<input type="hidden" name="numero" value="' . esc_attr( $item['numero'] ) . '">';
-					submit_button( 'Importar como rascunho', 'secondary small', 'submit', false );
+					submit_button( hbv_norma_pode_publicar() ? 'Importar e publicar' : 'Importar como rascunho', 'secondary small', 'submit', false );
 					echo '</form>';
 				}
 				echo '</td></tr>';
