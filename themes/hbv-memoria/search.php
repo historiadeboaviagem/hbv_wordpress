@@ -34,6 +34,7 @@ get_header();
 
 				<?php
 				$active_type = isset( $_GET['hbv_tipo'] ) ? sanitize_key( wp_unslash( $_GET['hbv_tipo'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- filtro público de busca.
+				$norma_slug  = function_exists( 'hbv_norma_slug' ) ? hbv_norma_slug() : 'hbv_norma';
 				$search_tabs = array(
 					''                => __( 'Todos', 'hbv' ),
 					'hbv_pessoa'      => __( 'Biografias', 'hbv' ),
@@ -41,23 +42,35 @@ get_header();
 					'hbv_logradouro'  => __( 'Logradouros', 'hbv' ),
 					'hbv_fato'        => __( 'Datas e fatos', 'hbv' ),
 					'hbv_obra'        => __( 'Obras', 'hbv' ),
+					$norma_slug       => __( 'Normas', 'hbv' ),
 					'hbv_instituicao' => __( 'Instituições', 'hbv' ),
 					'post'            => __( 'Artigos', 'hbv' ),
 					'page'            => __( 'Páginas', 'hbv' ),
 				);
+				$type_counts     = hbv_search_type_counts( get_search_query( false ), array_keys( $search_tabs ) );
+				$total_all_types = array_sum( $type_counts );
 				$base_search_url = add_query_arg( 's', get_search_query( false ), home_url( '/' ) );
 				?>
 				<nav aria-label="<?php esc_attr_e( 'Filtrar resultados por tipo', 'hbv' ); ?>">
 					<ul class="hbv-tabs">
 						<?php foreach ( $search_tabs as $slug => $label ) : ?>
 							<?php
-							if ( '' !== $slug && 'post' !== $slug && ! post_type_exists( $slug ) ) {
+							if ( '' !== $slug && ! post_type_exists( $slug ) ) {
+								continue;
+							}
+							$tab_count = '' === $slug ? $total_all_types : ( isset( $type_counts[ $slug ] ) ? $type_counts[ $slug ] : 0 );
+							if ( '' !== $slug && 0 === $tab_count && $active_type !== $slug ) {
 								continue;
 							}
 							$tab_url = '' === $slug ? $base_search_url : add_query_arg( 'hbv_tipo', $slug, $base_search_url );
 							?>
 							<li>
-								<a href="<?php echo esc_url( $tab_url ); ?>"<?php echo $active_type === $slug ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $label ); ?></a>
+								<a href="<?php echo esc_url( $tab_url ); ?>"<?php echo $active_type === $slug ? ' aria-current="true"' : ''; ?>>
+									<?php echo esc_html( $label ); ?>
+									<?php if ( $tab_count > 0 ) : ?>
+										<span class="hbv-tabs__count">(<?php echo esc_html( number_format_i18n( $tab_count ) ); ?>)</span>
+									<?php endif; ?>
+								</a>
 							</li>
 						<?php endforeach; ?>
 					</ul>

@@ -1040,7 +1040,31 @@ a.page-numbers:hover { background: var(--hbv-surface-alt); }
 
 /* ---------- Polimentos Fase 2 (retratos, sumário, pingbacks, sheet backdrop e alvos mobile) ---------- */
 .hbv-card--pessoa .hbv-card__media img { object-position: center 20%; }
+.hbv-mes-abertura {
+	max-width: var(--hbv-prose);
+	margin: 0 0 var(--hbv-space-6);
+	padding: var(--hbv-space-3) var(--hbv-space-4);
+	background: var(--hbv-surface);
+	border: var(--hbv-border-w) solid var(--hbv-border);
+	border-radius: var(--hbv-radius-md);
+}
+.hbv-mes-abertura summary { font-weight: 600; font-size: var(--hbv-fs-sm); cursor: pointer; color: var(--hbv-text); }
+.hbv-mes-abertura .hbv-prose { margin-top: var(--hbv-space-4); }
 .hbv-mes-abertura img { display: block; margin-block: var(--hbv-space-4); }
+
+.hbv-prose p,
+.hbv-prose li,
+.hbv-card__excerpt,
+.hbv-timeline__desc,
+.hbv-page-head__desc { text-wrap: pretty; }
+
+.hbv-tabs a[aria-current="true"] .hbv-tabs__count { color: inherit; opacity: 0.85; }
+
+@media (max-width: 63.999rem) {
+	.hbv-header__inner { padding-block: var(--hbv-space-3); }
+	html.hbv-js body.hbv-has-tabbar:not(.search) .hbv-header .hbv-brand__tagline,
+	html.hbv-js body.hbv-has-tabbar:not(.search) .hbv-header:not(.is-search-open) .hbv-search { display: none; }
+}
 
 .hbv-toc {
 	max-width: var(--hbv-prose);

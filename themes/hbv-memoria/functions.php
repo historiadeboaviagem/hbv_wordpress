@@ -539,6 +539,40 @@ function hbv_guard_front_page_menu_aria( $atts, $item ) {
 add_filter( 'nav_menu_link_attributes', 'hbv_guard_front_page_menu_aria', 20, 2 );
 
 /**
+ * Conta quantos resultados existem por tipo de conteúdo para o termo buscado.
+ *
+ * @param string   $term  Termo de busca.
+ * @param string[] $types Slugs de post_type a contabilizar.
+ * @return array<string,int> Mapa post_type => total encontrado.
+ */
+function hbv_search_type_counts( $term, $types ) {
+	$counts = array();
+	$term   = trim( (string) $term );
+	if ( '' === $term ) {
+		return $counts;
+	}
+	foreach ( $types as $pt ) {
+		if ( '' === $pt || ! post_type_exists( $pt ) ) {
+			continue;
+		}
+		$q = new WP_Query(
+			array(
+				's'                      => $term,
+				'post_type'              => array( $pt ),
+				'post_status'            => 'publish',
+				'posts_per_page'         => 1,
+				'fields'                 => 'ids',
+				'ignore_sticky_posts'    => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+		$counts[ $pt ] = (int) $q->found_posts;
+	}
+	return $counts;
+}
+
+/**
  * Classes de corpo úteis.
  *
  * @param string[] $classes Classes.
