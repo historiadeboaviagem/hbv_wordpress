@@ -99,7 +99,7 @@ e voltam a aparecer ao reativar.
 
 ## Desenvolvimento local
 
-O ambiente `hbv-local` (Docker no WSL) monta esta pasta em `wp-content/plugins/hbv-core`.
+O ambiente de [`docs/ambiente-local/`](../../docs/ambiente-local/INSTALACAO.md) (Docker no WSL) monta esta pasta em `wp-content/plugins/hbv-core`.
 
 ```bash
 ./scripts/wp.sh plugin activate hbv-core

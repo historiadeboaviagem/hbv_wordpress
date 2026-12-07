@@ -7,11 +7,11 @@ Não há suíte de testes automatizados.
 - `pre-commit run --all-files` e `pre-commit run --all-files --hook-stage pre-push` (sintaxe do PHP e do JavaScript).
 - Segredos: o hook do `gitleaks` só olha o que está no *stage*. Para o histórico inteiro, `gitleaks git .`.
 - Num clone novo, os hooks só rodam depois de `git config regras.preCommit true`.
-- Mudança no tema ou no plugin: conferir no WordPress local (ver o README), com `wp-content/debug.log` (caminho do WordPress em execução, não do repositório).
+- Mudança no tema ou no plugin: conferir no WordPress local (`docs/ambiente-local/`), com `wp-content/debug.log` (caminho do WordPress em execução, não do repositório).
 
 ## Versões
 - Mínimas: cabeçalhos de `themes/hbv-memoria/style.css` e `plugins/hbv-core/hbv-core.php` (WordPress 6.4, PHP 7.4).
-- Ambiente local: `docker-compose.yml` e `README.md` do `hbv-local` (WordPress 7.1.4, PHP 8.3, MySQL 8.0).
+- Ambiente local: `docs/ambiente-local/` (WordPress 7.1.4, PHP 8.3, MySQL 8.0). Nunca leia nem mostre o `.env` dessa pasta; use `./scripts/wp.sh`.
 - Versão de cada componente: o cabeçalho acima, mais `HBV_VERSION` (`functions.php`) e `HBV_CORE_VERSION` (`hbv-core.php`).
 
 ## Armadilhas
@@ -26,4 +26,13 @@ Não há suíte de testes automatizados.
 - **Nenhum commit direto na `main`:** toda mudança sai de uma branch curta a partir da `main` e volta exclusivamente por PR no repositório remoto.
 - **Sincronizar antes de commitar:** antes de qualquer commit, executar `git fetch origin --prune` e garantir que a branch está atualizada com `origin/main` (também verificado pelo hook `sincronizar-remoto` no `pre-commit`).
 - **Limpeza pós-merge:** toda branch mergeada com sucesso na `main` deve ser removida automaticamente no remoto e apagada localmente (`git branch -d <branch>` após atualizar a `main`).
-- Não há branch de ambiente: o deploy automático da Hostinger está configurado e sai da `main`. O site que o recebe deve virar produção com o apontamento do DNS: tratar todo merge na `main` como publicação.
+- Não há branch de ambiente: o deploy automático da Hostinger está configurado e sai da `main`. O site que o recebe é a produção (historiadeboaviagem.com.br): todo merge na `main` é publicação.
+- Mudança de campo, tipo, taxonomia ou shortcode também atualiza `editorial/modelo-de-conteudo.md` no `hbv-operacao`.
+
+## Operação (conteúdo e hospedagem)
+Vale para qualquer pessoa e qualquer agente de IA.
+
+- Regras editoriais, hospedagem, acesso ao servidor, perfis, pendências e decisões ficam no repositório **privado** `historiadeboaviagem/hbv-operacao`, clonado ao lado deste (`../hbv-operacao`). Leia o `AGENTS.md` dele antes de qualquer tarefa que envolva conteúdo, SSH, WP-CLI no site, DNS, deploy ou backup.
+- Sem acesso ou sem o clone, **avise e pergunte**; não recrie essas informações aqui.
+- Neste repositório (público) não entram caminhos do servidor, IPs, contas, e-mails, vencimentos nem falhas de segurança abertas.
+- Nada no site ou na hospedagem é alterado sem pedido explícito para aquela alteração, e com cópia antes.

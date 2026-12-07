@@ -4,82 +4,11 @@ A migração do acervo deixou alguns casos que um programa não consegue decidir
 que talvez esteja errado, um link que não leva a lugar nenhum, uma data que não bate com a página
 do mês. Cada um desses casos aparece numa tela do painel, para uma pessoa decidir.
 
-Este documento tem duas partes: a primeira é para quem revisa; a segunda, para quem administra o site.
+O guia para quem revisa está no repositório de operação (`hbv-operacao`, `editorial/painel-revisao.md`). Este documento é para quem administra.
 
 ---
 
-## Parte 1. Para quem revisa
-
-### Onde fica
-
-No menu da esquerda do painel, clique em **Revisão editorial** (ícone de visto). O número ao lado
-do nome é a quantidade de casos que ainda esperam por você. Se o menu não aparece, peça a quem
-administra o site para dar a você o papel "Revisor(a) de conteúdo".
-
-### A lista
-
-A lista abre nos casos **Pendentes**. Acima dela, os links **Aplicados**, **Rejeitados**,
-**Resolvidos** e **Todos** mostram o que já foi decidido. Você pode filtrar por tipo de caso,
-buscar uma palavra e, marcando vários casos, usar a ação em massa **Marcar como resolvido** ou
-**Rejeitar**.
-
-Para olhar um caso, clique em **Analisar**. Em cada linha também há **Editar conteúdo** (abre o
-editor do texto) e **Ver no site**.
-
-### O que cada tipo de caso significa
-
-| Tipo | O que é | O que fazer |
-|---|---|---|
-| Papel na história a confirmar | O programa achou que esta biografia tem um papel (por exemplo, vereador), mas não teve certeza. | Leia a evidência. Se o papel é esse, aplique a sugestão. Se for outro, escolha o termo certo na lista e aplique. |
-| Nome sem biografia | O nome aparece em textos, mas não tem página de biografia. | Decida se vale criar a biografia. Quando criar, marque "Resolvi à mão". |
-| Link quebrado no texto | Um link do texto não leva a nenhuma página. | Aplique a sugestão (trocar o link) ou marque "tirar o link e manter o texto". |
-| Data do texto diferente da página de mês | A data no texto da biografia não é a mesma da página do mês. | Confira na fonte, corrija o que estiver errado no editor e marque "Resolvi à mão". |
-| Página de mês com duas datas | A página do mês traz duas datas para o mesmo fato. | Confira na fonte, corrija no editor e marque "Resolvi à mão". |
-| Falecimento só na página de mês | A morte da pessoa só consta na página do mês, não no texto dela. | Acrescente a informação ao texto, com a fonte, e marque "Resolvi à mão". |
-| Possível duplicado | Dois conteúdos parecem ser a mesma coisa. | Compare os dois. Se forem iguais, una os textos à mão e marque "Resolvi à mão". Se forem diferentes, "Rejeitar". |
-| Obra sem capa | A obra não tem imagem de capa. | Envie a capa no editor e marque "Resolvi à mão". |
-| Obra sem resenha | A obra não tem resenha. | Escreva ou cole a resenha no editor e marque "Resolvi à mão". |
-| Título de obra a revisar | O título da obra pode estar incompleto ou errado. | Confira na fonte, corrija no editor e marque "Resolvi à mão". |
-| Revisão por amostra | Um conteúdo foi sorteado para uma conferência geral. | Leia o conteúdo. Se estiver bom, "Resolvi à mão"; se achar problema, corrija e depois marque. |
-| Conteúdo novo aguardando aprovação | Conteúdo criado pela migração que ainda está em rascunho. | Leia. Estando bom, aplique a sugestão (publicar). |
-| Outro | Qualquer caso que não se encaixa nos outros. | Siga o que a evidência explicar. |
-
-### A tela de um caso
-
-Em cima ficam o resumo, o conteúdo afetado e a **evidência**: o trecho ou o motivo que levou o
-programa a levantar a dúvida. Logo abaixo, **O que a sugestão propõe**, em palavras simples
-(por exemplo, "Acrescentar em Papel na história o termo vereador a este conteúdo").
-
-Antes de aplicar, você pode **mudar o valor proposto**: escolher outro termo, corrigir o texto de
-um campo ou o endereço do novo link. Escreva uma **observação** se quiser deixar registrado o motivo
-da decisão (ela fica no histórico).
-
-### O que cada botão faz
-
-- **Aplicar sugestão**: faz a alteração no conteúdo agora e marca o caso como "Sugestão aplicada".
-  Só aparece quando o caso tem uma sugestão que dá para aplicar. Se a alteração não puder ser feita
-  (por exemplo, o link já não está no texto), o caso continua pendente e a tela explica o motivo.
-- **Resolvi à mão**: você já corrigiu pelo editor (ou não era preciso corrigir). Nada é alterado
-  por esta tela; o caso fica como "Resolvido à mão".
-- **Rejeitar**: a sugestão não está certa ou não vale a pena. Nada é alterado.
-- **Reabrir caso** (nos casos já decididos): devolve o caso à fila de pendentes. **Reabrir não desfaz
-  nada** que já tenha sido alterado no conteúdo. Para desfazer uma troca de link, use as revisões
-  do editor; para um campo ou termo, veja "Como estava antes" na tela do caso.
-
-Depois de cada decisão, a tela abre sozinha o próximo caso pendente (do mesmo tipo, se você estiver
-filtrando por tipo). Para olhar outro sem decidir, use **Pular para o próximo**; para sair, **Voltar
-à lista**.
-
-### O que acontece com o que já está publicado
-
-Nada muda sem você decidir. O conteúdo que já está publicado **continua publicado**, do jeito que
-está, até que você aplique uma sugestão sobre ele. Só o conteúdo **novo** (tipo "Conteúdo novo
-aguardando aprovação") fica em **rascunho** até a aprovação: ele só vai ao ar quando você aplicar a
-sugestão de publicar.
-
----
-
-## Parte 2. Para quem administra
+## Para quem administra
 
 ### Como funciona
 
