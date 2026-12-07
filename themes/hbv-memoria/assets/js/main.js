@@ -170,6 +170,8 @@
 	// "Buscar" na barra inferior: leva ao topo e põe o foco no campo de busca (sem script, abre a busca).
 	doc.querySelectorAll( '[data-hbv-focus-search]' ).forEach( function ( link ) {
 		link.addEventListener( 'click', function ( e ) {
+			var header = doc.querySelector( '.hbv-header' );
+			if ( header ) { header.classList.add( 'is-search-open' ); }
 			var field = doc.querySelector( '.hbv-hero input[type="search"], .hbv-header input[type="search"]' );
 			if ( ! field ) { return; }
 			e.preventDefault();

@@ -53,10 +53,21 @@ while ( have_posts() ) {
 		</nav>
 
 		<?php if ( $mes_info['abertura_html'] ) : ?>
-			<section class="hbv-mes-abertura hbv-prose" aria-labelledby="mes-abertura">
-				<h2 id="mes-abertura" class="hbv-basicas"><?php esc_html_e( 'As informações básicas', 'hbv' ); ?></h2>
-				<?php echo wp_kses_post( $mes_info['abertura_html'] ); ?>
-			</section>
+			<details class="hbv-mes-abertura">
+				<summary>
+					<?php
+					if ( $mes_ativo && isset( $meses[ $mes_ativo ] ) ) {
+						/* translators: %s: nome do mês, em minúsculas */
+						echo esc_html( sprintf( __( 'Sobre o mês de %s (informações básicas)', 'hbv' ), mb_strtolower( $meses[ $mes_ativo ] ) ) );
+					} else {
+						esc_html_e( 'As informações básicas', 'hbv' );
+					}
+					?>
+				</summary>
+				<div class="hbv-prose">
+					<?php echo wp_kses_post( $mes_info['abertura_html'] ); ?>
+				</div>
+			</details>
 		<?php endif; ?>
 
 		<?php if ( $groups ) : ?>
