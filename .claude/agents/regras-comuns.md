@@ -72,6 +72,13 @@ Pendência em ficha de obra, autor, data e fato ou logradouro que **não influen
 
 Acrescente aqui o que vale para todos, com data e origem.
 
-- 6 de dezembro de 2026, fonte externa sem ficha de obra (por exemplo uma página da Wikipédia citada no texto): não cadastrar como obra nem alterar o trecho. Registrar no arquivo do revisor, com as alternativas (linha de fonte dentro do bloco de citação, seção "Fontes externas" ou um shortcode novo), e seguir.
+- 6 de dezembro de 2026, fonte externa sem ficha de obra (por exemplo uma página da Wikipédia citada no texto): não cadastrar como obra. Registrar no arquivo do revisor, com as alternativas (linha de fonte dentro do bloco de citação, seção "Fontes externas" ou um shortcode novo), e seguir.
 - 6 de dezembro de 2026, fonte que é página do próprio site: `formato="fonte"` (ver "Citações no texto"). Antes de trocar, conferir se o trecho está na página citada; se não estiver, registrar para o revisor.
 - 6 de dezembro de 2026, conferência depois de gravar: compare o texto salvo (Hostinger) apenas com o texto antigo do mesmo post, guardado no backup, para ver que nada se perdeu nem mudou sem querer. Divergência vai para o revisor. Não compare com outras fichas para achar cópia ou nome esquecido.
+- 6 de dezembro de 2026, trecho da Wikipédia que não está mais no verbete: trocar pelo texto atual do verbete.
+- 6 de dezembro de 2026, link para ficha diferente da que o texto cita: citar a ficha que corresponde ao texto.
+- 6 de dezembro de 2026, livro ou manuscrito sem ficha de obra: criar a ficha, ligada ao autor ou aos autores, e dizer no conteúdo o que a referência informa (por exemplo "Texto não publicado"). Autor que não está na base vira termo em `hbv_autoria`. A capa da obra é pendência do revisor; a foto do autor e a conferência do nome de citação não são.
+- 6 de dezembro de 2026, fala de informante citada sem obra: manter como está e registrar para o revisor.
+- 6 de dezembro de 2026, padres e autoridades devem ter biografia, ao menos em rascunho; rascunho pode ser citado.
+- 7 de dezembro de 2026, pastores e outros líderes sem biografia: manter o nome em texto simples, sem criar ficha, e registrar para o revisor.
+- 7 de dezembro de 2026, citação longa: manter inteira e ligada à obra.
