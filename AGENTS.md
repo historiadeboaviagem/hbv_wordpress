@@ -1,6 +1,8 @@
 # Instruções para agentes de IA (hbv_wordpress)
 
-Fonte única das regras deste repositório. Valem igualmente para qualquer pessoa e qualquer agente (Claude Code, OpenAI Codex ou ChatGPT, Cursor, Google Antigravity ou outro). `.claude/CLAUDE.md`, `GEMINI.md`, `.agents/rules/` e `.cursor/rules/` só apontam para cá; não duplique regras neles.
+Fonte única das regras deste repositório. Valem igualmente para qualquer pessoa e qualquer agente (Claude Code, OpenAI Codex ou ChatGPT, Cursor, Google Antigravity ou outro). `.claude/CLAUDE.md` e `GEMINI.md` só apontam para cá; não duplique regras neles.
+
+Agentes e skills: `.claude/` (Claude Code) e `.codex/` (Codex). Os agentes são apontamentos para os guias abaixo, e as duas pastas de skills são cópias iguais.
 
 Código próprio do site historiadeboaviagem.com.br: o plugin `hbv-core` e o tema `hbv-memoria`, na estrutura de pastas do WordPress. Repositório **público**.
 

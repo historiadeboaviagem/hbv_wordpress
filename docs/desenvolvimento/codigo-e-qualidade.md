@@ -1,6 +1,6 @@
 # Código e qualidade
 
-Guia para quem cuida do código e da qualidade, pessoa ou agente. Antes de tudo, leia o [`AGENTS.md`](../../AGENTS.md) e os arquivos que vai alterar. O código vence qualquer descrição. Referências, se existirem na máquina: as skills `wp-plugin-development`, `wp-performance` e `wp-wpcli-and-ops` (em `.claude/skills/` ou `.agents/skills/`). O tema é clássico.
+Guia para quem cuida do código e da qualidade, pessoa ou agente. Antes de tudo, leia o [`AGENTS.md`](../../AGENTS.md) e os arquivos que vai alterar. O código vence qualquer descrição. Referências: as skills `wp-plugin-development`, `wp-performance` e `wp-wpcli-and-ops` (em `.claude/skills/` e `.codex/skills/`). O tema é clássico.
 
 ## Pull request
 
