@@ -23,7 +23,7 @@ O projeto do Docker Compose se chama `hbv` nos dois, então os volumes (banco e 
 
 ## Verificação do código
 
-Na raiz do repositório: `git config regras.preCommit true` e `pre-commit run --all-files`. Se o `pre-commit` do Windows falhar sem mensagem, rodar pelo WSL, com:
+No Windows, preparar com [`../desenvolvimento/preparar-windows.md`](../desenvolvimento/preparar-windows.md). No WSL com despachante de hooks próprio: `git config regras.preCommit true` e `pre-commit run --all-files`; num clone em `/mnt/`, antes:
 
 ```bash
 export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=core.autocrlf GIT_CONFIG_VALUE_0=true GIT_CONFIG_KEY_1=core.filemode GIT_CONFIG_VALUE_1=false

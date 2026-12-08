@@ -18,7 +18,7 @@ Código próprio do site historiadeboaviagem.com.br: o plugin `hbv-core` e o tem
 Não há suíte de testes automatizados.
 - `pre-commit run --all-files` e `pre-commit run --all-files --hook-stage pre-push` (sintaxe do PHP e do JavaScript).
 - Segredos: o hook do `gitleaks` só olha o que está no *stage*. Para o histórico inteiro, `gitleaks git .`.
-- Num clone novo, os hooks só rodam depois de `git config regras.preCommit true`.
+- Computador ou clone novo: preparar com [`docs/desenvolvimento/preparar-windows.md`](docs/desenvolvimento/preparar-windows.md). Sem isso, os hooks não rodam.
 - Mudança no tema ou no plugin: conferir no WordPress local (`docs/ambiente-local/`), com `wp-content/debug.log` (caminho do WordPress em execução, não do repositório).
 
 ## Versões
@@ -37,7 +37,7 @@ Não há suíte de testes automatizados.
 ## Fluxo
 - **Nenhum commit direto na `main`:** toda mudança sai de uma branch curta a partir da `main` e volta exclusivamente por PR no repositório remoto.
 - **Sincronizar antes de commitar:** antes de qualquer commit, executar `git fetch origin --prune` e garantir que a branch está atualizada com `origin/main`, com rebase ou merge se estiver atrás (também verificado pelo hook `sincronizar-remoto` no `pre-commit`).
-- **Limpeza pós-merge:** toda branch mergeada com sucesso na `main` deve ser removida automaticamente no remoto e apagada localmente (`git branch -d <branch>` após atualizar a `main`).
+- **Limpeza pós-merge:** a branch incorporada é excluída automaticamente, no remoto (opção do repositório no GitHub, ou `gh pr merge --delete-branch`) e no computador (hook `post-merge`, no `git pull` da `main`). Se ficar alguma, apague.
 - Não há branch de ambiente: o deploy automático da Hostinger está configurado e sai da `main`. O site que o recebe é a produção (historiadeboaviagem.com.br): todo merge na `main` é publicação. **Antes de qualquer merge, leia e siga `hospedagem/pr-e-merge.md` no `hbv-operacao`**; sem acesso a ele, não faça o merge.
 - Mudança de campo, tipo, taxonomia ou shortcode também atualiza `editorial/modelo-de-conteudo.md` no `hbv-operacao`.
 
