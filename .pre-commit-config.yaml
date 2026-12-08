@@ -1,6 +1,6 @@
 # Hooks do projeto (framework pre-commit), a partir da base global.
 # Sem hooks que reformatam arquivos: o código importado dos repositórios de origem fica como está.
-default_install_hook_types: [pre-commit, pre-push]
+default_install_hook_types: [pre-commit, pre-push, post-merge]
 default_stages: [pre-commit]
 
 repos:
@@ -47,3 +47,10 @@ repos:
         pass_filenames: false
         always_run: true
         entry: bash -c 'git ls-files -z "*.php" | xargs -0 -n1 php -l >/dev/null && node --check themes/hbv-memoria/assets/js/main.js'
+      - id: limpar-branches
+        name: apagar branches locais já incorporadas
+        stages: [post-merge]
+        language: system
+        pass_filenames: false
+        always_run: true
+        entry: bash tools/limpar-branches.sh
