@@ -1,0 +1,6 @@
+# Regras de execução do Codex para este repositório. As instruções estão em AGENTS.md.
+prefix_rule(
+    pattern = ["gh", "pr", "merge"],
+    decision = "prompt",
+    justification = "Merge só com autorização para aquele PR; no hbv_wordpress ele publica no site.",
+)

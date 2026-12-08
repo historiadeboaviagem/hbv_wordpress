@@ -3,6 +3,10 @@
     "deny": [
       "Read(./docs/ambiente-local/.env)",
       "Read(./docs/ambiente-local/backups/**)"
+    ],
+    "ask": [
+      "Bash(gh pr merge:*)",
+      "PowerShell(gh pr merge:*)"
     ]
   }
 }
