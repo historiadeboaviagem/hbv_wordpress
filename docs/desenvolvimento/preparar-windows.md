@@ -3,7 +3,7 @@
 Vale para cada computador novo e cada clone novo deste repositório. O `hbv-operacao` tem a própria preparação, diferente desta (ver o `README.md` dele).
 
 1. Clonar: `git clone https://github.com/historiadeboaviagem/hbv_wordpress.git`
-2. Na raiz do clone: `pwsh -File tools\preparar-ambiente.ps1`
+2. Na raiz do clone: `powershell -ExecutionPolicy Bypass -File tools\preparar-ambiente.ps1`
 3. Se o script apontar algo em falta, instalar com o comando mostrado, abrir um terminal novo e rodar de novo.
 4. Autenticar no GitHub, se preciso: `gh auth login`.
 5. Conferir: `pre-commit run --all-files`.

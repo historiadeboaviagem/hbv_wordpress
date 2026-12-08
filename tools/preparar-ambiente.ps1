@@ -1,5 +1,5 @@
-# Prepara um computador com Windows para este repositório. Pode ser rodado de novo sem problema.
-# Rode na raiz do clone:  pwsh -File tools\preparar-ambiente.ps1
+﻿# Prepara um computador com Windows para este repositório. Pode ser rodado de novo sem problema.
+# Rode na raiz do clone:  powershell -ExecutionPolicy Bypass -File tools\preparar-ambiente.ps1
 $ErrorActionPreference = 'Stop'
 Set-Location (git rev-parse --show-toplevel)
 $faltam = @()
@@ -22,7 +22,11 @@ if ($faltam.Count) {
 
 # Um pre-commit apontando para um Python removido sai com erro e sem mensagem.
 $funciona = $false
-if (Get-Command pre-commit -ErrorAction SilentlyContinue) { pre-commit --version *> $null; $funciona = ($LASTEXITCODE -eq 0) }
+if (Get-Command pre-commit -ErrorAction SilentlyContinue) {
+    $ErrorActionPreference = 'Continue'
+    pre-commit --version *> $null; $funciona = ($LASTEXITCODE -eq 0)
+    $ErrorActionPreference = 'Stop'
+}
 if (-not $funciona) {
     uv tool install --force pre-commit
     if ($LASTEXITCODE) { throw 'Falhou a instalação do pre-commit.' }
